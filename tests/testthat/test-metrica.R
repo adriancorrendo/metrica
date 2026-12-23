@@ -27,6 +27,17 @@ data('wheat')
 metrics_summary.test <- metrics_summary(data = wheat, obs = obs, pred = pred, orientation = "PO", type = "regression")
 test_that('no error metrics_summary', { expect_false(inherits(metrics_summary.test, "try-error")) })
 
+test_that('grouped metrics_summary works with dplyr::reframe for regression', {
+  grouped_reg <- dplyr::bind_rows(list(wheat = metrica::wheat, barley = metrica::barley), .id = "id")
+  res <- grouped_reg %>%
+    dplyr::group_by(id) %>%
+    dplyr::reframe(metrics_summary(obs = obs, pred = pred, type = "regression")) %>%
+    dplyr::arrange(Metric)
+  expect_s3_class(res, "data.frame")
+  expect_equal(names(res), c("id", "Metric", "Score"))
+  expect_equal(nrow(res), 2 * nrow(metrics_summary.test))
+})
+
 #metrics_summary.test_stop_data <- try(metrics_summary(obs = wheat$obs, pred = wheat$pred, orientation = "PO", type = "regression"), silent = TRUE)
 #test_that("stop", { expect_true(inherits(metrics_summary.test_stop_data, "try-error")) })
 

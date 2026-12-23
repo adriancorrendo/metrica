@@ -448,12 +448,11 @@ head(multiple.sum)
 ``` r
 non_nested_summary <- nested.examples %>% unnest(cols = "data") %>% 
   group_by(id) %>% 
-  summarise(metrics_summary(obs = obs, pred = pred, type = "regression")) %>% 
+  reframe(metrics_summary(obs = obs, pred = pred, type = "regression")) %>% 
   dplyr::arrange(Metric)
 
 head(non_nested_summary)
 #> # A tibble: 6 × 3
-#> # Groups:   id [4]
 #>   id       Metric    Score
 #>   <chr>    <chr>     <dbl>
 #> 1 barley   AC       0.253 

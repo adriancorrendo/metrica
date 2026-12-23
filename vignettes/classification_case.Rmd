@@ -337,14 +337,14 @@ binary_folds_summary_2 <- non_nested_folds %>%
 binary_folds_summary_2
 ```
 
-#### 4.4.1.2. Using `summarise()` <br/>
+#### 4.4.1.2. Using `reframe()` <br/>
 
-```{r multiple_models unnested summarise}
+```{r multiple_models unnested reframe}
 
-# Using summarise()
+# Using reframe()
 binary_folds_summary_3 <- non_nested_folds %>% 
   dplyr::group_by(id) %>% 
-  dplyr::summarise(metrics_summary(obs = actual, pred = predicted, type = "classification")) %>%
+  dplyr::reframe(metrics_summary(obs = actual, pred = predicted, type = "classification")) %>%
   dplyr::arrange(Metric)
 
 

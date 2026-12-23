@@ -681,6 +681,43 @@ metrics_summary_1.test <- metrics_summary(data = binary, obs = labels, pred = pr
 # TEST
 test_that('no error metrics_summary_1', {expect_false(inherits(metrics_summary_1.test, "try-error")) })
 
+test_that('grouped metrics_summary works with dplyr::reframe for classification', {
+  grouped_df <- dplyr::bind_rows(list(fold_1 = binary, fold_2 = binary), .id = "id")
+  res <- grouped_df %>%
+    dplyr::group_by(id) %>%
+    dplyr::reframe(metrics_summary(obs = labels, pred = predictions, type = "classification")) %>%
+    dplyr::arrange(Metric)
+  expect_s3_class(res, "data.frame")
+  expect_equal(names(res), c("id", "Metric", "Score"))
+  expect_equal(nrow(res), 2 * nrow(metrics_summary_1.test))
+})
+
+test_that('classification_case multiple_models chunks run without dplyr summarise errors', {
+  vignette_path <- testthat::test_path("..", "..", "vignettes", "classification_case.Rmd")
+  skip_if_not(file.exists(vignette_path))
+  skip_if_not_installed("knitr")
+  skip_if_not_installed("purrr")
+  skip_if_not_installed("tidyr")
+
+  lines <- readLines(vignette_path, warn = FALSE)
+  start_idx <- grep("^### 4\\.4\\. Multiple models", lines)
+  end_idx <- grep("^## 5\\. Visual Assessment", lines)
+  skip_if_not(length(start_idx) == 1L && length(end_idx) == 1L && end_idx > start_idx)
+
+  tmp_rmd <- tempfile(fileext = ".Rmd")
+  tmp_r <- tempfile(fileext = ".R")
+  on.exit(unlink(c(tmp_rmd, tmp_r)), add = TRUE)
+  writeLines(lines[start_idx:(end_idx - 1L)], tmp_rmd)
+  knitr::purl(tmp_rmd, output = tmp_r, documentation = 0, quiet = TRUE)
+
+  env <- new.env(parent = globalenv())
+  env$binary_landCover <- metrica::land_cover
+  env$unnest <- tidyr::unnest
+  expect_error(source(tmp_r, local = env), NA)
+  expect_true(exists("binary_folds_summary_3", envir = env))
+  expect_equal(env$binary_folds_summary_3, dplyr::ungroup(env$binary_folds_summary))
+})
+
 # 16. P4
 p4_1.test <- p4(data = binary, obs = labels, pred = predictions, tidy = FALSE, pos_level = 1)
 p4_2.test <- p4(data = binary, obs = labels, pred = predictions, tidy = TRUE, pos_level = 1)

@@ -327,7 +327,7 @@ head(multiple.sum)
 ```{r warning=F, message=F}
 non_nested_summary <- nested.examples %>% unnest(cols = "data") %>% 
   group_by(id) %>% 
-  summarise(metrics_summary(obs = obs, pred = pred, type = "regression")) %>% 
+  reframe(metrics_summary(obs = obs, pred = pred, type = "regression")) %>% 
   dplyr::arrange(Metric)
 
 head(non_nested_summary)
