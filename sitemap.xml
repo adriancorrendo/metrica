@@ -1,312 +1,106 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/404.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/CODE_OF_CONDUCT.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/CONTRIBUTING.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/LICENSE-text.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/LICENSE.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/articles/Cheatsheet.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/articles/JOSS_publication.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/articles/Shinyapp.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/articles/apsim_open.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/articles/available_metrics_classification.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/articles/available_metrics_regression.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/articles/classification_case.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/articles/index.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/articles/regression_case.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/authors.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/index.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/news/index.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/AC.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/AUC_roc.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/B0_sma.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/B1_sma.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/CCC.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/E1.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/Erel.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/KGE.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/LCS.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/MAE.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/MAPE.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/MASE.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/MBE.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/MIC.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/MLA.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/MLP.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/MSE.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/NSE.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/PAB.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/PBE.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/PLA.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/PLP.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/PPB.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/R2.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/RAC.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/RAE.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/RMAE.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/RMLA.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/RMLP.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/RMSE.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/RRMSE.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/RSE.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/RSR.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/RSS.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/SB.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/SDSD.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/SMAPE.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/TSS.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/Ub.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/Uc.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/Ue.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/Xa.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/accuracy.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/agf.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/balacc.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/barley.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/bland_altman_plot.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/bmi.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/chickpea.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/confusion_matrix.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/csi.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/d.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/d1.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/d1r.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/dcorr.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/deltap.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/density_plot.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/error_rate.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/fmi.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/fscore.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/gmean.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/import_apsim_db.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/import_apsim_out.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/index.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/iqRMSE.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/khat.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/lambda.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/land_cover.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/likelihood_ratios.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/maize_phenology.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/mcc.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/metrica-package.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/metrics_summary.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/npv.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/p4.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/precision.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/prevalence.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/r.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/recall.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/scatter_plot.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/sorghum.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/specificity.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/tiles_plot.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/uSD.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/var_u.html</loc>
-  </url>
-  <url>
-    <loc>https://adriancorrendo.github.io/metrica/reference/wheat.html</loc>
-  </url>
+<urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
+<url><loc>https://adriancorrendo.github.io/metrica/404.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/CODE_OF_CONDUCT.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/CONTRIBUTING.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/LICENSE-text.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/LICENSE.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/articles/Cheatsheet.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/articles/JOSS_publication.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/articles/Shinyapp.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/articles/apsim_open.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/articles/available_metrics_classification.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/articles/available_metrics_regression.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/articles/classification_case.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/articles/index.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/articles/regression_case.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/authors.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/index.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/news/index.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/AC.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/AUC_roc.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/B0_sma.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/B1_sma.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/CCC.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/E1.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/Erel.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/KGE.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/LCS.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/MAE.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/MAPE.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/MASE.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/MBE.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/MIC.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/MLA.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/MLP.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/MSE.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/NSE.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/PAB.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/PBE.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/PLA.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/PLP.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/PPB.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/R2.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/RAC.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/RAE.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/RMAE.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/RMLA.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/RMLP.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/RMSE.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/RRMSE.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/RSE.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/RSR.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/RSS.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/SB.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/SDSD.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/SMAPE.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/TSS.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/Ub.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/Uc.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/Ue.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/Xa.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/accuracy.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/agf.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/balacc.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/barley.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/bland_altman_plot.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/bmi.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/chickpea.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/confusion_matrix.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/csi.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/d.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/d1.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/d1r.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/dcorr.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/deltap.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/density_plot.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/error_rate.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/fmi.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/fscore.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/gmean.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/import_apsim_db.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/import_apsim_out.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/index.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/iqRMSE.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/khat.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/lambda.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/land_cover.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/likelihood_ratios.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/maize_phenology.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/mcc.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/metrica-package.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/metrics_summary.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/npv.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/p4.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/precision.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/prevalence.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/r.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/recall.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/scatter_plot.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/sorghum.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/specificity.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/tiles_plot.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/uSD.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/var_u.html</loc></url>
+<url><loc>https://adriancorrendo.github.io/metrica/reference/wheat.html</loc></url>
 </urlset>
+
