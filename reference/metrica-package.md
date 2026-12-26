@@ -32,6 +32,9 @@ Useful links:
 
 Authors:
 
+- Adrian A. Correndo <acorrend@uoguelph.ca>
+  ([ORCID](https://orcid.org/0000-0002-4172-289X)) \[copyright holder\]
+
 - Luiz H. Moro Rosso <lhmrosso@ksu.edu>
   ([ORCID](https://orcid.org/0000-0002-8642-911X))
 
