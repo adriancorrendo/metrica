@@ -31,11 +31,7 @@ tiles_plot(
 - data:
 
   (Optional) argument to call an existing data frame containing the
-  data. Leave it out inside
-  [`dplyr::summarise()`](https://dplyr.tidyverse.org/reference/summarise.html)
-  or
-  [`dplyr::reframe()`](https://dplyr.tidyverse.org/reference/reframe.html)
-  to evaluate each group separately.
+  data.
 
 - obs:
 

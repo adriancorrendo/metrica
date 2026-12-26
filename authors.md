@@ -26,7 +26,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/adriancorrendo/metrica/blob/master/inst/CITATION)
+[`inst/CITATION`](https://github.com/adriancorrendo/metrica/blob/v2.1.1/inst/CITATION)
 
 Correndo, A.A., et al., (2022). metrica: an R package to evaluate
 prediction performance of regression and classification point-forecast

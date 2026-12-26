@@ -31,11 +31,7 @@ density_plot(
 - data:
 
   (Optional) argument to call an existing data frame containing the
-  data. Leave it out inside
-  [`dplyr::summarise()`](https://dplyr.tidyverse.org/reference/summarise.html)
-  or
-  [`dplyr::reframe()`](https://dplyr.tidyverse.org/reference/reframe.html)
-  to evaluate each group separately.
+  data.
 
 - obs:
 
@@ -132,6 +128,11 @@ density_plot(obs = X, pred = Y)
 #>   method                  from   
 #>   heightDetails.titleGrob ggplot2
 #>   widthDetails.titleGrob  ggplot2
+#> Warning: The dot-dot notation (`..level..`) was deprecated in ggplot2 3.4.0.
+#> ℹ Please use `after_stat(level)` instead.
+#> ℹ The deprecated feature was likely used in the metrica package.
+#>   Please report the issue at
+#>   <https://github.com/adriancorrendo/metrica/issues>.
 
 # }
 ```

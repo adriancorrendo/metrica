@@ -25,9 +25,7 @@ This function will generate a data frame object from an APSIM Classic
 
 ## Note
 
-Note: It imports one file at a time. To import all the files in a
-folder, see
-[`import_apsim_all`](https://adriancorrendo.github.io/metrica/reference/import_apsim_all.md).
+Note: It imports one file at a time.
 
 ## Examples
 
