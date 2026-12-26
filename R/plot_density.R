@@ -67,7 +67,7 @@ density_plot <- function(data=NULL,
   pred <- values$pred
   
   # Add global variable
-  ..level.. <- NULL
+  level <- NULL
   
   # STOP. Specify metrics_list
   if (print_metrics == TRUE & is.null(metrics_list)) {
@@ -119,7 +119,7 @@ density_plot <- function(data=NULL,
                                                 min({{obs}})))),
                                     round(max(c(max({{pred}}), 
                                                 max({{obs}}))))))+
-      ggplot2::stat_density_2d(ggplot2::aes(fill = ..level..), geom = "polygon", n = n)+
+      ggplot2::stat_density_2d(ggplot2::aes(fill = ggplot2::after_stat(level)), geom = "polygon", n = n)+
       { if (!is.null(colors[[1]]))
       ggplot2::scale_fill_gradient(low = palette[[1]], high = palette[[2]]) } +
       # 1:1 line
@@ -159,7 +159,7 @@ if (orientation == "OP"){
                                                 min({{obs}})))),
                                     round(max(c(max({{pred}}), 
                                                 max({{obs}}))))))+
-      ggplot2::stat_density_2d(ggplot2::aes(fill = ..level..), geom = "polygon", n = n)+
+      ggplot2::stat_density_2d(ggplot2::aes(fill = ggplot2::after_stat(level)), geom = "polygon", n = n)+
       { if (!is.null(colors[[1]]))
       ggplot2::scale_fill_gradient(low = palette[[1]], high = palette[[2]]) } +
       #viridis::scale_fill_viridis(option = "cividis", direction = -1)+
