@@ -4,6 +4,7 @@
 #' or true negative rate -TNR-)  
 #' for a nominal/categorical predicted-observed dataset.
 #' @param data (Optional) argument to call an existing data frame containing the data.
+#' Leave it out inside `dplyr::summarise()` or `dplyr::reframe()` to evaluate each group separately.
 #' @param obs Vector with observed values (character | factor).
 #' @param pred Vector with predicted values (character | factor).
 #' @param atom Logical operator (TRUE/FALSE) to decide if the estimate is made for 
@@ -45,6 +46,7 @@
 #' 
 #' For the formula and more details, see 
 #' [online-documentation](https://adriancorrendo.github.io/metrica/articles/available_metrics_classification.html)
+#' @inheritSection confusion_matrix Classes missing from predictions or observations
 #' @references
 #' Ting K.M. (2017)
 #' Sensitivity and Specificity. 
@@ -82,8 +84,8 @@ specificity <- function(data=NULL, obs, pred,
                         tidy = FALSE, na.rm = TRUE){
   # Specificity  
   matrix <- rlang::eval_tidy(
-    data = data,
-    rlang::quo(table({{pred}}, {{obs}}) ) )
+    data = check_groups(data),
+    rlang::quo(square_table({{pred}}, {{obs}}, na.rm = na.rm) ) )
   
   #levels <- nrow(matrix)
   
@@ -99,7 +101,7 @@ specificity <- function(data=NULL, obs, pred,
       TN <- matrix[[1]]
       TNFP <- matrix[[1]] + matrix[[2]] }
     
-    spec <- TN / TNFP  }
+    spec <- score_ratio(TN, TNFP, "specificity")  }
   
   # If multinomial
   if (nrow(matrix) > 2) {
@@ -110,9 +112,9 @@ specificity <- function(data=NULL, obs, pred,
     TN   <- sum(matrix) - (TPFP + TPFN - TP)
     FP   <- TPFP - TP 
     
-    if (atom == TRUE) { spec <- TN / (TN + FP) }
+    if (atom == TRUE) { spec <- score_ratio(TN, TN + FP, "specificity") }
     
-    if (atom == FALSE) { spec <- mean(TN / (TN + FP)) }
+    if (atom == FALSE) { spec <- mean(score_ratio(TN, TN + FP, "specificity")) }
   }
   
   if (tidy==TRUE){ return(as.data.frame(spec)) }
@@ -130,8 +132,8 @@ selectivity <- function(data=NULL, obs, pred,
                         tidy = FALSE, na.rm = TRUE){
   # Selectivity  
   matrix <- rlang::eval_tidy(
-    data = data,
-    rlang::quo(table({{pred}}, {{obs}}) ) )
+    data = check_groups(data),
+    rlang::quo(square_table({{pred}}, {{obs}}, na.rm = na.rm) ) )
   
   #levels <- nrow(matrix)
   
@@ -147,7 +149,7 @@ selectivity <- function(data=NULL, obs, pred,
       TN <- matrix[[1]]
       TNFP <- matrix[[1]] + matrix[[2]] }
     
-    selectivity <- TN / TNFP  }
+    selectivity <- score_ratio(TN, TNFP, "specificity")  }
   
   # If multinomial
   if (nrow(matrix) > 2) {
@@ -158,9 +160,9 @@ selectivity <- function(data=NULL, obs, pred,
     TN   <- sum(matrix) - (TPFP + TPFN - TP)
     FP   <- TPFP - TP 
     
-    if (atom == TRUE) { selectivity <- TN / (TN + FP) }
+    if (atom == TRUE) { selectivity <- score_ratio(TN, TN + FP, "specificity") }
     
-    if (atom == FALSE) { selectivity <- mean(TN / (TN + FP)) }
+    if (atom == FALSE) { selectivity <- mean(score_ratio(TN, TN + FP, "specificity")) }
   }
   
   if (tidy==TRUE){ return(as.data.frame(selectivity)) }
@@ -178,8 +180,8 @@ TNR <- function(data=NULL, obs, pred,
                 tidy = FALSE, na.rm = TRUE){
   # Selectivity  
   matrix <- rlang::eval_tidy(
-    data = data,
-    rlang::quo(table({{pred}}, {{obs}}) ) )
+    data = check_groups(data),
+    rlang::quo(square_table({{pred}}, {{obs}}, na.rm = na.rm) ) )
   
   #levels <- nrow(matrix)
   
@@ -195,7 +197,7 @@ TNR <- function(data=NULL, obs, pred,
       TN <- matrix[[1]]
       TNFP <- matrix[[1]] + matrix[[2]] }
     
-    TNR <- TN / TNFP  }
+    TNR <- score_ratio(TN, TNFP, "specificity")  }
   
   # If multinomial
   if (nrow(matrix) > 2) {
@@ -206,9 +208,9 @@ TNR <- function(data=NULL, obs, pred,
     TN   <- sum(matrix) - (TPFP + TPFN - TP)
     FP   <- TPFP - TP 
     
-    if (atom == TRUE) { TNR <- TN / (TN + FP) }
+    if (atom == TRUE) { TNR <- score_ratio(TN, TN + FP, "specificity") }
     
-    if (atom == FALSE) { TNR <- mean(TN / (TN + FP)) }
+    if (atom == FALSE) { TNR <- mean(score_ratio(TN, TN + FP, "specificity")) }
   }
   
   if (tidy==TRUE){ return(as.data.frame(TNR)) }
@@ -226,8 +228,8 @@ FPR <- function(data=NULL, obs, pred,
                 tidy = FALSE, na.rm = TRUE){
   # False Positive Rate (FPR)
   matrix <- rlang::eval_tidy(
-    data = data,
-    rlang::quo(table({{pred}}, {{obs}}) ) )
+    data = check_groups(data),
+    rlang::quo(square_table({{pred}}, {{obs}}, na.rm = na.rm) ) )
   
   #levels <- nrow(matrix)
   
@@ -243,7 +245,7 @@ FPR <- function(data=NULL, obs, pred,
       TN <- matrix[[1]]
       TNFP <- matrix[[1]] + matrix[[2]] }
     
-    spec <- TN / TNFP  }
+    spec <- score_ratio(TN, TNFP, "specificity")  }
   
   # If multinomial
   if (nrow(matrix) > 2) {
@@ -254,9 +256,9 @@ FPR <- function(data=NULL, obs, pred,
     TN   <- sum(matrix) - (TPFP + TPFN - TP)
     FP   <- TPFP - TP 
     
-    if (atom == TRUE) { spec <- TN / (TN + FP) }
+    if (atom == TRUE) { spec <- score_ratio(TN, TN + FP, "specificity") }
     
-    if (atom == FALSE) { spec <- mean( TN / (TN + FP) ) }
+    if (atom == FALSE) { spec <- mean( score_ratio(TN, TN + FP, "specificity") ) }
   }
   # Formula
   FPR <- 1 - spec

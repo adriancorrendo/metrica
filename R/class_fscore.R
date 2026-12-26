@@ -2,6 +2,7 @@
 #' @name fscore
 #' @description It estimates the F-score for a nominal/categorical predicted-observed dataset.
 #' @param data (Optional) argument to call an existing data frame containing the data.
+#' Leave it out inside `dplyr::summarise()` or `dplyr::reframe()` to evaluate each group separately.
 #' @param obs Vector with observed values (character | factor).
 #' @param pred Vector with predicted values (character | factor).
 #' @param B Numeric value indicating the weight (a.k.a. B or beta) to be applied to the 
@@ -39,6 +40,7 @@
 #' The closer to 1 the better. Values towards zero indicate low performance. 
 #' For the formula and more details, see 
 #' [online-documentation](https://adriancorrendo.github.io/metrica/articles/available_metrics_classification.html)
+#' @inheritSection confusion_matrix Classes missing from predictions or observations
 #' @references
 #' Goutte, C., Gaussier, E. (2005).
 #' A Probabilistic Interpretation of Precision, Recall and F-Score, with Implication for Evaluation. 
@@ -73,8 +75,8 @@ fscore <- function(data=NULL, obs, pred,
                    tidy = FALSE, na.rm = TRUE){
   
   matrix <- rlang::eval_tidy(
-    data = data,
-    rlang::quo(table({{pred}}, {{obs}}) ) )
+    data = check_groups(data),
+    rlang::quo(square_table({{pred}}, {{obs}}, na.rm = na.rm) ) )
   
   # If binomial
   if (nrow(matrix) == 2){
@@ -92,8 +94,8 @@ fscore <- function(data=NULL, obs, pred,
       TN <- matrix[[1]]
       N <- matrix[[1]] + matrix[[2]] }
     
-    rec <- TP/ (TPFN) 
-    prec <- TP/ (TPFP)
+    rec <- score_ratio(TP, TPFN, "recall") 
+    prec <- score_ratio(TP, TPFP, "precision")
     #spec <- TN/N
     
   }
@@ -113,15 +115,15 @@ fscore <- function(data=NULL, obs, pred,
     FP   <- TPFP - TP 
     
       if (atom == FALSE) { 
-        prec <- mean(correct / total_pred)
-        rec <- mean(correct / total_actual) 
+        prec <- mean(score_ratio(correct, total_pred, "precision"))
+        rec <- mean(score_ratio(correct, total_actual, "recall")) 
         #spec <- mean( TN / (TN + FP) )
         warning("For multiclass cases, the fscore should be estimated at a class level. Please, consider using `atom = TRUE`")
         }
       
       if (atom == TRUE) { 
-        prec <- correct / total_pred
-        rec <- correct / total_actual
+        prec <- score_ratio(correct, total_pred, "precision")
+        rec <- score_ratio(correct, total_actual, "recall")
         #spec <- TN / (TN + FP)
         } 
     
@@ -130,6 +132,8 @@ fscore <- function(data=NULL, obs, pred,
   
   # Formula
   fscore <- (1 + B ^ 2) * (prec * rec) / ((B ^ 2 * prec) + rec)
+  # No correct predictions (precision = recall = 0)
+  fscore[which(prec + rec == 0)] <- 0
   
   if (tidy==TRUE){
     return(as.data.frame(fscore)) }

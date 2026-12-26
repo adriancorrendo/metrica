@@ -7,7 +7,8 @@
 AUC_roc(data = NULL, obs, pred, tidy = FALSE, na.rm = TRUE)
 }
 \arguments{
-\item{data}{(Optional) argument to call an existing data frame containing the data.}
+\item{data}{(Optional) argument to call an existing data frame containing the data.
+Leave it out inside \code{dplyr::summarise()} or \code{dplyr::reframe()} to evaluate each group separately.}
 
 \item{obs}{Vector with observed values (character | factor).}
 
@@ -25,15 +26,18 @@ an object of class \code{numeric} within a \code{list} (if tidy = FALSE) or with
 }
 \description{
 The AUC estimates the area under the receiver operator
-curve (ROC) for a nominal/categorical predicted-observed dataset using the
-Mann-Whitney U-statistic.
+curve (ROC) for a nominal/categorical predicted-observed dataset, following the
+trapezoid approach.
 }
 \details{
 The AUC tests whether positives are ranked higher than negatives. It is
 simply the area under the ROC curve.
 
-The AUC estimation of this function follows the procedure described by
-Hand & Till (2001). The AUC_roc estimated following the trapezoid approach is
+This function applies to predicted classes only, not to predicted probabilities.
+With predicted classes, the ROC curve has a single point (FPR, recall). An AUC
+estimated from predicted probabilities would generally be different.
+
+The AUC_roc estimated following the trapezoid approach is
 equivalent to the average between recall and specificity (Powers, 2011), which is
 equivalent to the balanced accuracy (\code{balacc}):
 
@@ -59,6 +63,31 @@ Finally, the AUC is directly related to the Gini-index (a.k.a. G1) since Gini + 
 For the formula and more details, see
 \href{https://adriancorrendo.github.io/metrica/articles/available_metrics_classification.html}{online-documentation}
 }
+\section{Classes missing from predictions or observations}{
+
+The confusion matrix always includes every class present in either the
+observed or the predicted values, in the same order in rows and columns, so it
+is a square (n x n) matrix over all the n classes (Opitz, 2024). If a
+class is never predicted, its precision is undefined (zero denominator), and
+the same occurs with the recall of a class that is never observed. Following
+Opitz and Burst (2019), undefined scores are set to 0 with a warning, and they
+are included in the average of the classes. The complementary error rates
+(e.g. FDR = 1 - precision) are therefore set to 1. In the related context of
+cross-validation, Forman and Scholz (2010) showed that skipping the folds with
+an undefined F-score, instead of using 0, biases the average upwards.
+
+Opitz, J. (2024). A Closer Look at Classification Evaluation Metrics and a
+Critical Reflection of Common Evaluation Practice.
+\emph{Trans. Assoc. Comput. Linguist. 12, 820-836.} \doi{10.1162/tacl_a_00675}
+
+Opitz, J., Burst, S. (2019). Macro F1 and Macro F1. \emph{arXiv preprint.}
+\doi{10.48550/arXiv.1911.03347}
+
+Forman, G., Scholz, M. (2010). Apples-to-apples in cross-validation studies:
+pitfalls in classifier performance measurement.
+\emph{ACM SIGKDD Explor. Newsl. 12(1), 49-57.} \doi{10.1145/1882471.1882479}
+}
+
 \examples{
 \donttest{
 set.seed(123)

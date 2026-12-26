@@ -3,6 +3,7 @@
 #' @description It estimates the Willmott's index of agreement (d) for a 
 #' continuous predicted-observed dataset.
 #' @param data (Optional) argument to call an existing data frame containing the data.
+#' Leave it out inside `dplyr::summarise()` or `dplyr::reframe()` to evaluate each group separately.
 #' @param obs Vector with observed values (numeric).
 #' @param pred Vector with predicted values (numeric).
 #' @param tidy Logical operator (TRUE/FALSE) to decide the type of return. TRUE 
@@ -15,6 +16,9 @@
 #' It measures both accuracy and precision using squared residuals. It is bounded between 0 and 1. 
 #' The disadvantage is that d is an asymmetric index, that is, dependent to what is orientation of
 #' predicted and observed values.
+#' 
+#' \deqn{d = 1 - \frac{\sum{(O_i - P_i)^2}}{\sum{(|P_i - \bar{O}| + |O_i - \bar{O}|)^2}}}
+#' 
 #' For the formula and more details, see [online-documentation](https://adriancorrendo.github.io/metrica/articles/available_metrics_regression.html)
 #' @references
 #' Willmott (1981). 
@@ -35,10 +39,16 @@ d <- function(data = NULL,
               pred,
               tidy = FALSE,
               na.rm = TRUE) {
+  # Evaluate obs and pred, removing incomplete pairs if na.rm = TRUE
+  values <- eval_obs_pred(data, {{obs}}, {{pred}}, na.rm)
+  data <- NULL
+  obs <- values$obs
+  pred <- values$pred
+  
   d <- rlang::eval_tidy(
     data=data,
     rlang::quo(
-    1-((sum(({{obs}}-{{pred}})^2))/sum((abs({{obs}}-mean({{pred}}))+
+    1-((sum(({{obs}}-{{pred}})^2))/sum((abs({{obs}}-mean({{obs}}))+
                                   abs({{pred}}-mean({{obs}})))^2))
     )
   )

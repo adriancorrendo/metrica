@@ -3,6 +3,7 @@
 #' @description It calculates the slope (B1) for the bivariate linear relationship
 #' between predicted and observed values following the SMA regression.
 #' @param data (Optional) argument to call an existing data frame containing the data.
+#' Leave it out inside `dplyr::summarise()` or `dplyr::reframe()` to evaluate each group separately.
 #' @param obs Vector with observed values (numeric).
 #' @param pred Vector with predicted values (numeric).
 #' @param orientation Argument of class string specifying the axis
@@ -20,7 +21,7 @@
 #' @references 
 #' Warton et al. (2006). 
 #' Bivariate line-fitting methods for allometry. 
-#' _Biol. Rev. Camb. Philos. Soc. 81, 259–291._ \doi{10.1002/1521-4036(200203)44:2<161::AID-BIMJ161>3.0.CO;2-N}
+#' _Biol. Rev. Camb. Philos. Soc. 81, 259–291._ \doi{10.1017/S1464793106007007}
 #' @examples 
 #' \donttest{
 #' set.seed(1)
@@ -38,6 +39,12 @@ B1_sma <- function(data = NULL,
                    tidy = FALSE,
                    orientation = "PO",
                    na.rm = TRUE) {
+  # Evaluate obs and pred, removing incomplete pairs if na.rm = TRUE
+  values <- eval_obs_pred(data, {{obs}}, {{pred}}, na.rm)
+  data <- NULL
+  obs <- values$obs
+  pred <- values$pred
+  
   sdev.pred <- rlang::eval_tidy(
     data = data,
     rlang::quo(sqrt(sum(({{pred}} - mean({{pred}}))^2)/length({{pred}})) ) )

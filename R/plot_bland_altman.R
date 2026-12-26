@@ -3,6 +3,7 @@
 #' @description It creates a scatter plot of the difference between observed and predicted 
 #' values (obs-pred) vs. observed values. 
 #' @param data (Optional) argument to call an existing data frame containing the data.
+#' Leave it out inside `dplyr::summarise()` or `dplyr::reframe()` to evaluate each group separately.
 #' @param obs Vector with observed values (numeric).
 #' @param pred Vector with predicted values (numeric).
 #' @param shape_type number indicating the shape type for the data points.
@@ -50,6 +51,12 @@ bland_altman_plot <- function(data=NULL,
                               limitsline_size = NULL,
                               limitsline_color = NULL,
                               na.rm = TRUE){
+  # Evaluate obs and pred, removing incomplete pairs if na.rm = TRUE
+  values <- eval_obs_pred(data, {{obs}}, {{pred}}, na.rm)
+  data <- NULL
+  obs <- values$obs
+  pred <- values$pred
+  
   plot <- rlang::eval_tidy(
     data = data,
     rlang::quo(

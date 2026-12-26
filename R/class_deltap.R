@@ -3,6 +3,7 @@
 #' @description \code{deltap} estimates the Markedness or deltaP for a nominal/categorical 
 #' predicted-observed dataset.
 #' @param data (Optional) argument to call an existing data frame containing the data.
+#' Leave it out inside `dplyr::summarise()` or `dplyr::reframe()` to evaluate each group separately.
 #' @param obs Vector with observed values (character | factor).
 #' @param pred Vector with predicted values (character | factor).
 #' @param pos_level Integer, for binary cases, indicating the order (1|2) of the level 
@@ -31,6 +32,7 @@
 #' 
 #' For the formula and more details, see 
 #' [online-documentation](https://adriancorrendo.github.io/metrica/articles/available_metrics_classification.html)
+#' @inheritSection confusion_matrix Classes missing from predictions or observations
 #' @references
 #' Powers, D.M.W. (2011). 
 #' Evaluation: From Precision, Recall and F-Measure to ROC, Informedness, Markedness & Correlation. 
@@ -53,8 +55,8 @@ deltap <- function(data=NULL, obs, pred,
                 tidy = FALSE, na.rm = TRUE){
   
   matrix <- rlang::eval_tidy(
-    data = data,
-    rlang::quo(table({{pred}}, {{obs}}) ) )
+    data = check_groups(data),
+    rlang::quo(square_table({{pred}}, {{obs}}, na.rm = na.rm) ) )
   
   # If binomial
   if (nrow(matrix) == 2){
@@ -66,8 +68,8 @@ deltap <- function(data=NULL, obs, pred,
     TNFP <- matrix[[4]] + matrix[[3]]
     TNFN <- matrix[[4]] + matrix[[2]] 
     
-    prec <- TP/ TPFP
-    npv <- TN / TNFN
+    prec <- score_ratio(TP, TPFP, "precision")
+    npv <- score_ratio(TN, TNFN, "negative predictive value")
     }
     
     if (pos_level == 2){ 
@@ -78,8 +80,8 @@ deltap <- function(data=NULL, obs, pred,
       TNFP <- matrix[[1]] + matrix[[2]]
       TNFN <- matrix[[1]] + matrix[[3]]  
       
-      prec <- TP/ TPFP
-      npv <- TN / TNFN
+      prec <- score_ratio(TP, TPFP, "precision")
+      npv <- score_ratio(TN, TNFN, "negative predictive value")
     }
     
     # Formula
@@ -108,12 +110,12 @@ deltap <- function(data=NULL, obs, pred,
     # npv <- TN / (TN+FN) }
     
     if (atom == TRUE) { 
-      prec <- correct / total_pred
-      npv <- TN / (TN + FN) }
+      prec <- score_ratio(correct, total_pred, "precision")
+      npv <- score_ratio(TN, TN + FN, "negative predictive value") }
     
     if (atom == FALSE) { 
-      prec <- mean(correct / total_pred)
-      npv <- mean(TN / (TN + FN)) }
+      prec <- mean(score_ratio(correct, total_pred, "precision"))
+      npv <- mean(score_ratio(TN, TN + FN, "negative predictive value")) }
     
     # Formula
     deltap <- prec + npv - 1
@@ -136,8 +138,8 @@ mk <- function(data=NULL, obs, pred,
                    tidy = FALSE, na.rm = TRUE){
   
   matrix <- rlang::eval_tidy(
-    data = data,
-    rlang::quo(table({{pred}}, {{obs}}) ) )
+    data = check_groups(data),
+    rlang::quo(square_table({{pred}}, {{obs}}, na.rm = na.rm) ) )
   
   # If binomial
   if (nrow(matrix) == 2){
@@ -149,8 +151,8 @@ mk <- function(data=NULL, obs, pred,
       TNFP <- matrix[[4]] + matrix[[3]]
       TNFN <- matrix[[4]] + matrix[[2]] 
       
-      prec <- TP/ TPFP
-      npv <- TN / TNFN
+      prec <- score_ratio(TP, TPFP, "precision")
+      npv <- score_ratio(TN, TNFN, "negative predictive value")
     }
     
     if (pos_level == 2){ 
@@ -161,8 +163,8 @@ mk <- function(data=NULL, obs, pred,
       TNFP <- matrix[[1]] + matrix[[2]]
       TNFN <- matrix[[1]] + matrix[[3]]  
       
-      prec <- TP/ TPFP
-      npv <- TN / TNFN
+      prec <- score_ratio(TP, TPFP, "precision")
+      npv <- score_ratio(TN, TNFN, "negative predictive value")
     }
     
     # Formula
@@ -187,12 +189,12 @@ mk <- function(data=NULL, obs, pred,
     FN <- TPFN - TP
     
     if (atom == TRUE) { 
-      prec <- correct / total_pred
-      npv <- TN / (TN + FN) }
+      prec <- score_ratio(correct, total_pred, "precision")
+      npv <- score_ratio(TN, TN + FN, "negative predictive value") }
     
     if (atom == FALSE) { 
-      prec <- mean(correct / total_pred)
-      npv <- mean(TN / (TN + FN)) }
+      prec <- mean(score_ratio(correct, total_pred, "precision"))
+      npv <- mean(score_ratio(TN, TN + FN, "negative predictive value")) }
     
     # Formula
     mk <- prec + npv - 1

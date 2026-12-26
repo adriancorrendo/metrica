@@ -7,7 +7,8 @@
 RSR(data = NULL, obs, pred, tidy = FALSE, na.rm = TRUE)
 }
 \arguments{
-\item{data}{(Optional) argument to call an existing data frame containing the data.}
+\item{data}{(Optional) argument to call an existing data frame containing the data.
+Leave it out inside \code{dplyr::summarise()} or \code{dplyr::reframe()} to evaluate each group separately.}
 
 \item{obs}{Vector with observed values (numeric).}
 
@@ -24,12 +25,16 @@ an object of class \code{numeric} within a \code{list} (if tidy = FALSE) or with
 \verb{data frame} (if tidy = TRUE).
 }
 \description{
-It estimates the MSE normalized by the standard deviation of observed values
+It estimates the RMSE normalized by the standard deviation of observed values
 following Moriasi et al. (2007).
 }
 \details{
 The RSR normalizes the Root Mean Squared Error (RMSE) using the standard
-deviation of observed values. It goes from an optimal value of 0 to infinity.
+deviation of observed values (Moriasi et al., 2007):
+
+\eqn{RSR = \frac{RMSE}{STDEV_{obs}} = \frac{\sqrt{\sum{(O_i - P_i)^2}}}{\sqrt{\sum{(O_i - \bar{O})^2}}} }
+
+It goes from an optimal value of 0 to infinity.
 Based on RSR, Moriasi et al. (2007) indicates performance ratings as:
 i) very-good (0-0.50), ii) good (0.50-0.60), iii) satisfactory (0.60-0.70), or
 iv) unsatisfactory (>0.70).

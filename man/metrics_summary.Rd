@@ -16,7 +16,8 @@ metrics_summary(
 )
 }
 \arguments{
-\item{data}{argument to call an existing data frame containing the data (optional).}
+\item{data}{argument to call an existing data frame containing the data (optional).
+Leave it out inside \code{dplyr::summarise()} or \code{dplyr::reframe()} to evaluate each group separately.}
 
 \item{obs}{vector with observed values (numeric).}
 
@@ -56,6 +57,12 @@ If looking for specific metrics, the user can pass a list of desired metrics usi
 argument “metrics_list” (e.g. metrics_list = c("R2","MAE", "RMSE", "RSR", "NSE", "KGE")).
 For the entire list of available metrics with formula,
 see \href{https://adriancorrendo.github.io/metrica/}{online-documentation}
+
+For data with groups, use \code{dplyr::group_by()} and \code{dplyr::reframe()} without the \code{data}
+argument, so \code{obs} and \code{pred} are taken from each group. With \code{data = .}, the pipe passes
+the whole data frame, so every group would get the same values. The metrics give a warning
+in that case if the data is grouped with \code{dplyr::group_by()}, but they cannot detect it
+when the groups are defined with the \code{.by} argument.
 }
 \examples{
 \donttest{
@@ -74,5 +81,11 @@ replace = TRUE), predictions = sample(c("True","False"), 100, replace = TRUE))
 #' # Get a metrics summary for a regression problem
 metrics_summary(binomial_case, obs = labels, pred = predictions,
 type = "classification")
+
+# Get a metrics summary for each group. Note that `data` is not specified
+grouped_case <- dplyr::bind_rows(list(wheat = wheat, barley = barley), .id = "crop")
+grouped_case <- dplyr::group_by(grouped_case, crop)
+dplyr::reframe(grouped_case, 
+               metrics_summary(obs = obs, pred = pred, type = "regression"))
 }
 }

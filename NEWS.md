@@ -1,11 +1,34 @@
-# metrica 2.1.1
+# metrica 2.2.0
 
-* Fixed vignette compatibility with current dplyr by replacing `summarise()` with `reframe()` where multiple rows are returned per group.
-* Resolved vignette rebuild failure in `classification_case.Rmd`.
+* Added `R2_ss()`, the traditional coefficient of determination based on sums of squares (1 - RSS/TSS). It is also available in `metrics_summary()`. It is mathematically equivalent to `NSE()`, while `R2()` remains the squared Pearson's correlation.
+* Added `import_apsim_all()` to import all the APSIM Classic (.out) or Next Generation (.db) files in a folder. Files with the same columns are combined into a single data frame, with the column `source_file` identifying each file. Otherwise, it returns a list (https://github.com/adriancorrendo/metrica/issues/8).
+* Corrected the `R2()` documentation, which stated that it may produce negative values.
+* `p4()` now supports multiclass cases, using the harmonic mean of the one-vs-rest P4 of each class following Seredin and Kopylov (2024) doi:10.1134/S1054661824701220. `atom = TRUE` returns the P4 of each class. Two-class results do not change. Thanks to Oleg Seredin for the suggestion.
+* Classification metrics no longer return wrong results or errors when a class is missing from the predictions or the observations (https://github.com/adriancorrendo/metrica/issues/41). `confusion_matrix()` now always returns a square matrix over all the classes (Opitz, 2024). Undefined scores (zero denominator) are set to 0 with a warning, following Opitz and Burst (2019). Forman and Scholz (2010) offer related support for not skipping undefined scores. When every class is present in both vectors, results do not change, except that `fscore()` and `agf()` return 0 instead of `NaN` for a class without correct predictions. Thanks to jibaer-izw for reporting it.
+* `na.rm` now works in all the functions. It was documented, but it was not used. With `na.rm = TRUE` (default), rows with a missing observation or prediction are removed. With `na.rm = FALSE`, the metrics return `NA`.
+* Metrics and plots now give a warning when `data` is a grouped data frame, because the groups are ignored (https://github.com/adriancorrendo/metrica/issues/10). For example, `R2(data = ., obs, pred)` within `summarise()` returns the same value for every group. To evaluate each group, leave out the `data` argument, as now shown in the documentation. Results do not change.
+* `MASE()` now sorts the observations by the `time` argument, given as a column (`time = Year`) or as its name (`time = "Year"`). The name was ignored unless the column was called `time`, so results change if the data was not already sorted. It also works with any column names for `obs` and `pred`. It was returning `NaN` or wrong values when they were not called `obs` and `pred`.
+* `mcc()`, `phi_coef()` and `khat()` no longer return `NA` with large samples, caused by an integer overflow.
+* `PAB()`, `PPB()`, `RMAE()`, `RSR()` and `lambda()` no longer fail when using the `data` argument.
+* `RMLA()` and `RMLP()` now return the square root of `MLA()` and `MLP()`, as documented. They were returning the same values as `MLA()` and `MLP()`.
+* `RSR()` now divides the RMSE by the standard deviation of the observed values, following equation 3 of Moriasi et al. (2007). It was dividing by the variance. The formula in the documentation was also corrected.
+* `csi()` and `jaccardindex()` now use the false negatives instead of the true negatives: TP / (TP + FP + FN). The documentation was also corrected.
+* `preval_t()` now uses the false positive rate (1 - specificity) in two-class cases. It was using the specificity. Multiclass cases were already correct.
+* Corrected the formulas and descriptions of several metrics in the documentation (vignettes and help pages) to match what the functions estimate. 
+* `lambda()` now follows the corrected equation of Duveiller et al. (2022) doi:10.1038/s41598-022-23771-z, including the kappa term. It only changes for negative correlations, where lambda is now 0. 
+* `d()` now follows the definition of Willmott (1981), using the mean of the observations in both terms of the denominator. One of them was using the mean of the predictions.
+* `AUC_roc()` now returns the average of recall and specificity in two-class cases, as documented. It was ranking correct against incorrect predictions instead of positives against negatives. The documentation now states that it applies to predicted classes only, not to predicted probabilities. Multiclass cases do not change.
+* `MAPE()` now takes the absolute value of the whole ratio. Results only change when there are negative observations.
+* `d1r()` now includes the second case of equation 5 of Willmott et al. (2012), so it is bounded between -1 and 1. Results only change when `d1r()` was negative.
 
 #####################################################################################################
 
 - PREVIOUS VERSIONS
+
+# metrica 2.1.1
+
+* Fixed vignette compatibility with current dplyr by replacing `summarise()` with `reframe()` where multiple rows are returned per group.
+* Resolved vignette rebuild failure in `classification_case.Rmd`.
 
 # metrica 2.1.0
 
@@ -21,6 +44,7 @@ Special thanks to Davide Chicco for suggesting this metric.
 
 4) fixing an error in the invF05 formula from the adjusted F-score metric (agf):
   - InvF0.5=(5/4) * ((npv * spec)/( (0.5^2*npv) +spec ))
+  - The F2 formula was also corrected in this version: F2=5 * ((rec * prec)/( (4*prec) +rec ))
 https://github.com/adriancorrendo/metrica/issues/37
 Special thanks to Gilles Koumou for pointing out the error and helping to fix it!
 

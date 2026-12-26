@@ -2,6 +2,7 @@
 #' @name KGE
 #' @description It estimates the KGE for a predicted-observed dataset.
 #' @param data (Optional) argument to call an existing data frame containing the data.
+#' Leave it out inside `dplyr::summarise()` or `dplyr::reframe()` to evaluate each group separately.
 #' @param obs Vector with observed values (numeric).
 #' @param pred Vector with predicted values (numeric).
 #' @param tidy Logical operator (TRUE/FALSE) to decide the type of return. TRUE 
@@ -34,6 +35,12 @@ KGE <- function(data=NULL,
                 pred,
                 tidy = FALSE,
                 na.rm = TRUE) {
+  # Evaluate obs and pred, removing incomplete pairs if na.rm = TRUE
+  values <- eval_obs_pred(data, {{obs}}, {{pred}}, na.rm)
+  data <- NULL
+  obs <- values$obs
+  pred <- values$pred
+  
   CVr <- rlang::eval_tidy(
     data=data,
     rlang::quo(

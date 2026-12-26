@@ -2,6 +2,7 @@
 #' @name uSD
 #' @description It estimates the (uSD) of observed or predicted values.
 #' @param data (Optional) argument to call an existing data frame containing the data.
+#' Leave it out inside `dplyr::summarise()` or `dplyr::reframe()` to evaluate each group separately.
 #' @param x Vector with numeric observed or predicted values.
 #' @param tidy Logical operator (TRUE/FALSE) to decide the type of return. TRUE 
 #' returns a data.frame, FALSE returns a list; Default : FALSE.
@@ -27,6 +28,10 @@ uSD <- function(data=NULL,
                 x,
                 tidy = FALSE,
                 na.rm = TRUE){
+  # Evaluate x, removing missing values if na.rm = TRUE
+  x <- eval_x(data, {{x}}, na.rm)
+  data <- NULL
+  
   uSD <- rlang::eval_tidy(
     data = data,
     rlang::quo(

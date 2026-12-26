@@ -2,6 +2,7 @@
 #' @name TSS
 #' @description It estimates the TSS for observed vector.
 #' @param data (Optional) argument to call an existing data frame containing the data.
+#' Leave it out inside `dplyr::summarise()` or `dplyr::reframe()` to evaluate each group separately.
 #' @param obs Vector with observed values (numeric).
 #' @param tidy Logical operator (TRUE/FALSE) to decide the type of return. TRUE 
 #' returns a data.frame, FALSE returns a list; Default : FALSE.
@@ -27,6 +28,10 @@ TSS <- function(data=NULL,
                 obs, 
                 tidy = FALSE,
                 na.rm = TRUE){
+  # Evaluate obs, removing missing values if na.rm = TRUE
+  obs <- eval_x(data, {{obs}}, na.rm)
+  data <- NULL
+  
   TSS <- rlang::eval_tidy(
     data = data,
     rlang::quo(

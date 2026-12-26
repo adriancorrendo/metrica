@@ -1,27 +1,37 @@
-# metrica 2.1.1
+# metrica 2.2.0
 
-* This is a patch resubmission fixing a vignette rebuild issue reported in CRAN checks.
-* In `classification_case.Rmd`, `dplyr::summarise()` was replaced with `dplyr::reframe()` in a context where multiple rows are returned per group.
-* No exported functions were changed.
+* This is a minor release that corrects the formulas or calculations of several metrics, so some results differ from version 2.1.1. All changes are described in NEWS.md.
+* Corrected metrics formulae: AUC_roc(), MAPE(), MASE(), RMLA(), RMLP(), RSR(), csi(), d(), d1r(), jaccardindex(), lambda() and preval_t().
+* Classification metrics now handle classes that are missing from the predictions or the observations.
+* The `na.rm` argument, already documented, now works in all functions.
+* New functions: R2_ss() and import_apsim_all(). p4() now supports multiclass cases.
 
 #########################################################################
 
-## 1. Local R CMD check results ─────────────────────── metrica 2.1.1 ────
-Duration: 56.6s
+## 1. Local R CMD check results ───────────────────────────── metrica 2.2.0 ────
+Date: 2026-12-25
+Duration: 45.4s
 
 0 errors ✔ | 0 warnings ✔ | 0 notes ✔
-
-R CMD check succeeded
 
 > sessionInfo()
 R version 4.5.2 (2025-10-31)
 Platform: aarch64-apple-darwin20
-Running under: macOS Sequoia 15.7.4
+Running under: macOS Sequoia 15.7.9
 
 ##############################################################################
 
 ## 2. WIN-DEVEL results
 
-Build log: https://win-builder.r-project.org/F1qO9qjw2erB
+Build log: 
 
-Status: 0 errors ✔ | 0 warnings ✔ | 0 notes ✔
+Status: 
+
+##############################################################################
+
+## 3. Reverse dependencies
+
+I checked the 2 reverse dependencies (apsimx and PAGE) against metrica 2.2.0.
+
+* apsimx: OK
+* PAGE: 1 NOTE, unrelated to metrica (RSQLite is declared in its Imports but not used).

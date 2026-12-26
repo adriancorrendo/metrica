@@ -7,7 +7,8 @@
 B1_sma(data = NULL, obs, pred, tidy = FALSE, orientation = "PO", na.rm = TRUE)
 }
 \arguments{
-\item{data}{(Optional) argument to call an existing data frame containing the data.}
+\item{data}{(Optional) argument to call an existing data frame containing the data.
+Leave it out inside \code{dplyr::summarise()} or \code{dplyr::reframe()} to evaluate each group separately.}
 
 \item{obs}{Vector with observed values (numeric).}
 
@@ -47,5 +48,5 @@ B1_sma(obs = X, pred = Y)
 \references{
 Warton et al. (2006).
 Bivariate line-fitting methods for allometry.
-\emph{Biol. Rev. Camb. Philos. Soc. 81, 259–291.} \doi{10.1002/1521-4036(200203)44:2<161::AID-BIMJ161>3.0.CO;2-N}
+\emph{Biol. Rev. Camb. Philos. Soc. 81, 259–291.} \doi{10.1017/S1464793106007007}
 }

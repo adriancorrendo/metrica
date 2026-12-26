@@ -20,7 +20,6 @@ knitr::opts_chunk$set(
 [![CRAN RStudio mirror downloads](https://cranlogs.r-pkg.org/badges/grand-total/metrica?color=blue)](https://r-pkg.org/pkg/metrica)
 [![CRAN RStudio mirror downloads](https://cranlogs.r-pkg.org/badges/last-month/metrica?color=blue)](https://r-pkg.org/pkg/metrica) <br/>
 
-[![AppVeyor build status](https://ci.appveyor.com/api/projects/status/github/adriancorrendo/metrica?branch=master&svg=true)](https://ci.appveyor.com/project/adriancorrendo/metrica)
 [![R-CMD-check](https://github.com/adriancorrendo/metrica/workflows/R-CMD-check/badge.svg)](https://github.com/adriancorrendo/metrica/actions)
 [![codecov](https://codecov.io/gh/adriancorrendo/metrica/branch/master/graph/badge.svg?token=CfK5NhXzYn)](https://app.codecov.io/gh/adriancorrendo/metrica)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.6474101.svg)](https://doi.org/10.5281/zenodo.6474101)
@@ -29,7 +28,7 @@ knitr::opts_chunk$set(
 <!-- badges: end -->
 
 ## Introduction <br/>
-<img src="man/figures/metrica_logo.png" align="right" height="150" style="float:right; height:150px;"> <br/>
+<img src="man/figures/metrica_logo.png" align="right" height="150" style="float:right; height:150px;" alt="metrica logo"> <br/>
 `metrica` is a compilation of more than 80 functions designed to quantitatively and visually evaluate the prediction performance of regression (continuous variables) and classification (categorical variables) point-forecast models (e.g. APSIM, DSSAT, DNDC, Supervised Machine Learning). `metrica` offers a toolbox with a wide spectrum of goodness of fit, error metrics, indices, and coefficients accounting for different aspects of the agreement between predicted and observed values, plus some basic visualization functions to assess models performance (e.g. confusion matrix, scatter with regression line; Bland-Altman plot) provided in customizable format (ggplot). 
 
 For supervised models, always keep in mind the concept of "cross-validation" since predicted values 
@@ -65,7 +64,16 @@ Check the Documentation at [https://adriancorrendo.github.io/metrica/](https://a
 
 ## Functions <br/>
 
-For regression models, it includes 4 plotting functions (scatter, tiles, density, & Bland-Altman plots), and 48 prediction performance scores including error metrics (MBE, MAE, RAE, RMAE, MAPE, SMAPE, MSE, RMSE, RRMSE, RSR, PBE, iqRMSE), error decomposition (MLA, MLP, PLA, PLP, PAB, PPB, SB, SDSD, LCS, Ub, Uc, Ue), model efficiency (NSE, E1, Erel, KGE), indices of agreement (d, d1, d1r, RAC, AC, lambda), goodness of fit (r, R2, RSS, TSS, RSE), adjusted correlation coefficients (CCC, Xa, distance correlation-dcorr-, maximal information coefficient -MIC-), variability (uSD, var_u), and symmetric regression coefficients (B0_sma, B1_sma). Specifically for time-series predictions, `metrica` also includes the Mean Absolute Scaled Error (MASE). <br/>
+For regression models, it includes 4 plotting functions (scatter, tiles, density,
+& Bland-Altman plots), and 51 prediction performance scores including error metrics
+(MBE, MAE, RAE, RMAE, MAPE, SMAPE, MSE, RMSE, RRMSE, RSR, PBE, iqRMSE), 
+error decomposition (MLA, MLP, RMLA, RMLP, PLA, PLP, PAB, PPB, SB, SDSD, LCS, Ub, Uc, Ue), 
+model efficiency (NSE, E1, Erel, KGE), indices of agreement (d, d1, d1r, RAC, 
+AC, lambda), goodness of fit (r, R2, R2_ss, RSS, TSS, RSE), adjusted correlation 
+coefficients (CCC, Xa, distance correlation-dcorr-, maximal information 
+coefficient -MIC-), variability (uSD, var_u), and symmetric regression coefficients 
+(B0_sma, B1_sma). Specifically for time-series predictions, `metrica` also 
+includes the Mean Absolute Scaled Error (MASE). <br/>
 
 For classification (binomial and multinomial) tasks, it includes a
 function to visualize the confusion matrix using ggplot2, and 27
@@ -80,8 +88,8 @@ positive and negative likelihood ratios (posLr, negLr), diagnostic odds
 ratio (dor), prevalence (preval), prevalence threshold (preval_t),
 critical success index (csi, a.k.a. threat score or Jaccard Index -jaccardindex-),
 false positive rate (FPR), false negative rate (FNR), false detection
-rate (FDR), false omission rate (FOR), and area under the ROC curve
-(AUC_roc). <br/>
+rate (FDR), false omission rate (FOR), area under the ROC curve
+(AUC_roc), and the P4-metric (p4). <br/>
 
 `metrica` also offers a function (\code{metrics_summary}) that allows users to run all prediction
 performance scores at once. The user just needs to specify the type of
@@ -327,7 +335,8 @@ head(multiple.sum)
 ```{r warning=F, message=F}
 non_nested_summary <- nested.examples %>% unnest(cols = "data") %>% 
   group_by(id) %>% 
-  summarise(metrics_summary(obs = obs, pred = pred, type = "regression")) %>% 
+  # Do not specify `data` here, so each group is evaluated separately
+  dplyr::reframe(metrics_summary(obs = obs, pred = pred, type = "regression")) %>% 
   dplyr::arrange(Metric)
 
 head(non_nested_summary)
@@ -475,6 +484,8 @@ multinomial_case %>% AUC_roc(data = ., obs = labels, pred = predictions, tidy=TR
 
 
 ## 4. Import data from APSIM
+
+Use `import_apsim_out()` (APSIM Classic, .out) or `import_apsim_db()` (APSIM Next Generation, .db) to import a single file, and `import_apsim_all()` to import all the files in a folder.
 
 Please, visit the [vignette](https://adriancorrendo.github.io/metrica/articles/apsim_open.html)
   

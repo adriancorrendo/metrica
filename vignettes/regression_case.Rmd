@@ -156,6 +156,31 @@ metrics_summary(data = wheat,
                 metrics_list = my.metrics) 
 
 ```
+
+### 4.1. Data with groups  
+To evaluate several groups (e.g. crops, sites, or models), use `group_by()` and leave out the `data` argument of the metrics, so `obs` and `pred` are taken from each group. With `data = .`, the pipe passes the whole data frame, so every group would get the same value.  
+
+For a single metric, use `summarise()`:  
+```{r grouped single metric}
+crops <- dplyr::bind_rows(list(wheat = metrica::wheat, 
+                               barley = metrica::barley), 
+                          .id = "crop")
+
+crops %>% 
+  dplyr::group_by(crop) %>% 
+  dplyr::summarise(R2 = R2(obs = obs, pred = pred)$R2)
+
+```
+
+The `metrics_summary()` function returns several rows per group, so use `reframe()`:  
+```{r grouped metrics summary}
+crops %>% 
+  dplyr::group_by(crop) %>% 
+  dplyr::reframe(metrics_summary(obs = obs, pred = pred, 
+                                 type = "regression",
+                                 metrics_list = my.metrics))
+
+```
 ## 5. Time series <br/>
 
 ### 5.1. Example of timeseries prediction

@@ -2,6 +2,7 @@
 #' @name mcc
 #' @description It estimates the \code{mcc} for a nominal/categorical predicted-observed dataset.
 #' @param data (Optional) argument to call an existing data frame containing the data.
+#' Leave it out inside `dplyr::summarise()` or `dplyr::reframe()` to evaluate each group separately.
 #' @param obs Vector with observed values (character | factor).
 #' @param pred Vector with predicted values (character | factor).
 #' @param pos_level Integer, for binary cases, indicating the order (1|2) of the level 
@@ -25,6 +26,7 @@
 #' 
 #' For the formula and more details, see 
 #' [online-documentation](https://adriancorrendo.github.io/metrica/articles/available_metrics_classification.html)
+#' @inheritSection confusion_matrix Classes missing from predictions or observations
 #' @references
 #' Chicco, D., Jurman, G. (2020)
 #' The advantages of the Matthews correlation coefficient (MCC) over F1 score and 
@@ -48,8 +50,8 @@ mcc <- function(data=NULL, obs, pred,
                 tidy = FALSE, na.rm = TRUE){
   
   matrix <- rlang::eval_tidy(
-    data = data,
-    rlang::quo(table({{pred}}, {{obs}}) ) )
+    data = check_groups(data),
+    rlang::quo(square_table({{pred}}, {{obs}}, na.rm = na.rm) ) )
   
   # If binomial
   if (nrow(matrix) == 2){
@@ -67,7 +69,7 @@ mcc <- function(data=NULL, obs, pred,
       FN <- matrix[[3]] }
     
     # MCC estimate
-    mcc <- (TP * TN - FP * FN) / sqrt( (TP+FP) * (TP+FN) * (TN+FP) * (TN+FN) ) 
+    mcc <- score_ratio(TP * TN - FP * FN, sqrt( (TP+FP) * (TP+FN) * (TN+FP) * (TN+FN) ), "Matthews correlation coefficient") 
     
     }
   
@@ -87,7 +89,7 @@ mcc <- function(data=NULL, obs, pred,
     cov_PP <- n_samples^2 - (P_sum %*% P_sum)
     cov_OO <- n_samples^2 - (O_sum %*% O_sum)
     
-    mcc <- sum(cov_OP / sqrt(cov_PP * cov_OO))
+    mcc <- score_ratio(sum(cov_OP), sqrt(sum(cov_PP) * sum(cov_OO)), "Matthews correlation coefficient")
     
     }
   
@@ -107,8 +109,8 @@ phi_coef <- function(data=NULL, obs, pred,
                 tidy = FALSE, na.rm = TRUE){
   
   matrix <- rlang::eval_tidy(
-    data = data,
-    rlang::quo(table({{pred}}, {{obs}}) ) )
+    data = check_groups(data),
+    rlang::quo(square_table({{pred}}, {{obs}}, na.rm = na.rm) ) )
   
   # If binomial
   if (nrow(matrix) == 2){
@@ -126,7 +128,7 @@ phi_coef <- function(data=NULL, obs, pred,
       FN <- matrix[[3]] }
     
     # PHI estimate
-    phi_coef <- (TP * TN - FP * FN) / sqrt( (TP+FP) * (TP+FN) * (TN+FP) * (TN+FN) ) 
+    phi_coef <- score_ratio(TP * TN - FP * FN, sqrt( (TP+FP) * (TP+FN) * (TN+FP) * (TN+FN) ), "Matthews correlation coefficient") 
     
   }
   
@@ -143,7 +145,7 @@ phi_coef <- function(data=NULL, obs, pred,
     cov_PP <- n_samples^2 - (P_sum %*% P_sum)
     cov_OO <- n_samples^2 - (O_sum %*% O_sum)
     
-    phi_coef <- sum(cov_OP / sqrt(cov_PP * cov_OO))
+    phi_coef <- score_ratio(sum(cov_OP), sqrt(sum(cov_PP) * sum(cov_OO)), "Matthews correlation coefficient")
     
   }
   

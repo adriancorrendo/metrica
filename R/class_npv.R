@@ -1,8 +1,9 @@
 #' @title Negative Predictive Value 
 #' @name npv
-#' @description \code{npv} estimates the npv (a.k.a. positive predictive 
-#' value -PPV-) for a nominal/categorical predicted-observed dataset.
+#' @description \code{npv} estimates the npv (negative predictive 
+#' value -NPV-) for a nominal/categorical predicted-observed dataset.
 #' @param data (Optional) argument to call an existing data frame containing the data.
+#' Leave it out inside `dplyr::summarise()` or `dplyr::reframe()` to evaluate each group separately.
 #' @param obs Vector with observed values (character | factor).
 #' @param pred Vector with predicted values (character | factor).
 #' @param atom Logical operator (TRUE/FALSE) to decide if the estimate is made for 
@@ -18,11 +19,11 @@
 #' @return an object of class `numeric` within a `list` (if tidy = FALSE) or within a
 #' `data frame` (if tidy = TRUE).
 #' @details The npv is a non-normalized coefficient that represents the
-#' ratio between the correctly predicted cases (or true positive -TP- for binary cases) 
-#' to the total predicted observations for a given class (or total predicted positive 
-#' -PP- for binary cases) or at overall level. 
+#' ratio between the correctly predicted negative cases (true negative -TN-) 
+#' to the total number of negative predictions (PN = TN + FN), for a given class  
+#' or at overall level. 
 #' 
-#' For binomial cases, \eqn{npv = \frac{TP}{PP} = \frac{TP}{TP + FP} }
+#' For binomial cases, \eqn{npv = \frac{TN}{PN} = \frac{TN}{TN + FN} }
 #' 
 #' The \code{npv} metric is bounded between 0 and 1. The closer to 1 the better. 
 #' Values towards zero indicate low npv of predictions. It can be estimated 
@@ -38,6 +39,7 @@
 #' 
 #' For the formula and more details, see 
 #' [online-documentation](https://adriancorrendo.github.io/metrica/articles/available_metrics_classification.html)
+#' @inheritSection confusion_matrix Classes missing from predictions or observations
 #' @references
 #' Wang H., Zheng H. (2013).
 #' Negative Predictive Value. 
@@ -78,8 +80,8 @@ npv <- function(data=NULL, obs, pred,
                 tidy = FALSE, na.rm = TRUE) {
   # Negative Predictive Val
   matrix <- rlang::eval_tidy(
-    data = data,
-    rlang::quo(table({{pred}}, {{obs}}) ) )
+    data = check_groups(data),
+    rlang::quo(square_table({{pred}}, {{obs}}, na.rm = na.rm) ) )
   
   # If binomial
   if (nrow(matrix) == 2){
@@ -92,7 +94,7 @@ npv <- function(data=NULL, obs, pred,
     TN <- matrix[[1]]
     TNFN <- matrix[[1]] + matrix[[3]] }
     
-    npv <- TN/ (TNFN) }
+    npv <- score_ratio(TN, TNFN, "negative predictive value") }
   
   # If multinomial
   if (nrow(matrix) >2) {
@@ -107,11 +109,11 @@ npv <- function(data=NULL, obs, pred,
     
     if (atom == TRUE) { 
       # Formula
-      npv <- TN / (TN + FN) }
+      npv <- score_ratio(TN, TN + FN, "negative predictive value") }
     
     if (atom == FALSE) { 
       # Formula
-      npv <- mean(TN / (TN + FN)) }
+      npv <- mean(score_ratio(TN, TN + FN, "negative predictive value")) }
   }
   
   if (tidy == TRUE) {
@@ -131,8 +133,8 @@ FOR <- function(data=NULL, obs, pred,
   # False Discovery Rate (fdr)
   # Negative Predictive Val
   matrix <- rlang::eval_tidy(
-    data = data,
-    rlang::quo(table({{pred}}, {{obs}}) ) )
+    data = check_groups(data),
+    rlang::quo(square_table({{pred}}, {{obs}}, na.rm = na.rm) ) )
   
   # If binomial
   if (nrow(matrix) == 2){
@@ -145,7 +147,7 @@ FOR <- function(data=NULL, obs, pred,
       TN <- matrix[[1]]
       TNFN <- matrix[[1]] + matrix[[3]] }
     
-    npv <- TN/ (TNFN) }
+    npv <- score_ratio(TN, TNFN, "negative predictive value") }
   
   if (nrow(matrix) >2) {
     
@@ -158,9 +160,9 @@ FOR <- function(data=NULL, obs, pred,
     TN   <- sum(matrix) - (TPFP + TPFN - TP)
     FN <- TPFN - TP
     
-    if (atom == TRUE) { npv <- TN / (TN + FN) }
+    if (atom == TRUE) { npv <- score_ratio(TN, TN + FN, "negative predictive value") }
     
-    if (atom == FALSE) { npv <- mean(TN / (TN + FN)) }
+    if (atom == FALSE) { npv <- mean(score_ratio(TN, TN + FN, "negative predictive value")) }
   }
   # Estimation
   FOR <- 1 - npv

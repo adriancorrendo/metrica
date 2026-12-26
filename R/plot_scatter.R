@@ -2,7 +2,8 @@
 #' @name scatter_plot
 #' @description It draws a scatter plot of predictions and observations with alternative
 #' axis orientation (P vs. O; O vs. P).
-#' @param data (Optional) argument to call an existing data frame with the data. 
+#' @param data (Optional) argument to call an existing data frame with the data.
+#' Leave it out inside `dplyr::summarise()` or `dplyr::reframe()` to evaluate each group separately.
 #' @param obs Vector with observed values (numeric).
 #' @param pred Vector with predicted values (numeric).
 #' @param orientation Argument of class string specifying the axis
@@ -65,6 +66,11 @@ scatter_plot <- function(data = NULL,
                          regline_size = NULL,
                          regline_color = NULL,
                          na.rm = TRUE){
+  # Remove rows with missing obs or pred if na.rm = TRUE
+  values <- filter_obs_pred(data, {{obs}}, {{pred}}, na.rm)
+  data <- values$data
+  obs <- values$obs
+  pred <- values$pred
   
   # STOP. Specify metrics_list
   if (print_metrics == TRUE & is.null(metrics_list)) {
@@ -192,7 +198,7 @@ scatter_plot <- function(data = NULL,
       metrics.table <- rlang::eval_tidy(
         data = data,
         rlang::quo(
-          metrica::metrics_summary(data = data, obs = {{obs}}, pred = {{pred}},
+          metrica::metrics_summary(data = data, obs = {{obs}}, pred = {{pred}}, na.rm = na.rm,
                                    type = "regression",
                                    orientation = orientation,
                                    metrics_list = metrics_list) ) ) %>% 

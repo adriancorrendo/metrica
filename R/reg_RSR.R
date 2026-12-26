@@ -1,8 +1,9 @@
 #' @title Root Mean Standard Deviation Ratio (RSR)
 #' @name RSR
-#' @description It estimates the MSE normalized by the standard deviation of observed values
+#' @description It estimates the RMSE normalized by the standard deviation of observed values
 #' following Moriasi et al. (2007).
 #' @param data (Optional) argument to call an existing data frame containing the data.
+#' Leave it out inside `dplyr::summarise()` or `dplyr::reframe()` to evaluate each group separately.
 #' @param obs Vector with observed values (numeric).
 #' @param pred Vector with predicted values (numeric).
 #' @param tidy Logical operator (TRUE/FALSE) to decide the type of return. TRUE 
@@ -12,7 +13,11 @@
 #' @return an object of class `numeric` within a `list` (if tidy = FALSE) or within a
 #' `data frame` (if tidy = TRUE).
 #' @details The RSR normalizes the Root Mean Squared Error (RMSE) using the standard 
-#' deviation of observed values. It goes from an optimal value of 0 to infinity. 
+#' deviation of observed values (Moriasi et al., 2007): 
+#' 
+#' \eqn{RSR = \frac{RMSE}{STDEV_{obs}} = \frac{\sqrt{\sum{(O_i - P_i)^2}}}{\sqrt{\sum{(O_i - \bar{O})^2}}} }
+#' 
+#' It goes from an optimal value of 0 to infinity. 
 #' Based on RSR, Moriasi et al. (2007) indicates performance ratings as: 
 #' i) very-good (0-0.50), ii) good (0.50-0.60), iii) satisfactory (0.60-0.70), or 
 #' iv) unsatisfactory (>0.70). 
@@ -36,13 +41,16 @@ RSR <- function(data=NULL,
                 pred,
                 tidy = FALSE,
                 na.rm = TRUE){
-  var.u <- sum(({{obs}} - mean({{obs}}))^2)/length({{obs}})
+  # Evaluate obs and pred, removing incomplete pairs if na.rm = TRUE
+  values <- eval_obs_pred(data, {{obs}}, {{pred}}, na.rm)
+  data <- NULL
+  obs <- values$obs
+  pred <- values$pred
   
   RSR <- rlang::eval_tidy(
     data = data,
     rlang::quo(
-      sqrt((sum(({{obs}}-{{pred}})^2)/length({{obs}})))/
-        var.u
+      sqrt(sum(({{obs}}-{{pred}})^2)) / sqrt(sum(({{obs}}-mean({{obs}}))^2))
     )
   )
   if (tidy==TRUE){ return(as.data.frame(RSR)) }

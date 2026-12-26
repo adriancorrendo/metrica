@@ -699,6 +699,33 @@ test_that('no error p4_5', {expect_false(inherits(p4_5.test, "try-error")) })
 test_that('no error p4_6', {expect_false(inherits(p4_6.test, "try-error")) })
 test_that('no error p4_7', {expect_false(inherits(p4_7.test, "try-error")) })
 
+# P4 multiclass: harmonic mean of the one-vs-rest P4 of each class
+test_that('p4 multiclass is the harmonic mean of one-vs-rest p4', {
+  obs_mc <- c("a","a","a","b","b","c","c","c","c","a")
+  pred_mc <- c("a","a","b","b","c","c","c","a","c","a")
+  p4_ovr <- sapply(c("a","b","c"), function(k) {
+    p4(obs = factor(obs_mc == k), pred = factor(pred_mc == k))$p4 })
+  expect_equal(p4(obs = obs_mc, pred = pred_mc, atom = TRUE)$p4, p4_ovr)
+  expect_equal(p4(obs = obs_mc, pred = pred_mc)$p4, 3 / sum(1 / p4_ovr))
+})
+test_that('p4 multiclass reproduces Seredin and Kopylov (2024), Fig. 13', {
+  # Four classes with 100 cases each, "hits" cases of class 2 correctly predicted 
+  # and the rest predicted as class 3
+  p4_fig13 <- function(hits) {
+    obs_mc <- rep(1:4, each = 100)
+    pred_mc <- c(rep(1, 100), rep(2, hits), rep(3, 100 - hits), rep(3, 100), rep(4, 100))
+    round(p4(obs = obs_mc, pred = pred_mc)$p4, 3) }
+  expect_equal(p4_fig13(0), 0)
+  expect_equal(p4_fig13(30), 0.818)
+  expect_equal(p4_fig13(90), 0.983)
+})
+test_that('p4 multiclass limits', {
+  obs_mc <- c("a","b","c","a","b","c")
+  expect_equal(p4(obs = obs_mc, pred = obs_mc)$p4, 1)
+  # class "c" is never predicted
+  expect_equal(p4(obs = obs_mc, pred = c("a","b","a","a","b","b"))$p4, 0)
+})
+
 #################
 
 selected_metrics_1 <- c("accuracy")
@@ -864,3 +891,38 @@ test_that('no error confusion_matrix_1', {expect_false(inherits(cm_bin_top_7, "t
 test_that('no error confusion_matrix_1', {expect_false(inherits(cm_bin_top_8, "try-error")) })
 test_that('no error confusion_matrix_1', {expect_false(inherits(cm_bin_top_9, "try-error")) })
 test_that('no error confusion_matrix_1', {expect_false(inherits(cm_bin_top_10, "try-error")) })
+
+# Formulas of csi, jaccardindex and preval_t
+# Positive "p": TP = 8, FP = 5, FN = 2, TN = 85
+obs_f <- rep(c("n", "p"), c(90, 10))
+pred_f <- c(rep("n", 85), rep("p", 5), rep("n", 2), rep("p", 8))
+
+test_that('csi and jaccardindex are TP / (TP + FP + FN)', {
+  expect_equal(csi(obs = obs_f, pred = pred_f)$csi, 8 / (8 + 5 + 2))
+  expect_equal(csi(obs = obs_f, pred = pred_f, pos_level = 1)$csi, 85 / (85 + 5 + 2))
+  expect_equal(jaccardindex(obs = obs_f, pred = pred_f)$jaccardindex, 8 / (8 + 5 + 2))
+  expect_equal(jaccardindex(obs = obs_f, pred = pred_f, pos_level = 1)$jaccardindex, 85 / (85 + 5 + 2))
+  obs_m <- c("a","a","a","b","b","c")
+  pred_m <- c("a","a","b","b","c","c")
+  by_class <- c(a = 2/3, b = 1/3, c = 1/2)
+  expect_equal(csi(obs = obs_m, pred = pred_m, atom = TRUE)$csi, by_class)
+  expect_equal(csi(obs = obs_m, pred = pred_m)$csi, mean(by_class))
+  expect_equal(jaccardindex(obs = obs_m, pred = pred_m, atom = TRUE)$jaccardindex, by_class)
+})
+
+test_that('preval_t uses the false positive rate', {
+  threshold <- function(TPR, FPR) { (sqrt(TPR * FPR) - FPR) / (TPR - FPR) }
+  expect_equal(preval_t(obs = obs_f, pred = pred_f)$preval_t, threshold(8/10, 5/90))
+  expect_equal(preval_t(obs = obs_f, pred = pred_f, pos_level = 1)$preval_t, threshold(85/90, 2/10))
+  # Perfect classification
+  expect_equal(preval_t(obs = obs_f, pred = obs_f)$preval_t, 0)
+})
+
+test_that('AUC_roc is the average of recall and specificity', {
+  expect_equal(AUC_roc(obs = obs_f, pred = pred_f)$AUC_roc, (8/10 + 85/90) / 2)
+  expect_equal(AUC_roc(obs = obs_f, pred = pred_f)$AUC_roc, balacc(obs = obs_f, pred = pred_f)$balacc)
+  # Perfect, inverted, and constant predictions
+  expect_equal(AUC_roc(obs = obs_f, pred = obs_f)$AUC_roc, 1)
+  expect_equal(AUC_roc(obs = obs_f, pred = ifelse(obs_f == "p", "n", "p"))$AUC_roc, 0)
+  expect_equal(AUC_roc(obs = obs_f, pred = rep("n", 100))$AUC_roc, 0.5)
+})

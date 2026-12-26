@@ -3,6 +3,7 @@
 #' @description \code{recall} estimates the recall (a.k.a. sensitivity, true 
 #' positive rate -TPR-, or hit rate) for a nominal/categorical predicted-observed dataset.
 #' @param data (Optional) argument to call an existing data frame containing the data.
+#' Leave it out inside `dplyr::summarise()` or `dplyr::reframe()` to evaluate each group separately.
 #' @param obs Vector with observed values (character | factor).
 #' @param pred Vector with predicted values (character | factor).
 #' @param atom Logical operator (TRUE/FALSE) to decide if the estimate is made for 
@@ -44,6 +45,7 @@
 #' 
 #' For the formula and more details, see 
 #' [online-documentation](https://adriancorrendo.github.io/metrica/articles/available_metrics_classification.html)
+#' @inheritSection confusion_matrix Classes missing from predictions or observations
 #' @references
 #' Ting K.M. (2017)
 #' Precision and Recall. 
@@ -92,8 +94,8 @@ recall <- function(data=NULL, obs, pred,
                    tidy = FALSE, na.rm = TRUE){
   # Recall
   matrix <- rlang::eval_tidy(
-    data = data,
-    rlang::quo(table({{pred}}, {{obs}}) ) )
+    data = check_groups(data),
+    rlang::quo(square_table({{pred}}, {{obs}}, na.rm = na.rm) ) )
   
   # If binomial, atom arg. doesn't apply
   if (nrow(matrix) == 2){
@@ -107,7 +109,7 @@ recall <- function(data=NULL, obs, pred,
       TPFN <- matrix[[4]] + matrix[[3]] }
     
     
-    recall <- TP/ (TPFN) }
+    recall <- score_ratio(TP, TPFN, "recall") }
   
   if (nrow(matrix) >2) {
     
@@ -116,11 +118,11 @@ recall <- function(data=NULL, obs, pred,
     total_actual <- colSums(matrix) 
     
     if (atom == FALSE) { 
-      recall <- mean(correct / total_actual) }
+      recall <- mean(score_ratio(correct, total_actual, "recall")) }
     
     # Overall
     if (atom == TRUE) { 
-      recall <- correct / total_actual }
+      recall <- score_ratio(correct, total_actual, "recall") }
   }
   
   if (tidy == TRUE) {
@@ -138,8 +140,8 @@ TPR <- function(data=NULL, obs, pred,
                 tidy = FALSE, na.rm = TRUE){
   # True Positive Rate
   matrix <- rlang::eval_tidy(
-    data = data,
-    rlang::quo(table({{pred}}, {{obs}}) ) )
+    data = check_groups(data),
+    rlang::quo(square_table({{pred}}, {{obs}}, na.rm = na.rm) ) )
   
   # If binomial, atom arg. doesn't apply
   if (nrow(matrix) == 2){
@@ -153,7 +155,7 @@ TPR <- function(data=NULL, obs, pred,
       TPFN <- matrix[[4]] + matrix[[3]] }
     
     
-    TPR <- TP/ (TPFN) }
+    TPR <- score_ratio(TP, TPFN, "recall") }
   
   if (nrow(matrix) >2) {
     
@@ -162,11 +164,11 @@ TPR <- function(data=NULL, obs, pred,
     total_actual <- colSums(matrix) 
     
     if (atom == FALSE) { 
-      TPR <- mean(correct / total_actual) }
+      TPR <- mean(score_ratio(correct, total_actual, "recall")) }
     
     # Overall
     if (atom == TRUE) { 
-      TPR <- correct / total_actual }
+      TPR <- score_ratio(correct, total_actual, "recall") }
   }
   
   if (tidy == TRUE) {
@@ -185,8 +187,8 @@ sensitivity <- function(data=NULL, obs, pred,
                         tidy = FALSE, na.rm = TRUE){
   # True Positive Rate
   matrix <- rlang::eval_tidy(
-    data = data,
-    rlang::quo(table({{pred}}, {{obs}}) ) )
+    data = check_groups(data),
+    rlang::quo(square_table({{pred}}, {{obs}}, na.rm = na.rm) ) )
   
   # If binomial, atom arg. doesn't apply
   if (nrow(matrix) == 2){
@@ -200,7 +202,7 @@ sensitivity <- function(data=NULL, obs, pred,
       TPFN <- matrix[[4]] + matrix[[3]] }
     
     
-    sensitivity <- TP/ (TPFN) }
+    sensitivity <- score_ratio(TP, TPFN, "recall") }
   
   if (nrow(matrix) >2) {
     
@@ -209,11 +211,11 @@ sensitivity <- function(data=NULL, obs, pred,
     total_actual <- colSums(matrix) 
     
     if (atom == FALSE) { 
-      sensitivity <- mean(correct / total_actual) }
+      sensitivity <- mean(score_ratio(correct, total_actual, "recall")) }
     
     # Overall
     if (atom == TRUE) { 
-      sensitivity <- correct / total_actual }
+      sensitivity <- score_ratio(correct, total_actual, "recall") }
   }
   
   if (tidy == TRUE) {
@@ -232,8 +234,8 @@ hitrate <- function(data=NULL, obs, pred,
                     tidy = FALSE, na.rm = TRUE){
   # True Positive Rate
   matrix <- rlang::eval_tidy(
-    data = data,
-    rlang::quo(table({{pred}}, {{obs}}) ) )
+    data = check_groups(data),
+    rlang::quo(square_table({{pred}}, {{obs}}, na.rm = na.rm) ) )
   
   # If binomial, atom arg. doesn't apply
   if (nrow(matrix) == 2){
@@ -247,7 +249,7 @@ hitrate <- function(data=NULL, obs, pred,
       TPFN <- matrix[[4]] + matrix[[3]] }
     
     
-    hitrate <- TP/ (TPFN) }
+    hitrate <- score_ratio(TP, TPFN, "recall") }
   
   if (nrow(matrix) >2) {
     
@@ -256,11 +258,11 @@ hitrate <- function(data=NULL, obs, pred,
     total_actual <- colSums(matrix) 
     
     if (atom == FALSE) { 
-      hitrate <- mean(correct / total_actual) }
+      hitrate <- mean(score_ratio(correct, total_actual, "recall")) }
     
     # Overall
     if (atom == TRUE) { 
-      hitrate <- correct / total_actual }
+      hitrate <- score_ratio(correct, total_actual, "recall") }
   }
   
   if (tidy == TRUE) {
@@ -280,8 +282,8 @@ FNR <- function(data=NULL, obs, pred,
                 tidy = FALSE, na.rm = TRUE){
   # False Negative Rate (FNR)
   matrix <- rlang::eval_tidy(
-    data = data,
-    rlang::quo(table({{pred}}, {{obs}}) ) )
+    data = check_groups(data),
+    rlang::quo(square_table({{pred}}, {{obs}}, na.rm = na.rm) ) )
   
   # If binomial, atom arg. doesn't apply
   if (nrow(matrix) == 2){
@@ -295,7 +297,7 @@ FNR <- function(data=NULL, obs, pred,
       TPFN <- matrix[[4]] + matrix[[3]] }
     
     
-    recall <- TP/ (TPFN) }
+    recall <- score_ratio(TP, TPFN, "recall") }
   
   if (nrow(matrix) >2) {
     
@@ -304,11 +306,11 @@ FNR <- function(data=NULL, obs, pred,
     total_actual <- colSums(matrix) 
     
     if (atom == FALSE) { 
-      recall <- mean(correct / total_actual) }
+      recall <- mean(score_ratio(correct, total_actual, "recall")) }
     
     # Overall
     if (atom == TRUE) { 
-      recall <- correct / total_actual }
+      recall <- score_ratio(correct, total_actual, "recall") }
   }
   # Formula
   FNR <- 1 - recall

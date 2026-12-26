@@ -7,7 +7,8 @@
 lambda(data = NULL, obs, pred, tidy = FALSE, na.rm = TRUE)
 }
 \arguments{
-\item{data}{(Optional) argument to call an existing data frame containing the data.}
+\item{data}{(Optional) argument to call an existing data frame containing the data.
+Leave it out inside \code{dplyr::summarise()} or \code{dplyr::reframe()} to evaluate each group separately.}
 
 \item{obs}{Vector with observed values (numeric).}
 
@@ -25,14 +26,23 @@ an object of class \code{numeric} within a \code{list} (if tidy = FALSE) or with
 }
 \description{
 It estimates the agreement coefficient (lambda) suggested by
-Duveiller et al. (2016) for a continuous predicted-observed dataset.
+Duveiller et al. (2016) for a continuous predicted-observed dataset, following
+the corrected equation (Duveiller et al., 2022).
 }
 \details{
 lambda measures both accuracy and precision. It is normalized, dimensionless,
-bounded (-1;1), and symmetric (invariant to predicted-observed orientation).
+bounded (0;1), and symmetric (invariant to predicted-observed orientation).
 lambda is equivalent to CCC when r is greater or equal to 0. The closer to 1 the better.
-Values towards zero indicate low correlation between observations and predictions.
-Negative values would indicate a negative relationship between predicted and observed.
+Values towards zero indicate low agreement between observations and predictions, and
+lambda is 0 when predicted and observed values are negatively correlated.
+
+\deqn{\lambda = 1 - \frac{\frac{1}{n}\sum{(O_i-P_i)^2}}{S^2_P+S^2_O+(\bar{O}-\bar{P})^2+ n^{-1}\kappa}}
+
+where \eqn{\kappa = 0} if \eqn{r \geq 0}, otherwise
+\eqn{\kappa = 2|\sum{(O_i-\bar{O})(P_i-\bar{P})}|}. The term \eqn{n^{-1}} multiplying
+\eqn{\kappa} was missing in the original publication, and it was added in the
+correction. Variances are divided by n (not n-1).
+
 For the formula and more details, see \href{https://adriancorrendo.github.io/metrica/articles/available_metrics_regression.html}{online-documentation}
 }
 \examples{
@@ -47,4 +57,8 @@ lambda(obs = X, pred = Y)
 Duveiller et al. (2016).
 Revisiting the concept of a symmetric index of agreement for continuous datasets.
 \emph{Sci. Rep. 6, 1-14.} \doi{10.1038/srep19401}
+
+Duveiller et al. (2022).
+Author Correction: Revisiting the concept of a symmetric index of agreement for continuous datasets.
+\emph{Sci. Rep. 12, 20138.} \doi{10.1038/s41598-022-23771-z}
 }

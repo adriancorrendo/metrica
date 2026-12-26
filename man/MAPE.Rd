@@ -7,7 +7,8 @@
 MAPE(data = NULL, obs, pred, tidy = FALSE, na.rm = TRUE)
 }
 \arguments{
-\item{data}{(optional) argument to call an existing data frame containing the data.}
+\item{data}{(optional) argument to call an existing data frame containing the data.
+Leave it out inside \code{dplyr::summarise()} or \code{dplyr::reframe()} to evaluate each group separately.}
 
 \item{obs}{Vector with observed values (numeric).}
 
@@ -31,6 +32,9 @@ The MAPE is expressed in percentage units (independent scale), which it
 makes easy to explain and to compare performance across models with different response variables.
 MAPE is asymmetric (sensitive to axis orientation). The lower the better.
 As main disadvantage, MAPE produces infinite or undefined values for zero or close-to-zero observed values.
+
+\deqn{MAPE = \frac{100}{n}\sum{\left|\frac{O_i-P_i}{O_i}\right|}}
+
 For the formula and more details, see \href{https://adriancorrendo.github.io/metrica/articles/available_metrics_regression.html}{online-documentation}
 }
 \examples{

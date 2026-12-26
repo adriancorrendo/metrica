@@ -7,7 +7,8 @@
 R2(data = NULL, obs, pred, tidy = FALSE, na.rm = TRUE)
 }
 \arguments{
-\item{data}{(Optional) argument to call an existing data frame containing the data.}
+\item{data}{(Optional) argument to call an existing data frame containing the data.
+Leave it out inside \code{dplyr::summarise()} or \code{dplyr::reframe()} to evaluate each group separately.}
 
 \item{obs}{Vector with observed values (numeric).}
 
@@ -29,7 +30,8 @@ It estimates the R2 for a continuous predicted-observed dataset.
 \details{
 The R2 is one of the most widely used metrics evaluating models performance.
 R2 is appropriate to estimate the strength of linear association between two variables.
-It is positively bounded to 1, but it may produce negative values.
+It is estimated as the squared Pearson's correlation, so it is bounded between 0 and 1.
+For the traditional version based on sums of squares, which may produce negative values, see \code{\link[=R2_ss]{R2_ss()}}.
 The closer to 1 the better linear association between predictions and observations.
 However, R2 presents a major flaw for prediction performance evaluation:
 it is not sensitive to lack of accuracy (additive or proportional bias). Thus, R2

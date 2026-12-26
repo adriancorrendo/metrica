@@ -3,6 +3,7 @@
 #' @description It estimates the Critical Success Index (a.k.a. threat score, 
 #' Jaccard Index) for a nominal/categorical predicted-observed dataset.
 #' @param data (Optional) argument to call an existing data frame containing the data.
+#' Leave it out inside `dplyr::summarise()` or `dplyr::reframe()` to evaluate each group separately.
 #' @param obs Vector with observed values (character | factor).
 #' @param pred Vector with predicted values (character | factor).
 #' @param pos_level Integer, for binary cases, indicating the order (1|2) of the level 
@@ -21,9 +22,9 @@
 #' @details The \code{csi} is also known as the threat score or the Jaccard Index.
 #' It is a metric especially useful for binary classification tasks, representing the
 #' proportion of true positive (TP) cases with respect to the sum of predicted positive 
-#' (PP = TP + FP) and true negative (TN) cases.
+#' (PP = TP + FP) and false negative (FN) cases.
 #' 
-#' \eqn{csi = \frac{TP}{TP + TN + FP} }
+#' \eqn{csi = \frac{TP}{TP + FP + FN} }
 #'  
 #' It is bounded between 0 and 1. The closer to 1 the better the classification performance, 
 #' while zero represents the worst result.
@@ -31,11 +32,12 @@
 #' It has been extensively used in meteorology (NOOA) as a verification measure 
 #' of categorical forecast performance equal to the total number of correct event forecast
 #' (hits = TP) divided by the total number of event forecasts plus the number of misses (hits +
-#' false alarms + misses = TP + FP + TN). However, the csi has been criticized for 
+#' false alarms + misses = TP + FP + FN). However, the csi has been criticized for 
 #' not representing an unbiased measure of forecast skill (Schaefer, 1990).
 #' 
 #' For the formula and more details, see 
 #' [online-documentation](https://adriancorrendo.github.io/metrica/articles/available_metrics_classification.html)
+#' @inheritSection confusion_matrix Classes missing from predictions or observations
 #' @references
 #' NOOA. 
 #' Forecast Verification Glossary.
@@ -62,24 +64,22 @@ csi <- function(data=NULL, obs, pred,
                 tidy = FALSE, na.rm = TRUE){
   
   matrix <- rlang::eval_tidy(
-    data = data,
-    rlang::quo(table({{pred}}, {{obs}}) ) )
+    data = check_groups(data),
+    rlang::quo(square_table({{pred}}, {{obs}}, na.rm = na.rm) ) )
   
   # If binomial
   if (nrow(matrix) == 2){
     if (pos_level == 1){ 
     TP <- matrix[[1]]
-    TPFN <- matrix[[1]] + matrix[[2]]
-    TN <- matrix[[4]]
-    TNFP <- matrix[[4]] + matrix[[3]] }
+    FP <- matrix[[3]]
+    FN <- matrix[[2]] }
     
     if (pos_level == 2){ 
       TP <- matrix[[4]]
-      TPFN <- matrix[[4]] + matrix[[3]]
-      TN <- matrix[[1]]
-      TNFP <- matrix[[1]] + matrix[[2]] }
+      FP <- matrix[[2]]
+      FN <- matrix[[3]] }
     
-    csi <- TP / (TP + TNFP) 
+    csi <- score_ratio(TP, TP + FP + FN, "critical success index") 
     
     
   }
@@ -88,18 +88,15 @@ csi <- function(data=NULL, obs, pred,
   if (nrow(matrix) >2) {
     
     # Calculations
-    correct <- diag(matrix)
-    total_actual <- colSums(matrix) 
-    
     TP   <- diag(matrix)
     TPFP <- rowSums(matrix)
     TPFN <- colSums(matrix)
-    TN   <- sum(matrix) - (TPFP + TPFN - TP)
     FP   <- TPFP - TP
+    FN   <- TPFN - TP
     
-    if (atom == FALSE){ csi <- mean(TP / (TP + TN + FP)) }
+    if (atom == FALSE){ csi <- mean(score_ratio(TP, TP + FP + FN, "critical success index")) }
     
-    if (atom == TRUE){ csi <- TP / (TP + TN + FP) }
+    if (atom == TRUE){ csi <- score_ratio(TP, TP + FP + FN, "critical success index") }
     
     
   }
@@ -120,24 +117,22 @@ jaccardindex <- function(data=NULL, obs, pred,
                 tidy = FALSE, na.rm = TRUE){
   
   matrix <- rlang::eval_tidy(
-    data = data,
-    rlang::quo(table({{pred}}, {{obs}}) ) )
+    data = check_groups(data),
+    rlang::quo(square_table({{pred}}, {{obs}}, na.rm = na.rm) ) )
   
   # If binomial
   if (nrow(matrix) == 2){
     if (pos_level == 1){ 
       TP <- matrix[[1]]
-      TPFN <- matrix[[1]] + matrix[[2]]
-      TN <- matrix[[4]]
-      TNFP <- matrix[[4]] + matrix[[3]] }
+      FP <- matrix[[3]]
+      FN <- matrix[[2]] }
     
     if (pos_level == 2){ 
       TP <- matrix[[4]]
-      TPFN <- matrix[[4]] + matrix[[3]]
-      TN <- matrix[[1]]
-      TNFP <- matrix[[1]] + matrix[[2]] }
+      FP <- matrix[[2]]
+      FN <- matrix[[3]] }
     
-    jaccardindex <- TP / (TP + TNFP) 
+    jaccardindex <- score_ratio(TP, TP + FP + FN, "critical success index") 
     
     
   }
@@ -146,18 +141,15 @@ jaccardindex <- function(data=NULL, obs, pred,
   if (nrow(matrix) >2) {
     
     # Calculations
-    correct <- diag(matrix)
-    total_actual <- colSums(matrix) 
-    
     TP   <- diag(matrix)
     TPFP <- rowSums(matrix)
     TPFN <- colSums(matrix)
-    TN   <- sum(matrix) - (TPFP + TPFN - TP)
     FP   <- TPFP - TP
+    FN   <- TPFN - TP
     
-    if (atom == FALSE){ jaccardindex <- mean(TP / (TP + TN + FP)) }
+    if (atom == FALSE){ jaccardindex <- mean(score_ratio(TP, TP + FP + FN, "critical success index")) }
     
-    if (atom == TRUE){ jaccardindex <- TP / (TP + TN + FP) }
+    if (atom == TRUE){ jaccardindex <- score_ratio(TP, TP + FP + FN, "critical success index") }
     
     
   }

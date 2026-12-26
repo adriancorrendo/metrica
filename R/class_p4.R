@@ -2,6 +2,7 @@
 #' @name p4
 #' @description It estimates the P4-metric for a nominal/categorical predicted-observed dataset.
 #' @param data (Optional) argument to call an existing data frame containing the data.
+#' Leave it out inside `dplyr::summarise()` or `dplyr::reframe()` to evaluate each group separately.
 #' @param obs Vector with observed values (character | factor).
 #' @param pred Vector with predicted values (character | factor).
 #' @param pos_level Integer, for binary cases, indicating the order (1|2) of the level 
@@ -20,17 +21,28 @@
 #' @details The P4-metric it is a metric designed for binary classifiers. It is estimated from
 #' precision, recall, specificity, and npv (negative predictive value). 
 #' The P4 it was designed to address criticism against the F-score, so it may be perceived as
-#' its extension. Unfortunately, it has not been generalized yet for multinomial cases.
+#' its extension.
 #' 
 #' For binomial/binary cases, 
 #' 
-#' \eqn{p4  =  \frac{(4 x TP x TN)} {(4 x TP x TN + (TP + TN) x FP + FN)} }
+#' \eqn{p4  =  \frac{(4 x TP x TN)} {(4 x TP x TN + (TP + TN) x (FP + FN))} }
 #' 
 #' Or:
 #' 
 #' \eqn{p4 = \frac{4} {\frac{1}{precision} + \frac{1}{recall} + \frac{1}{specificity} + \frac{1}{npv} } }
 #' 
-#' The P4 metric has not been generalized for multinomial cases. 
+#' For multinomial cases, a P4 value is first estimated for each class following a 
+#' one-vs-rest approach (the class of interest as the positive, all the others as the negative).
+#' These are the values returned with `atom = TRUE`. With `atom = FALSE`, the K class-level 
+#' values are summarized with their harmonic mean, as proposed by Seredin and Kopylov (2024):
+#' 
+#' \eqn{p4 = \frac{K} {\sum_{k=1}^{K} \frac{1}{p4_k} } }
+#' 
+#' All classes have the same weight regardless of their size, and the result is
+#' equal to 0 if at least one of the classes is never correctly predicted. With only two classes, 
+#' it is equivalent to the binary P4. Classes with neither observed nor predicted
+#' cases (i.e. unused factor levels) are not considered.
+#' 
 #' The P4 metric is bounded between 0 and 1. 
 #' The closer to 1 the better, which will require precision, recall, specificity and npv being close to 1.
 #' Values towards zero indicate low performance, which could be the product of only one of the four conditional probabilities being close to 0. 
@@ -38,10 +50,15 @@
 #' 
 #' For the formula and more details, see 
 #' [online-documentation](https://adriancorrendo.github.io/metrica/articles/available_metrics_classification.html)
+#' @inheritSection confusion_matrix Classes missing from predictions or observations
 #' @references
 #' Sitarz, M. (2023).
 #' Extending F1 metric, probabilistic approach. 
 #' _Adv. Artif. Intell. Mach. Learn., 3 (2):1025-1038._\doi{10.54364/AAIML.2023.1161}
+#' 
+#' Seredin, O.S., Kopylov, A.V. (2024).
+#' Harmonic Averaging in Classifier Quality Assessment.
+#' _Pattern Recognit. Image Anal. 34:1160-1171._ \doi{10.1134/S1054661824701220}
 #' 
 #' @examples 
 #' \donttest{
@@ -56,6 +73,11 @@
 #' # Get P4-metric estimate for two-class case
 #' p4(data = binomial_case, obs = labels, pred = predictions, tidy = TRUE)
 #' 
+#' # Get P4-metric estimate for each class for the multi-class case
+#' p4(data = multinomial_case, obs = labels, pred = predictions, atom = TRUE, tidy = TRUE)
+#' 
+#' # Get P4-metric estimate for the multi-class case at a global level
+#' p4(data = multinomial_case, obs = labels, pred = predictions, tidy = TRUE)
 #' }
 #' @rdname p4
 #' @importFrom rlang eval_tidy quo enquo
@@ -66,11 +88,14 @@ p4 <- function(data=NULL, obs, pred,
                atom = FALSE){
   
   matrix <- rlang::eval_tidy(
-    data = data,
-    rlang::quo(table({{pred}}, {{obs}}) ) )
+    data = check_groups(data),
+    rlang::quo(square_table({{pred}}, {{obs}}, na.rm = na.rm) ) )
+  
+  # Classes present in either predictions or observations
+  classes <- union(rownames(matrix), colnames(matrix))
   
   # If binomial
-  if (nrow(matrix) == 2){
+  if (nrow(matrix) == 2 & length(classes) == 2){
     
     if (pos_level == 1){ 
       TP <- matrix[[1]]
@@ -102,44 +127,33 @@ p4 <- function(data=NULL, obs, pred,
     
   }
   
- # If multinomial
-  if (nrow(matrix) >2) {
-    warning("Sorry, the p4 metric has not been generalized for multinomial cases. A NaN has been recorded as the result")
-    # Calculations
-    correct <- diag(matrix)
-    total_actual <- colSums(matrix)
-    total_pred <- rowSums(matrix)
+  # If multinomial
+  if (length(classes) > 2) {
     
-    TP   <- diag(matrix)
-    TPFP <- rowSums(matrix)
-    TPFN <- colSums(matrix)
-    TN   <- sum(matrix) - (TPFP + TPFN - TP)
-    FP   <- TPFP - TP
-    FN   <- TPFN - TN
+    # Square matrix, so classes missing in predictions or observations are kept
+    # and the diagonal always matches the same class
+    full <- matrix(0, nrow = length(classes), ncol = length(classes),
+                   dimnames = list(classes, classes))
+    full[rownames(matrix), colnames(matrix)] <- matrix
     
-    # Just tentative generalization. It is pending to be tested with authors of P4
+    # Calculations (one-vs-rest)
+    TP <- diag(full)
+    FP <- rowSums(full) - TP
+    FN <- colSums(full) - TP
+    TN <- sum(full) - (TP + FP + FN)
+    
+    # P4 by class
+    p4 <- (4 * TN * TP) / (4 * TN * TP + (TP + TN)*(FP + FN))
+    # A class with cases but without any hit (TP = TN = 0) is a 0, not a 0/0
+    p4[TP == 0 & (FP + FN) > 0] <- 0
+    # Unused factor levels are not evaluated
+    unused <- which(TP + FP + FN == 0)
+    if (length(unused) > 0) { p4 <- p4[-unused] }
+    
+    # Global estimate: harmonic mean of the classes
     if (atom == FALSE) { 
-         # prec <- mean(correct / total_pred)
-         # rec <- mean(correct / total_actual) 
-         # spec <- mean( TN / (TN + FP) )
-         # npv <- mean(TN / (TN + FN))
-      
-      # Formula 
-      # p4 <- 4 / ( (1/prec) + (1/rec) + (1/spec) + (1/npv) )
-      p4 <- NaN
-        
-        }
-      
-    if (atom == TRUE) { 
-        #  prec <- correct / total_pred
-        #  rec <- correct / total_actual
-        #  spec <- TN / (TN + FP)
-        #  npv <- TN / (TN + FN)
-        # 
-        # # Formula
-        # p4 <- 4 / ( (1/prec) + (1/rec) + (1/spec) + (1/npv) )
-      p4 <- NaN
-        } 
+      p4 <- length(p4) / sum(1 / p4) 
+      }
     
   }
   

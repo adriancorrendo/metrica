@@ -338,11 +338,13 @@ binary_folds_summary_2 <- non_nested_folds %>%
 binary_folds_summary_2
 ```
 
-#### 4.4.1.2. Using `summarise()` <br/>
+#### 4.4.1.2. Using `reframe()` <br/>
 
-```{r multiple_models unnested summarise}
+The `metrics_summary()` function returns several rows per group, so it must be used within `reframe()` instead of `summarise()`. Please, do not specify the `data` argument here. With `data = .`, the pipe passes the whole data frame, so every group would get the same values. <br/>
 
-# Using summarise()
+```{r multiple_models unnested reframe}
+
+# Using reframe()
 binary_folds_summary_3 <- non_nested_folds %>% 
   dplyr::group_by(id) %>% 
   dplyr::reframe(metrics_summary(obs = actual, pred = predicted, type = "classification")) %>%

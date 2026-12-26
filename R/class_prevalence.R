@@ -3,6 +3,7 @@
 #' @description \code{preval} estimates the prevalence of positive cases 
 #' for a nominal/categorical predicted-observed dataset.
 #' @param data (Optional) argument to call an existing data frame containing the data.
+#' Leave it out inside `dplyr::summarise()` or `dplyr::reframe()` to evaluate each group separately.
 #' @param obs Vector with observed values (character | factor).
 #' @param pred Vector with predicted values (character | factor).
 #' @param pos_level Integer, for binary cases, indicating the order (1|2) of the level 
@@ -31,9 +32,11 @@
 #' \eqn{preval_t = \frac{\sqrt{TPR * FPR} - FPR}{TPR - FPR} }
 #' 
 #' It is bounded between 0 and 1. 
-#' The closer to 1 the better. Values towards zero indicate low performance. 
+#' The lower the prevalence threshold the better, as the precision is maintained 
+#' down to a lower prevalence. It is 0 for a perfect classification.
 #' For the formula and more details, see 
 #' [online-documentation](https://adriancorrendo.github.io/metrica/articles/available_metrics_classification.html)
+#' @inheritSection confusion_matrix Classes missing from predictions or observations
 #' @references
 #' Freeman, E.A., Moisen, G.G. (2008).
 #' A comparison of the performance of threshold criteria for binary classification in terms of predicted prevalence and kappa. 
@@ -69,8 +72,8 @@ preval <- function(data=NULL, obs, pred,
                    tidy = FALSE, na.rm = TRUE){
   
   matrix <- rlang::eval_tidy(
-    data = data,
-    rlang::quo(table({{pred}}, {{obs}}) ) )
+    data = check_groups(data),
+    rlang::quo(square_table({{pred}}, {{obs}}, na.rm = na.rm) ) )
   
   # If binomial
   if (nrow(matrix) == 2){
@@ -121,8 +124,8 @@ preval_t <- function(data=NULL, obs, pred,
   #positive_level <- rlang::enquo(pos_level)
   
   matrix <- rlang::eval_tidy(
-    data = data,
-    rlang::quo(table({{pred}}, {{obs}}) ) )
+    data = check_groups(data),
+    rlang::quo(square_table({{pred}}, {{obs}}, na.rm = na.rm) ) )
   
   # If binomial
   if (nrow(matrix) == 2){ 
@@ -138,8 +141,8 @@ preval_t <- function(data=NULL, obs, pred,
       TN <- matrix[[1]]
       TNFP <- matrix[[1]] + matrix[[2]]}
     
-    TPR <- TP/ TPFN # a.k.a. recall
-    FPR <- TN / TNFP  
+    TPR <- score_ratio(TP, TPFN, "recall") # a.k.a. recall
+    FPR <- 1 - score_ratio(TN, TNFP, "specificity")
     # Formula
     preval_t <- (sqrt(TPR * FPR) - FPR) / (TPR - FPR)
     }
@@ -158,14 +161,14 @@ preval_t <- function(data=NULL, obs, pred,
       # Calculations
       correct <- diag(matrix)
       total_actual <- colSums(matrix) 
-      TPR <- correct / total_actual # a.k.a. recall
+      TPR <- score_ratio(correct, total_actual, "recall") # a.k.a. recall
       
       TP   <- diag(matrix)
       TPFP <- rowSums(matrix)
       TPFN <- colSums(matrix)
       TN   <- sum(matrix) - (TPFP + TPFN - TP)
       FP   <- TPFP - TP 
-      spec <- TN / (TN + FP)
+      spec <- score_ratio(TN, TN + FP, "specificity")
       FPR <- 1 - spec
       
       # Formula

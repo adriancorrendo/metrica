@@ -15,7 +15,8 @@ p4(
 )
 }
 \arguments{
-\item{data}{(Optional) argument to call an existing data frame containing the data.}
+\item{data}{(Optional) argument to call an existing data frame containing the data.
+Leave it out inside \code{dplyr::summarise()} or \code{dplyr::reframe()} to evaluate each group separately.}
 
 \item{obs}{Vector with observed values (character | factor).}
 
@@ -47,17 +48,28 @@ It estimates the P4-metric for a nominal/categorical predicted-observed dataset.
 The P4-metric it is a metric designed for binary classifiers. It is estimated from
 precision, recall, specificity, and npv (negative predictive value).
 The P4 it was designed to address criticism against the F-score, so it may be perceived as
-its extension. Unfortunately, it has not been generalized yet for multinomial cases.
+its extension.
 
 For binomial/binary cases,
 
-\eqn{p4  =  \frac{(4 x TP x TN)} {(4 x TP x TN + (TP + TN) x FP + FN)} }
+\eqn{p4  =  \frac{(4 x TP x TN)} {(4 x TP x TN + (TP + TN) x (FP + FN))} }
 
 Or:
 
 \eqn{p4 = \frac{4} {\frac{1}{precision} + \frac{1}{recall} + \frac{1}{specificity} + \frac{1}{npv} } }
 
-The P4 metric has not been generalized for multinomial cases.
+For multinomial cases, a P4 value is first estimated for each class following a
+one-vs-rest approach (the class of interest as the positive, all the others as the negative).
+These are the values returned with \code{atom = TRUE}. With \code{atom = FALSE}, the K class-level
+values are summarized with their harmonic mean, as proposed by Seredin and Kopylov (2024):
+
+\eqn{p4 = \frac{K} {\sum_{k=1}^{K} \frac{1}{p4_k} } }
+
+All classes have the same weight regardless of their size, and the result is
+equal to 0 if at least one of the classes is never correctly predicted. With only two classes,
+it is equivalent to the binary P4. Classes with neither observed nor predicted
+cases (i.e. unused factor levels) are not considered.
+
 The P4 metric is bounded between 0 and 1.
 The closer to 1 the better, which will require precision, recall, specificity and npv being close to 1.
 Values towards zero indicate low performance, which could be the product of only one of the four conditional probabilities being close to 0.
@@ -65,6 +77,31 @@ Values towards zero indicate low performance, which could be the product of only
 For the formula and more details, see
 \href{https://adriancorrendo.github.io/metrica/articles/available_metrics_classification.html}{online-documentation}
 }
+\section{Classes missing from predictions or observations}{
+
+The confusion matrix always includes every class present in either the
+observed or the predicted values, in the same order in rows and columns, so it
+is a square (n x n) matrix over all the n classes (Opitz, 2024). If a
+class is never predicted, its precision is undefined (zero denominator), and
+the same occurs with the recall of a class that is never observed. Following
+Opitz and Burst (2019), undefined scores are set to 0 with a warning, and they
+are included in the average of the classes. The complementary error rates
+(e.g. FDR = 1 - precision) are therefore set to 1. In the related context of
+cross-validation, Forman and Scholz (2010) showed that skipping the folds with
+an undefined F-score, instead of using 0, biases the average upwards.
+
+Opitz, J. (2024). A Closer Look at Classification Evaluation Metrics and a
+Critical Reflection of Common Evaluation Practice.
+\emph{Trans. Assoc. Comput. Linguist. 12, 820-836.} \doi{10.1162/tacl_a_00675}
+
+Opitz, J., Burst, S. (2019). Macro F1 and Macro F1. \emph{arXiv preprint.}
+\doi{10.48550/arXiv.1911.03347}
+
+Forman, G., Scholz, M. (2010). Apples-to-apples in cross-validation studies:
+pitfalls in classifier performance measurement.
+\emph{ACM SIGKDD Explor. Newsl. 12(1), 49-57.} \doi{10.1145/1882471.1882479}
+}
+
 \examples{
 \donttest{
 set.seed(123)
@@ -78,10 +115,19 @@ predictions = sample(c("Red","Blue", "Green"), 100, replace = TRUE)    )
 # Get P4-metric estimate for two-class case
 p4(data = binomial_case, obs = labels, pred = predictions, tidy = TRUE)
 
+# Get P4-metric estimate for each class for the multi-class case
+p4(data = multinomial_case, obs = labels, pred = predictions, atom = TRUE, tidy = TRUE)
+
+# Get P4-metric estimate for the multi-class case at a global level
+p4(data = multinomial_case, obs = labels, pred = predictions, tidy = TRUE)
 }
 }
 \references{
 Sitarz, M. (2023).
 Extending F1 metric, probabilistic approach.
 _Adv. Artif. Intell. Mach. Learn., 3 (2):1025-1038._\doi{10.54364/AAIML.2023.1161}
+
+Seredin, O.S., Kopylov, A.V. (2024).
+Harmonic Averaging in Classifier Quality Assessment.
+\emph{Pattern Recognit. Image Anal. 34:1160-1171.} \doi{10.1134/S1054661824701220}
 }

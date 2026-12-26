@@ -485,3 +485,98 @@ test_that('no error MASE', {expect_false(inherits(MASE.test_2, "try-error")) })
 # Time NULL
 MASE.test_3 <- MASE(data = chickpea_time, obs = obs, pred = pred)
 test_that('no error MASE', {expect_false(inherits(MASE.test_3, "try-error")) })
+
+# 56. R2_ss
+R2_ss.test <- R2_ss(obs = wheat$obs, pred = wheat$pred)
+R2_ss.test.tidy <- R2_ss(data = wheat, obs = obs, pred = pred, tidy = TRUE)
+test_that('R2_ss returns a list or a data.frame', {
+  expect_type(R2_ss.test, "list")
+  expect_named(R2_ss.test, "R2_ss")
+  expect_s3_class(R2_ss.test.tidy, "data.frame")
+  expect_equal(R2_ss.test.tidy$R2_ss, R2_ss.test$R2_ss)
+})
+
+test_that('R2_ss follows the sum of squares formula', {
+  # RSS = 1, TSS = 5
+  expect_equal(R2_ss(obs = c(1,2,3,4), pred = c(1,2,3,5))$R2_ss, 0.8)
+  # Perfect predictions, mean of observations, and worse than the mean
+  expect_equal(R2_ss(obs = 1:4, pred = 1:4)$R2_ss, 1)
+  expect_equal(R2_ss(obs = 1:4, pred = rep(2.5, 4))$R2_ss, 0)
+  expect_equal(R2_ss(obs = 1:4, pred = 4:1)$R2_ss, -3)
+})
+
+test_that('R2_ss is equivalent to NSE and 1 - RSE', {
+  expect_equal(R2_ss.test$R2_ss, NSE(obs = wheat$obs, pred = wheat$pred)$NSE)
+  expect_equal(R2_ss.test$R2_ss, 1 - RSE(obs = wheat$obs, pred = wheat$pred)$RSE)
+})
+
+test_that('R2_ss equals R2 for fitted values of a linear regression', {
+  fit <- stats::lm(obs ~ pred, data = wheat)
+  expect_equal(R2_ss(obs = wheat$obs, pred = stats::fitted(fit))$R2_ss,
+               R2(obs = wheat$obs, pred = stats::fitted(fit))$R2)
+})
+
+test_that('R2_ss handles missing values by pairs', {
+  obs_na <- c(1, 2, 3, 4, NA, 6)
+  pred_na <- c(1, 2, 3, 5, 5, NA)
+  expect_equal(R2_ss(obs = obs_na, pred = pred_na)$R2_ss, 0.8)
+  expect_true(is.na(R2_ss(obs = obs_na, pred = pred_na, na.rm = FALSE)$R2_ss))
+})
+
+test_that('R2_ss is available in metrics_summary', {
+  summary_ss <- metrics_summary(data = wheat, obs = obs, pred = pred, 
+                                  type = "regression", metrics_list = "R2_ss")
+  expect_equal(summary_ss$Score, R2_ss.test$R2_ss)
+})
+
+# 57. Root mean metrics
+test_that('RMLA and RMLP are the square root of MLA and MLP', {
+  rmla <- RMLA(obs = wheat$obs, pred = wheat$pred)$RMLA
+  rmlp <- RMLP(obs = wheat$obs, pred = wheat$pred)$RMLP
+  expect_equal(rmla, sqrt(MLA(obs = wheat$obs, pred = wheat$pred)$MLA))
+  expect_equal(rmlp, sqrt(MLP(obs = wheat$obs, pred = wheat$pred)$MLP))
+  # Both components add up to the MSE
+  expect_equal(rmla^2 + rmlp^2, MSE(obs = wheat$obs, pred = wheat$pred)$MSE)
+})
+
+test_that('RSR follows Moriasi et al. (2007)', {
+  rsr <- RSR(data = wheat, obs = obs, pred = pred)$RSR
+  expect_equal(rsr, sqrt(sum((wheat$obs - wheat$pred)^2)) / 
+                 sqrt(sum((wheat$obs - mean(wheat$obs))^2)))
+  expect_equal(rsr, sqrt(1 - NSE(obs = wheat$obs, pred = wheat$pred)$NSE))
+  # It does not depend on the units
+  expect_equal(RSR(obs = wheat$obs * 1000, pred = wheat$pred * 1000)$RSR, rsr)
+})
+
+# 58. lambda and d
+test_that('lambda follows the corrected equation of Duveiller et al. (2022)', {
+  # Equal to CCC for positive correlations
+  expect_equal(lambda(obs = wheat$obs, pred = wheat$pred)$lambda, 
+               CCC(obs = wheat$obs, pred = wheat$pred)$CCC)
+  # Zero for negative correlations
+  expect_equal(lambda(obs = wheat$obs, pred = 40 - wheat$pred)$lambda, 0)
+})
+
+test_that('d follows Willmott (1981)', {
+  obs <- c(1, 2, 3, 6)
+  pred <- c(2, 4, 5, 5)
+  # Mean of observations = 3
+  expect_equal(d(obs = obs, pred = pred)$d, 
+               1 - (1 + 4 + 4 + 1) / ((1 + 2)^2 + (1 + 1)^2 + (2 + 0)^2 + (2 + 3)^2))
+})
+
+# 59. MAPE with negative observations
+test_that('MAPE uses the absolute value of the ratio', {
+  expect_equal(MAPE(obs = c(-10, 10), pred = c(-8, 11))$MAPE, 100 * (0.2 + 0.1) / 2)
+})
+
+# 60. d1r
+test_that('d1r follows equation 5 of Willmott et al. (2012)', {
+  obs <- 1:5 # sum of absolute deviations = 6
+  # Sum of absolute errors = 3, 12, and 24. The last value is the example of the
+  # paper: d1r = -0.5 when the error is twice the potential error
+  expect_equal(d1r(obs = obs, pred = obs + c(1, 1, 1, 0, 0))$d1r, 0.75)
+  expect_equal(d1r(obs = obs, pred = obs + c(12, 0, 0, 0, 0))$d1r, 0)
+  expect_equal(d1r(obs = obs, pred = obs + c(24, 0, 0, 0, 0))$d1r, -0.5)
+  expect_gte(d1r(obs = obs, pred = obs + 1e6)$d1r, -1)
+})

@@ -2,6 +2,7 @@
 #' @name MAPE
 #' @description It estimates the MAPE of a continuous predicted-observed dataset.
 #' @param data (optional) argument to call an existing data frame containing the data.
+#' Leave it out inside `dplyr::summarise()` or `dplyr::reframe()` to evaluate each group separately.
 #' @param obs Vector with observed values (numeric).
 #' @param pred Vector with predicted values (numeric).
 #' @param tidy Logical operator (TRUE/FALSE) to decide the type of return. TRUE 
@@ -14,6 +15,9 @@
 #' makes easy to explain and to compare performance across models with different response variables. 
 #' MAPE is asymmetric (sensitive to axis orientation). The lower the better. 
 #' As main disadvantage, MAPE produces infinite or undefined values for zero or close-to-zero observed values.
+#' 
+#' \deqn{MAPE = \frac{100}{n}\sum{\left|\frac{O_i-P_i}{O_i}\right|}}
+#' 
 #' For the formula and more details, see [online-documentation](https://adriancorrendo.github.io/metrica/articles/available_metrics_regression.html)
 #' @references 
 #' Kim & Kim (2016).
@@ -34,10 +38,16 @@ MAPE <- function(data=NULL,
                  pred,
                  tidy = FALSE,
                  na.rm = TRUE){
+  # Evaluate obs and pred, removing incomplete pairs if na.rm = TRUE
+  values <- eval_obs_pred(data, {{obs}}, {{pred}}, na.rm)
+  data <- NULL
+  obs <- values$obs
+  pred <- values$pred
+  
   MAPE <-  rlang::eval_tidy(
     data=data,
     rlang::quo(
-    (sum((abs({{obs}}-{{pred}})/{{obs}}))/length({{obs}}))*100
+    (sum(abs(({{obs}}-{{pred}})/{{obs}}))/length({{obs}}))*100
     )
   )
   if (tidy==TRUE){ return(as.data.frame(MAPE)) }

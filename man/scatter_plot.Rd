@@ -26,7 +26,8 @@ scatter_plot(
 )
 }
 \arguments{
-\item{data}{(Optional) argument to call an existing data frame with the data.}
+\item{data}{(Optional) argument to call an existing data frame with the data.
+Leave it out inside \code{dplyr::summarise()} or \code{dplyr::reframe()} to evaluate each group separately.}
 
 \item{obs}{Vector with observed values (numeric).}
 

@@ -3,6 +3,7 @@
 #' @description It estimates the Fowlkes-Mallows Index for a nominal/categorical 
 #' predicted-observed dataset.
 #' @param data (Optional) argument to call an existing data frame containing the data.
+#' Leave it out inside `dplyr::summarise()` or `dplyr::reframe()` to evaluate each group separately.
 #' @param obs Vector with observed values (character | factor).
 #' @param pred Vector with predicted values (character | factor).
 #' @param pos_level Integer, for binary cases, indicating the order (1|2) of the level 
@@ -19,7 +20,7 @@
 #' to summarize into a single value the confusion matrix of a binary classification.
 #' It is particularly useful when the number of observations belonging to each class
 #' is uneven or imbalanced. It is characterized for being symmetric (i.e. no class 
-#' has more relevance than the other). It is bounded between -1 and 1. 
+#' has more relevance than the other). It is bounded between 0 and 1. 
 #' The closer to 1 the better the classification performance.
 #' 
 #' The fmi is only available for the evaluation of binary cases (two classes). For 
@@ -27,6 +28,7 @@
 #'  
 #' For the formula and more details, see 
 #' [online-documentation](https://adriancorrendo.github.io/metrica/articles/available_metrics_classification.html)
+#' @inheritSection confusion_matrix Classes missing from predictions or observations
 #' @references
 #' Fowlkes, Edward B; Mallows, Colin L (1983).
 #' A method for comparing two hierarchical clusterings.
@@ -49,8 +51,8 @@ fmi <- function(data=NULL, obs, pred,
                 tidy = FALSE, na.rm = TRUE){
   
   matrix <- rlang::eval_tidy(
-    data = data,
-    rlang::quo(table({{pred}}, {{obs}}) ) )
+    data = check_groups(data),
+    rlang::quo(square_table({{pred}}, {{obs}}, na.rm = na.rm) ) )
   
   # If binomial
   if (nrow(matrix) == 2){
@@ -68,8 +70,8 @@ fmi <- function(data=NULL, obs, pred,
       TN <- matrix[[1]]
       N <- matrix[[1]] + matrix[[2]] }
     
-    rec <- TP/ (TPFN) 
-    prec <- TP/ (TPFP)
+    rec <- score_ratio(TP, TPFN, "recall") 
+    prec <- score_ratio(TP, TPFP, "precision")
     #spec <- TN/N
     
     # Formula  

@@ -2,12 +2,13 @@
 % Please edit documentation in R/reg_d1r.R
 \name{d1r}
 \alias{d1r}
-\title{Refined Index of Agreement (d1).}
+\title{Refined Index of Agreement (d1r).}
 \usage{
 d1r(data = NULL, obs, pred, tidy = FALSE, na.rm = TRUE)
 }
 \arguments{
-\item{data}{(Optional) argument to call an existing data frame containing the data.}
+\item{data}{(Optional) argument to call an existing data frame containing the data.
+Leave it out inside \code{dplyr::summarise()} or \code{dplyr::reframe()} to evaluate each group separately.}
 
 \item{obs}{Vector with observed values (numeric).}
 
@@ -31,9 +32,20 @@ Willmott et al. (2012).
 Similar to d, and d1, the d1r index it is a normalized, dimensionless
 metric that tests general agreement. The difference is that d1r modifies the
 denominator of the formula (potential error), normalizing the mean absolute error
-(numerator) by two-times the mean absolute deviation of observed values. It is
-bounded between 0 and 1. The disadvantage is that d1r is an asymmetric index,
-that is, dependent to the orientation of predicted and observed values.
+(numerator) by two-times the mean absolute deviation of observed values.
+
+Following equation 5 of Willmott et al. (2012), with c = 2:
+
+\deqn{d1r = 1 - \frac{\sum{|P_i - O_i|}}{c\sum{|O_i - \bar{O}|}}, \quad \textrm{when} \quad \sum{|P_i - O_i|} \leq c\sum{|O_i - \bar{O}|}}
+
+\deqn{d1r = \frac{c\sum{|O_i - \bar{O}|}}{\sum{|P_i - O_i|}} - 1, \quad \textrm{when} \quad \sum{|P_i - O_i|} > c\sum{|O_i - \bar{O}|}}
+
+It is bounded between -1 and 1. The closer to 1 the better. Values near -1 can
+indicate poor predictions, but also that there is little variability in the
+observed values, so they should be interpreted with caution.
+
+The disadvantage is that d1r is an asymmetric index, that is, dependent to the
+orientation of predicted and observed values.
 For the formula and more details, see \href{https://adriancorrendo.github.io/metrica/articles/available_metrics_regression.html}{online-documentation}
 }
 \examples{

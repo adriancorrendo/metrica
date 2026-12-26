@@ -2,6 +2,7 @@
 #' @name error_rate
 #' @description It estimates the error rate for a nominal/categorical predicted-observed dataset.
 #' @param data (Optional) argument to call an existing data frame containing the data.
+#' Leave it out inside `dplyr::summarise()` or `dplyr::reframe()` to evaluate each group separately.
 #' @param obs Vector with observed values (character | factor).
 #' @param pred Vector with predicted values (character | factor).
 #' @param tidy Logical operator (TRUE/FALSE) to decide the type of return. TRUE 
@@ -20,6 +21,7 @@
 #' The error rate is directly related to the accuracy, since error_rate = 1 – accuracy' .
 #' For the formula and more details, see 
 #' [online-documentation](https://adriancorrendo.github.io/metrica/articles/available_metrics_classification.html)
+#' @inheritSection confusion_matrix Classes missing from predictions or observations
 #' @references
 #' (2017) Accuracy. _In: Sammut C., Webb G.I. (eds) Encyclopedia of Machine Learning and Data Mining_
 #' _Springer, Boston, MA._ \doi{10.1007/978-1-4899-7687-1_3}
@@ -44,8 +46,8 @@
 #' @export 
 error_rate <- function(data = NULL, obs, pred, tidy = FALSE, na.rm = TRUE){
   matrix <- rlang::eval_tidy(
-    data = data,
-    rlang::quo(table({{pred}}, {{obs}}) ) )
+    data = check_groups(data),
+    rlang::quo(square_table({{pred}}, {{obs}}, na.rm = na.rm) ) )
   
   # Overall estimation
   correct <- sum(diag(matrix))

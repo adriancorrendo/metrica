@@ -3,6 +3,7 @@
 #' @description It estimates the Maximal Information Coefficient (MIC) for 
 #' a continuous predicted-observed dataset.
 #' @param data (Optional) argument to call an existing data frame containing the data.
+#' Leave it out inside `dplyr::summarise()` or `dplyr::reframe()` to evaluate each group separately.
 #' @param obs Vector with observed values (numeric).
 #' @param pred Vector with predicted values (numeric).
 #' @param tidy logical operator (TRUE/FALSE) to decide the type of return. TRUE 
@@ -49,6 +50,18 @@
 #' @importFrom rlang eval_tidy quo
 #' @importFrom minerva mine_stat
 MIC <- function(data = NULL, obs,  pred, tidy = FALSE, na.rm = TRUE) {
+  # Evaluate obs and pred, removing incomplete pairs if na.rm = TRUE
+  values <- eval_obs_pred(data, {{obs}}, {{pred}}, na.rm)
+  data <- NULL
+  obs <- values$obs
+  pred <- values$pred
+  
+  # Missing values that are not removed produce a missing metric
+  if (anyNA(obs) || anyNA(pred)) {
+    MIC <- NA_real_
+    if (tidy == TRUE) { return(as.data.frame(MIC)) }
+    return(MIC) }
+  
   MIC <- rlang::eval_tidy(
               data = data,
               rlang::quo(

@@ -2,6 +2,7 @@
 #' @name R2
 #' @description It estimates the R2 for a continuous predicted-observed dataset.
 #' @param data (Optional) argument to call an existing data frame containing the data.
+#' Leave it out inside `dplyr::summarise()` or `dplyr::reframe()` to evaluate each group separately.
 #' @param obs Vector with observed values (numeric).
 #' @param pred Vector with predicted values (numeric).
 #' @param tidy Logical operator (TRUE/FALSE) to decide the type of return. TRUE 
@@ -12,7 +13,8 @@
 #' `data frame` (if tidy = TRUE).
 #' @details The R2 is one of the most widely used metrics evaluating models performance.
 #' R2 is appropriate to estimate the strength of linear association between two variables.
-#' It is positively bounded to 1, but it may produce negative values. 
+#' It is estimated as the squared Pearson's correlation, so it is bounded between 0 and 1. 
+#' For the traditional version based on sums of squares, which may produce negative values, see [R2_ss()].
 #' The closer to 1 the better linear association between predictions and observations. 
 #' However, R2 presents a major flaw for prediction performance evaluation: 
 #' it is not sensitive to lack of accuracy (additive or proportional bias). Thus, R2 
@@ -38,6 +40,11 @@ R2 <- function(data=NULL,
                pred,
                tidy = FALSE,
                na.rm = TRUE){
+  # Evaluate obs and pred, removing incomplete pairs if na.rm = TRUE
+  values <- eval_obs_pred(data, {{obs}}, {{pred}}, na.rm)
+  data <- NULL
+  obs <- values$obs
+  pred <- values$pred
   
   result <- rlang::eval_tidy(
     data = data,

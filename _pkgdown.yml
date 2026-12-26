@@ -60,12 +60,13 @@ navbar:
     
     github:
       icon: fa-github
-      hreft: https://github.com/adriancorrendo/metrica/
+      href: https://github.com/adriancorrendo/metrica/
     
     contact:
       icon: fa-user
-      hreft: https://adriancorrendo.github.io/
+      href: https://adriancorrendo.github.io/
 
 home:
   sidebar:
     structure: [citation, dev, links, community, license, authors]
+    

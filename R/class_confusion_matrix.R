@@ -3,6 +3,7 @@
 #' @description It creates a confusion matrix table or plot displaying the agreement 
 #' between the observed and the predicted classes by the model.
 #' @param data (Optional) argument to call an existing data frame containing the data.
+#' Leave it out inside `dplyr::summarise()` or `dplyr::reframe()` to evaluate each group separately.
 #' @param obs Vector with observed values (character or factor).
 #' @param pred Vector with predicted values (character or factor).
 #' @param plot Logical operator (TRUE/FALSE) that controls the output as a 
@@ -19,7 +20,8 @@
 #' `metrics_list`. Options are "top" (as a subtitle) or "bottom" (as a caption).
 #' Default: "bottom".
 #' @param na.rm Logic argument to remove rows with missing values 
-#' (NA). Default is na.rm = TRUE.
+#' (NA). Default is na.rm = TRUE. If FALSE, missing values are
+#' shown as one more class ("NA").
 #' @return An object of class `data.frame` when plot = FALSE, or of type `ggplot` 
 #' when plot = TRUE.
 #' @details A confusion matrix is a method for summarizing the predictive performance of a classification algorithm. 
@@ -27,6 +29,28 @@
 #' a multinomial dataset (more than two classes in your dataset. A confusion matrix can give you a good hint about
 #' the types of errors that your model is making.
 #' See [online-documentation](https://adriancorrendo.github.io/metrica/articles/available_metrics_classification.html)
+#' @section Classes missing from predictions or observations:
+#' The confusion matrix always includes every class present in either the 
+#' observed or the predicted values, in the same order in rows and columns, so it 
+#' is a square (n x n) matrix over all the n classes (Opitz, 2024). If a 
+#' class is never predicted, its precision is undefined (zero denominator), and 
+#' the same occurs with the recall of a class that is never observed. Following 
+#' Opitz and Burst (2019), undefined scores are set to 0 with a warning, and they 
+#' are included in the average of the classes. The complementary error rates 
+#' (e.g. FDR = 1 - precision) are therefore set to 1. In the related context of 
+#' cross-validation, Forman and Scholz (2010) showed that skipping the folds with 
+#' an undefined F-score, instead of using 0, biases the average upwards.
+#' 
+#' Opitz, J. (2024). A Closer Look at Classification Evaluation Metrics and a 
+#' Critical Reflection of Common Evaluation Practice. 
+#' _Trans. Assoc. Comput. Linguist. 12, 820-836._ \doi{10.1162/tacl_a_00675}
+#' 
+#' Opitz, J., Burst, S. (2019). Macro F1 and Macro F1. _arXiv preprint._ 
+#' \doi{10.48550/arXiv.1911.03347}
+#' 
+#' Forman, G., Scholz, M. (2010). Apples-to-apples in cross-validation studies: 
+#' pitfalls in classifier performance measurement. 
+#' _ACM SIGKDD Explor. Newsl. 12(1), 49-57._ \doi{10.1145/1882471.1882479}
 #' @references
 #' Ting K.M. (2017).
 #' Confusion Matrix. _In: Sammut C., Webb G.I. (eds) Encyclopedia of Machine Learning and Data Mining._ 
@@ -65,6 +89,8 @@ confusion_matrix <- function(data = NULL, obs, pred,
                              position_metrics = "top",
                              na.rm = TRUE) {
   
+  data <- check_groups(data)
+  
   Freq <- NULL
   count <- NULL
   PREDICTED <- NULL
@@ -77,7 +103,8 @@ confusion_matrix <- function(data = NULL, obs, pred,
   
   matrix <- rlang::eval_tidy(
     data = {{data}},
-    rlang::quo(table({{pred}}, {{obs}}, dnn = c("PREDICTED", "OBSERVED")) ) )
+    rlang::quo(class_table({{pred}}, {{obs}}, dnn = c("PREDICTED", "OBSERVED"),
+                           na.rm = na.rm) ) )
   
   if(plot == FALSE) { return(matrix) }
     
@@ -151,7 +178,7 @@ confusion_matrix <- function(data = NULL, obs, pred,
        metrics.table <- rlang::eval_tidy(
           data = data,
           rlang::quo(
-            metrica::metrics_summary(data = data, obs = {{obs}}, pred = {{pred}},
+            metrica::metrics_summary(data = data, obs = {{obs}}, pred = {{pred}}, na.rm = na.rm,
                                      type = "classification",
                                      metrics_list = metrics_list) ) ) %>% 
           # Round numbers for clarity

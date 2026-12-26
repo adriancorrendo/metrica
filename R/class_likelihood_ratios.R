@@ -4,6 +4,7 @@
 #' negative likelihood ratio \code{negLr}, and diagnostic odds ratio \code{dor} 
 #' for a nominal/categorical predicted-observed dataset.
 #' @param data (Optional) argument to call an existing data frame containing the data.
+#' Leave it out inside `dplyr::summarise()` or `dplyr::reframe()` to evaluate each group separately.
 #' @param obs Vector with observed values (character | factor).
 #' @param pred Vector with predicted values (character | factor).
 #' @param pos_level Integer, for binary cases, indicating the order (1|2) of the level 
@@ -42,7 +43,7 @@
 #' 
 #' The ratios are define as follows:
 #' 
-#' \eqn{posLr = \frac{recall}{1+specificity} = \frac{TPR}{FPR}}
+#' \eqn{posLr = \frac{recall}{1-specificity} = \frac{TPR}{FPR}}
 #' 
 #' \eqn{negLr = \frac{1-recall}{specificity} = \frac{FNR}{TNR}} 
 #' 
@@ -50,6 +51,7 @@
 #'  
 #' For more details, see 
 #' [online-documentation](https://adriancorrendo.github.io/metrica/articles/available_metrics_classification.html)
+#' @inheritSection confusion_matrix Classes missing from predictions or observations
 #' @references
 #' GlasaJeroen, A.S., Lijmer, G., Prins, M.H., Bonsel, G.J., Bossuyta, P.M.M. (2009). 
 #' The diagnostic odds ratio: a single indicator of test performance. 
@@ -80,8 +82,8 @@ posLr <- function(data=NULL, obs, pred,
   # Positive Likelihood Ratio 
   
   matrix <- rlang::eval_tidy(
-    data = data,
-    rlang::quo(table({{pred}}, {{obs}}) ) )
+    data = check_groups(data),
+    rlang::quo(square_table({{pred}}, {{obs}}, na.rm = na.rm) ) )
   
   # If binomial
   if (nrow(matrix) == 2){
@@ -97,8 +99,8 @@ posLr <- function(data=NULL, obs, pred,
       TN <- matrix[[1]]
       TNFP <- matrix[[1]] + matrix[[2]] }
     
-    rec <- TP / TPFN 
-    spec <- TN / TNFP
+    rec <- score_ratio(TP, TPFN, "recall") 
+    spec <- score_ratio(TN, TNFP, "specificity")
     
     }
   
@@ -117,15 +119,15 @@ posLr <- function(data=NULL, obs, pred,
     
     if (atom == FALSE) { 
       #prec <- mean(correct / total_pred)
-      rec <- mean(correct / total_actual)
-      spec <- mean(TN / (TN + FP))
+      rec <- mean(score_ratio(correct, total_actual, "recall"))
+      spec <- mean(score_ratio(TN, TN + FP, "specificity"))
       #warning("For multiclass cases, the gmean should be estimated at a class level. Please, consider using `atom = TRUE`")
     }
     
     if (atom == TRUE) { 
       #prec <- correct / total_pred
-      rec <- correct / total_actual
-      spec <- TN / (TN + FP)
+      rec <- score_ratio(correct, total_actual, "recall")
+      spec <- score_ratio(TN, TN + FP, "specificity")
     }
     
   }
@@ -147,8 +149,8 @@ negLr <- function(data=NULL, obs, pred,
                   tidy = FALSE, na.rm = TRUE){
   # Negative Likelihood Ratio 
   matrix <- rlang::eval_tidy(
-    data = data,
-    rlang::quo(table({{pred}}, {{obs}}) ) )
+    data = check_groups(data),
+    rlang::quo(square_table({{pred}}, {{obs}}, na.rm = na.rm) ) )
   
   # If binomial
   if (nrow(matrix) == 2){
@@ -164,8 +166,8 @@ negLr <- function(data=NULL, obs, pred,
       TN <- matrix[[1]]
       TNFP <- matrix[[1]] + matrix[[2]] }
     
-    rec <- TP / TPFN 
-    spec <- TN / TNFP
+    rec <- score_ratio(TP, TPFN, "recall") 
+    spec <- score_ratio(TN, TNFP, "specificity")
     
   }
   
@@ -184,15 +186,15 @@ negLr <- function(data=NULL, obs, pred,
     
     if (atom == FALSE) { 
       #prec <- mean(correct / total_pred)
-      rec <- mean(correct / total_actual)
-      spec <- mean(TN / (TN + FP))
+      rec <- mean(score_ratio(correct, total_actual, "recall"))
+      spec <- mean(score_ratio(TN, TN + FP, "specificity"))
       #warning("For multiclass cases, the gmean should be estimated at a class level. Please, consider using `atom = TRUE`")
     }
     
     if (atom == TRUE) { 
       #prec <- correct / total_pred
-      rec <- correct / total_actual
-      spec <- TN / (TN + FP)
+      rec <- score_ratio(correct, total_actual, "recall")
+      spec <- score_ratio(TN, TN + FP, "specificity")
     }
     
   }
@@ -214,8 +216,8 @@ dor <- function(data=NULL, obs, pred,
                 tidy = FALSE, na.rm = TRUE){
   # Diagnostic Odds Ratio
   matrix <- rlang::eval_tidy(
-    data = data,
-    rlang::quo(table({{pred}}, {{obs}}) ) )
+    data = check_groups(data),
+    rlang::quo(square_table({{pred}}, {{obs}}, na.rm = na.rm) ) )
   
   # If binomial
   if (nrow(matrix) == 2){
@@ -231,8 +233,8 @@ dor <- function(data=NULL, obs, pred,
       TN <- matrix[[1]]
       TNFP <- matrix[[1]] + matrix[[2]] }
     
-    rec <- TP / TPFN 
-    spec <- TN / TNFP
+    rec <- score_ratio(TP, TPFN, "recall") 
+    spec <- score_ratio(TN, TNFP, "specificity")
     
   }
   
@@ -251,15 +253,15 @@ dor <- function(data=NULL, obs, pred,
     
     if (atom == FALSE) { 
       #prec <- mean(correct / total_pred)
-      rec <- mean(correct / total_actual)
-      spec <- mean(TN / (TN + FP))
+      rec <- mean(score_ratio(correct, total_actual, "recall"))
+      spec <- mean(score_ratio(TN, TN + FP, "specificity"))
       #warning("For multiclass cases, the gmean should be estimated at a class level. Please, consider using `atom = TRUE`")
     }
     
     if (atom == TRUE) { 
       #prec <- correct / total_pred
-      rec <- correct / total_actual
-      spec <- TN / (TN + FP)
+      rec <- score_ratio(correct, total_actual, "recall")
+      spec <- score_ratio(TN, TN + FP, "specificity")
     }
     
   }

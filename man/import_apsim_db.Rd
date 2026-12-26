@@ -22,6 +22,7 @@ An object of class \code{data.frame}, but it depends on the argument \sQuote{val
 \description{
 Imports data from SQLite databases (*.db) applied by APSIM
 Next Generation. It reads one file at a time.
+To read all the files in a folder, see \code{\link{import_apsim_all}}.
 }
 \note{
 This function was adapted from apsimx package (Miguez, 2022).

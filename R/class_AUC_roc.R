@@ -1,9 +1,10 @@
 #' @title Area Under the ROC Curve  
 #' @name AUC_roc
 #' @description The AUC estimates the area under the receiver operator 
-#' curve (ROC) for a nominal/categorical predicted-observed dataset using the 
-#' Mann-Whitney U-statistic.
+#' curve (ROC) for a nominal/categorical predicted-observed dataset, following the 
+#' trapezoid approach.
 #' @param data (Optional) argument to call an existing data frame containing the data.
+#' Leave it out inside `dplyr::summarise()` or `dplyr::reframe()` to evaluate each group separately.
 #' @param obs Vector with observed values (character | factor).
 #' @param pred Vector with predicted values (character | factor).
 #' @param tidy Logical operator (TRUE/FALSE) to decide the type of return. 
@@ -15,8 +16,11 @@
 #' @details The AUC tests whether positives are ranked higher than negatives. It is
 #' simply the area under the ROC curve.
 #' 
-#' The AUC estimation of this function follows the procedure described by 
-#' Hand & Till (2001). The AUC_roc estimated following the trapezoid approach is
+#' This function applies to predicted classes only, not to predicted probabilities. 
+#' With predicted classes, the ROC curve has a single point (FPR, recall). An AUC 
+#' estimated from predicted probabilities would generally be different.
+#' 
+#' The AUC_roc estimated following the trapezoid approach is
 #' equivalent to the average between recall and specificity (Powers, 2011), which is 
 #' equivalent to the balanced accuracy (\code{balacc}):
 #' 
@@ -41,6 +45,7 @@
 #' 
 #' For the formula and more details, see 
 #' [online-documentation](https://adriancorrendo.github.io/metrica/articles/available_metrics_classification.html)
+#' @inheritSection confusion_matrix Classes missing from predictions or observations
 #' @references
 #' Hanley, J.A., McNeil, J.A. (2017).
 #' The meaning and use of the area under a receiver operating characteristic (ROC) curve. 
@@ -82,18 +87,23 @@ AUC_roc <- function(data = NULL, obs, pred,
                     tidy = FALSE, na.rm = TRUE){
    
    matrix <- rlang::eval_tidy(
-      data = data,
-      rlang::quo(table({{pred}}, {{obs}}) ) )
+      data = check_groups(data),
+      rlang::quo(square_table({{pred}}, {{obs}}, na.rm = na.rm) ) )
    
   # If binomial
   if (nrow(matrix) == 2){
     
-  good <- rlang::eval_tidy(data = data, rlang::quo(sum(as.numeric({{pred}} == {{obs}})) ))
-  bad <- rlang::eval_tidy(data = data, rlang::quo(sum(as.numeric({{pred}} != {{obs}})) ))
-  rank <- rlang::eval_tidy(data = data, rlang::quo(sum(rank({{pred}}, ties.method = "average",
-                          na.last = TRUE)  * ({{pred}} == {{obs}})) ))
-  
-  AUC_roc <- (rank - good * (good + 1) / 2) / (good * bad)
+    # Predicted classes give a single point on the ROC curve, so the trapezoid 
+    # area is the average of recall and specificity, for any positive level
+    TP <- matrix[[4]]
+    TPFN <- matrix[[4]] + matrix[[3]]
+    TN <- matrix[[1]]
+    TNFP <- matrix[[1]] + matrix[[2]]
+    
+    recall <- score_ratio(TP, TPFN, "recall")
+    spec <- score_ratio(TN, TNFP, "specificity")
+    
+    AUC_roc <- (recall + spec) / 2
    
   }
    
@@ -109,13 +119,13 @@ AUC_roc <- function(data = NULL, obs, pred,
     TPFN <- colSums(matrix)
     TN   <- sum(matrix) - (TPFP + TPFN - TP)
     FP   <- TPFP - TP
-    spec <- mean(TN / (TN + FP))
+    spec <- mean(score_ratio(TN, TN + FP, "specificity"))
     FPR <- 1-spec
     
     # recall
     correct <- diag(matrix)
     total_actual <- colSums(matrix)
-    recall <- mean(correct / total_actual)
+    recall <- mean(score_ratio(correct, total_actual, "recall"))
     
     AUC_roc <- (recall - FPR + 1) / 2
   
