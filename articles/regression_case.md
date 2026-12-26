@@ -352,8 +352,8 @@ wheat_time <- metrica::wheat %>% sample_n(., size = 20) %>%
 wheat_time %>% ggplot2::ggplot(aes(x = Year))+
   geom_point(aes(y = pred, fill = "Predicted", shape = "Predicted"))+
   geom_point(aes(y = obs, fill = "Observed", shape = "Observed"))+
-  geom_line(aes(y = pred, col = "Predicted", linetype = "Predicted"), size = .75)+
-  geom_line(aes(y = obs, col = "Observed", linetype = "Observed"), size = .75)+
+  geom_line(aes(y = pred, col = "Predicted", linetype = "Predicted"), linewidth = .75)+
+  geom_line(aes(y = obs, col = "Observed", linetype = "Observed"), linewidth = .75)+
   scale_fill_manual(name = "", values = c("dark red","steelblue"))+
   scale_shape_manual(name = "", values = c(21,24))+
   scale_color_manual(name = "", values = c("dark red","steelblue"))+
@@ -361,11 +361,6 @@ wheat_time %>% ggplot2::ggplot(aes(x = Year))+
   labs(x = "Year", y = "Wheat Grain N (g/m2)")+
   theme_bw()+
   theme(legend.position = "top")
-#> Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
-#> ℹ Please use `linewidth` instead.
-#> This warning is displayed once per session.
-#> Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
-#> generated.
 ```
 
 ![](regression_case_files/figure-html/metrics%20time-series-1.png)
