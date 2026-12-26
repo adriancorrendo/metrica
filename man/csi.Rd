@@ -118,7 +118,7 @@ csi(data = binomial_case, obs = labels, pred = predictions)
 \references{
 NOOA.
 Forecast Verification Glossary.
-\emph{Space Weather Prediction Center, NOOA.} \url{https://www.swpc.noaa.gov/sites/default/files/images/u30/Forecast\%20Verification\%20Glossary.pdf}
+\emph{Space Weather Prediction Center, NOOA.} \url{https://www.spaceweather.gov/sites/default/files/images/u30/Forecast\%20Verification\%20Glossary.pdf}
 
 Schaefer, J.T. (1990).
 The critical success index as an indicator of warning skill.

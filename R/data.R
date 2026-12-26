@@ -10,7 +10,7 @@
 #' \doi{10.7910/DVN/EJS4M0}. 
 #' Further details can be found at the official APSIM Next Generation
 #' website:
-#' \url{https://APSIMnextgeneration.netlify.app/modeldocumentation/}
+#' \url{https://docs.apsim.info/validation}
 #'
 #' @format This data frame has 137 rows and the following 2 columns:
 #' \describe{
@@ -31,7 +31,7 @@
 #' \doi{10.7910/DVN/EJS4M0}. 
 #' Further details can be found at the official APSIM Next Generation
 #' website:
-#' \url{https://APSIMnextgeneration.netlify.app/modeldocumentation/}
+#' \url{https://docs.apsim.info/validation}
 #'
 #' @format This data frame has 69 rows and the following 2 columns:
 #' \describe{
@@ -53,7 +53,7 @@
 #' \doi{10.7910/DVN/EJS4M0}. 
 #' Further details can be found at the official APSIM Next Generation
 #' website:
-#' \url{https://APSIMnextgeneration.netlify.app/modeldocumentation/}
+#' \url{https://docs.apsim.info/validation}
 #'
 #' @format This data frame has 39 rows and the following 2 columns:
 #' \describe{
@@ -75,7 +75,7 @@
 #' \doi{10.7910/DVN/EJS4M0}. 
 #' Further details can be found at the official APSIM Next Generation
 #' website:
-#' \url{https://APSIMnextgeneration.netlify.app/modeldocumentation/}
+#' \url{https://docs.apsim.info/validation}
 #'
 #' @format This data frame has 36 rows and the following 2 columns:
 #' \describe{

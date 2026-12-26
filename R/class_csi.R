@@ -41,7 +41,7 @@
 #' @references
 #' NOOA. 
 #' Forecast Verification Glossary.
-#' _Space Weather Prediction Center, NOOA._ \url{https://www.swpc.noaa.gov/sites/default/files/images/u30/Forecast%20Verification%20Glossary.pdf} 
+#' _Space Weather Prediction Center, NOOA._ \url{https://www.spaceweather.gov/sites/default/files/images/u30/Forecast%20Verification%20Glossary.pdf} 
 #' 
 #' Schaefer, J.T. (1990). 
 #' The critical success index as an indicator of warning skill. 

@@ -98,43 +98,51 @@ export(tiles_plot)
 export(uSD)
 export(var_u)
 importFrom(DBI,dbGetQuery)
-importFrom(RSQLite,SQLite)
-importFrom(RSQLite,dbListTables)
-importFrom(dplyr,"%>%")
-importFrom(dplyr,case_when)
-importFrom(dplyr,mutate)
-importFrom(dplyr,rename)
-importFrom(dplyr,select)
-importFrom(dplyr,summarise)
+importFrom(RSQLite,
+  SQLite,
+  dbListTables
+)
+importFrom(dplyr,
+  "%>%",
+  case_when,
+  mutate,
+  rename,
+  select,
+  summarise
+)
 importFrom(energy,dcor)
-importFrom(ggplot2,aes)
-importFrom(ggplot2,coord_fixed)
-importFrom(ggplot2,element_blank)
-importFrom(ggplot2,element_rect)
-importFrom(ggplot2,element_text)
-importFrom(ggplot2,geom_abline)
-importFrom(ggplot2,geom_hex)
-importFrom(ggplot2,geom_point)
-importFrom(ggplot2,geom_text)
-importFrom(ggplot2,geom_tile)
-importFrom(ggplot2,ggplot)
-importFrom(ggplot2,guides)
-importFrom(ggplot2,labs)
-importFrom(ggplot2,rel)
-importFrom(ggplot2,scale_fill_gradient)
-importFrom(ggplot2,scale_size_manual)
-importFrom(ggplot2,scale_x_discrete)
-importFrom(ggplot2,scale_y_discrete)
-importFrom(ggplot2,stat_bin2d)
-importFrom(ggplot2,stat_bin_hex)
-importFrom(ggplot2,theme)
-importFrom(ggplot2,theme_bw)
+importFrom(ggplot2,
+  aes,
+  element_blank,
+  element_rect,
+  element_text,
+  geom_abline,
+  geom_hex,
+  geom_point,
+  geom_text,
+  geom_tile,
+  ggplot,
+  guides,
+  labs,
+  rel,
+  scale_fill_gradient,
+  scale_size_manual,
+  scale_x_discrete,
+  scale_y_discrete,
+  stat_bin2d,
+  theme,
+  theme_bw
+)
 importFrom(minerva,mine_stat)
-importFrom(rlang,enquo)
-importFrom(rlang,eval_tidy)
-importFrom(rlang,quo)
-importFrom(stats,cor)
-importFrom(stats,quantile)
-importFrom(stats,var)
+importFrom(rlang,
+  enquo,
+  eval_tidy,
+  quo
+)
+importFrom(stats,
+  cor,
+  quantile,
+  var
+)
 importFrom(tidyr,nest)
 importFrom(utils,read.delim)

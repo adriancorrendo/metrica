@@ -27,6 +27,6 @@ validation of version number 2020.03.27.4956. Data available at:
 \doi{10.7910/DVN/EJS4M0}.
 Further details can be found at the official APSIM Next Generation
 website:
-\url{https://APSIMnextgeneration.netlify.app/modeldocumentation/}
+\url{https://docs.apsim.info/validation}
 }
 \keyword{datasets}

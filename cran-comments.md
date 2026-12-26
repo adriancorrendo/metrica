@@ -35,3 +35,12 @@ I checked the 2 reverse dependencies (apsimx and PAGE) against metrica 2.2.0.
 
 * apsimx: OK
 * PAGE: 1 NOTE, unrelated to metrica (RSQLite is declared in its Imports but not used).
+
+#########################################################################
+
+## 4. R-hub (GitHub Actions)
+
+* Ubuntu 26.04.1 LTS, R-devel (2026-12-24 r91153)
+* Windows Server 2022, R-devel (2026-12-24 r91153 ucrt)
+
+0 errors | 0 warnings | 0 notes
