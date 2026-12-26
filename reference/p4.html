@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">metrica</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -73,7 +73,8 @@
 
 
 <dl><dt id="arg-data">data<a class="anchor" aria-label="anchor" href="#arg-data"></a></dt>
-<dd><p>(Optional) argument to call an existing data frame containing the data.</p></dd>
+<dd><p>(Optional) argument to call an existing data frame containing the data.
+Leave it out inside <code><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">dplyr::summarise()</a></code> or <code><a href="https://dplyr.tidyverse.org/reference/reframe.html" class="external-link">dplyr::reframe()</a></code> to evaluate each group separately.</p></dd>
 
 
 <dt id="arg-obs">obs<a class="anchor" aria-label="anchor" href="#arg-obs"></a></dt>
@@ -117,23 +118,57 @@ When dataset is "binomial" atom does not apply.</p></dd>
     <p>The P4-metric it is a metric designed for binary classifiers. It is estimated from
 precision, recall, specificity, and npv (negative predictive value).
 The P4 it was designed to address criticism against the F-score, so it may be perceived as
-its extension. Unfortunately, it has not been generalized yet for multinomial cases.</p>
+its extension.</p>
 <p>For binomial/binary cases,</p>
-<p>\(p4  =  \frac{(4 x TP x TN)} {(4 x TP x TN + (TP + TN) x FP + FN)} \)</p>
+<p>\(p4  =  \frac{(4 x TP x TN)} {(4 x TP x TN + (TP + TN) x (FP + FN))} \)</p>
 <p>Or:</p>
 <p>\(p4 = \frac{4} {\frac{1}{precision} + \frac{1}{recall} + \frac{1}{specificity} + \frac{1}{npv} } \)</p>
-<p>The P4 metric has not been generalized for multinomial cases.
-The P4 metric is bounded between 0 and 1.
+<p>For multinomial cases, a P4 value is first estimated for each class following a
+one-vs-rest approach (the class of interest as the positive, all the others as the negative).
+These are the values returned with <code>atom = TRUE</code>. With <code>atom = FALSE</code>, the K class-level
+values are summarized with their harmonic mean, as proposed by Seredin and Kopylov (2024):</p>
+<p>\(p4 = \frac{K} {\sum_{k=1}^{K} \frac{1}{p4_k} } \)</p>
+<p>All classes have the same weight regardless of their size, and the result is
+equal to 0 if at least one of the classes is never correctly predicted. With only two classes,
+it is equivalent to the binary P4. Classes with neither observed nor predicted
+cases (i.e. unused factor levels) are not considered.</p>
+<p>The P4 metric is bounded between 0 and 1.
 The closer to 1 the better, which will require precision, recall, specificity and npv being close to 1.
 Values towards zero indicate low performance, which could be the product of only one of the four conditional probabilities being close to 0.</p>
 <p>For the formula and more details, see
 <a href="https://adriancorrendo.github.io/metrica/articles/available_metrics_classification.html">online-documentation</a></p>
     </div>
     <div class="section level2">
+    <h2 id="classes-missing-from-predictions-or-observations">Classes missing from predictions or observations<a class="anchor" aria-label="anchor" href="#classes-missing-from-predictions-or-observations"></a></h2>
+
+
+<p>The confusion matrix always includes every class present in either the
+observed or the predicted values, in the same order in rows and columns, so it
+is a square (n x n) matrix over all the n classes (Opitz, 2024). If a
+class is never predicted, its precision is undefined (zero denominator), and
+the same occurs with the recall of a class that is never observed. Following
+Opitz and Burst (2019), undefined scores are set to 0 with a warning, and they
+are included in the average of the classes. The complementary error rates
+(e.g. FDR = 1 - precision) are therefore set to 1. In the related context of
+cross-validation, Forman and Scholz (2010) showed that skipping the folds with
+an undefined F-score, instead of using 0, biases the average upwards.</p>
+<p>Opitz, J. (2024). A Closer Look at Classification Evaluation Metrics and a
+Critical Reflection of Common Evaluation Practice.
+<em>Trans. Assoc. Comput. Linguist. 12, 820-836.</em> <a href="https://doi.org/10.1162/tacl_a_00675" class="external-link">doi:10.1162/tacl_a_00675</a></p>
+<p>Opitz, J., Burst, S. (2019). Macro F1 and Macro F1. <em>arXiv preprint.</em>
+<a href="https://doi.org/10.48550/arXiv.1911.03347" class="external-link">doi:10.48550/arXiv.1911.03347</a></p>
+<p>Forman, G., Scholz, M. (2010). Apples-to-apples in cross-validation studies:
+pitfalls in classifier performance measurement.
+<em>ACM SIGKDD Explor. Newsl. 12(1), 49-57.</em> <a href="https://doi.org/10.1145/1882471.1882479" class="external-link">doi:10.1145/1882471.1882479</a></p>
+    </div>
+    <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
     <p>Sitarz, M. (2023).
 Extending F1 metric, probabilistic approach.
 _Adv. Artif. Intell. Mach. Learn., 3 (2):1025-1038._<a href="https://doi.org/10.54364/AAIML.2023.1161" class="external-link">doi:10.54364/AAIML.2023.1161</a></p>
+<p>Seredin, O.S., Kopylov, A.V. (2024).
+Harmonic Averaging in Classifier Quality Assessment.
+<em>Pattern Recognit. Image Anal. 34:1160-1171.</em> <a href="https://doi.org/10.1134/S1054661824701220" class="external-link">doi:10.1134/S1054661824701220</a></p>
     </div>
 
     <div class="section level2">
@@ -152,6 +187,17 @@ _Adv. Artif. Intell. Mach. Learn., 3 (2):1025-1038._<a href="https://doi.org/10.
 <span class="r-out co"><span class="r-pr">#&gt;</span>          p4</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1 0.4890615</span>
 <span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Get P4-metric estimate for each class for the multi-class case</span></span></span>
+<span class="r-in"><span><span class="fu">p4</span><span class="op">(</span>data <span class="op">=</span> <span class="va">multinomial_case</span>, obs <span class="op">=</span> <span class="va">labels</span>, pred <span class="op">=</span> <span class="va">predictions</span>, atom <span class="op">=</span> <span class="cn">TRUE</span>, tidy <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>              p4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Blue  0.3947368</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Green 0.2979089</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Red   0.4352754</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Get P4-metric estimate for the multi-class case at a global level</span></span></span>
+<span class="r-in"><span><span class="fu">p4</span><span class="op">(</span>data <span class="op">=</span> <span class="va">multinomial_case</span>, obs <span class="op">=</span> <span class="va">labels</span>, pred <span class="op">=</span> <span class="va">predictions</span>, tidy <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         p4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 0.366414</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

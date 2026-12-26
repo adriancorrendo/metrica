@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">metrica</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -80,7 +80,7 @@
                         <h4 data-toc-skip class="author">Luciana Nieto
 &amp; Adrian Correndo</h4>
             
-            <h4 data-toc-skip class="date">2026-12-25</h4>
+            <h4 data-toc-skip class="date">2026-12-26</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/adriancorrendo/metrica/blob/master/vignettes/available_metrics_classification.Rmd" class="external-link"><code>vignettes/available_metrics_classification.Rmd</code></a></small>
       <div class="d-none name"><code>available_metrics_classification.Rmd</code></div>
@@ -145,7 +145,7 @@ number of classes and adjust estimations for binary or multiclass cases.
 However, for binary classification tasks, the user would need to check
 the alphanumeric order of the level considered as positive. By default
 “pos_level = 2” based on the most common denominations being c(0,1),
-c(“Negative”,“Positive”), c(“TRUE”, “FALSE”).</em> <br></p>
+c(“Negative”,“Positive”), c(“FALSE”, “TRUE”).</em> <br></p>
 <table class="table">
 <colgroup>
 <col width="6%">
@@ -231,7 +231,7 @@ observations across classes is imbalanced</td>
 <td align="left"><code>fscore</code></td>
 <td align="left">F-score</td>
 <td align="left">F1-score, F-measure</td>
-<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>s</mi><mi>c</mi><mi>o</mi><mi>r</mi><mi>e</mi><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>B</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>*</mo><mi>p</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>s</mi><mi>i</mi><mi>o</mi><mi>n</mi><mo>*</mo><mi>r</mi><mi>e</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>l</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>B</mi><mn>2</mn></msup><mo>*</mo><mi>p</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>s</mi><mi>i</mi><mi>o</mi><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>r</mi><mi>e</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>l</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">fscore = \frac{(1 + B ^ 2) * precision * recall}{(B ^ 2 * precision) + recall)}</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>s</mi><mi>c</mi><mi>o</mi><mi>r</mi><mi>e</mi><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>B</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>*</mo><mi>p</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>s</mi><mi>i</mi><mi>o</mi><mi>n</mi><mo>*</mo><mi>r</mi><mi>e</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>l</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>B</mi><mn>2</mn></msup><mo>*</mo><mi>p</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>s</mi><mi>i</mi><mi>o</mi><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>r</mi><mi>e</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>l</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">fscore = \frac{(1 + B ^ 2) * precision * recall}{(B ^ 2 * precision) + recall}</annotation></semantics></math></td>
 </tr>
 <tr class="even">
 <td align="left">8</td>
@@ -276,9 +276,9 @@ classification quality</td>
 <td align="left">Matthews Correlation Coefficient</td>
 <td align="left">Also known as phi-coefficient. It is particularly
 useful when the number of observations belonging to each class is
-uneven. It varies between 0-1, being 0 the worst and 1 the best.
-Currently, the mcc estimation is only available for binary cases (two
-classes)</td>
+uneven. It varies between -1 and 1, being 1 the best, and 0 equivalent
+to a random classification. It is available for binary and multiclass
+cases. The formula corresponds to the binary case</td>
 <td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>c</mi><mi>c</mi><mo>=</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo>*</mo><mi>T</mi><mi>N</mi><mo>−</mo><mi>F</mi><mi>P</mi><mo>*</mo><mi>F</mi><mi>N</mi></mrow><msqrt><mrow><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mo>*</mo><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>N</mi><mo stretchy="false" form="postfix">)</mo><mo>*</mo><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mi>N</mi><mo>+</mo><mi>F</mi><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mo>*</mo><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mi>N</mi><mo>+</mo><mi>F</mi><mi>N</mi><mo stretchy="false" form="postfix">)</mo></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">mcc = \frac{TP * TN - FP * FN}{\sqrt{(TP+FP) * (TP+FN) * (TN+FP) * (TN+FN)}}</annotation></semantics></math></td>
 </tr>
 <tr class="even">
@@ -288,7 +288,8 @@ classes)</td>
 <td align="left">The fmi is a metric that measures the similarity
 between two clusters (predicted and observed). It is equivalent to the
 square root of the product between precision (PPV) and recall (TPR). It
-varies between 0-1, being 0 the worst and 1 the best.</td>
+varies between 0-1, being 0 the worst and 1 the best. It is only
+available for binary cases (two classes)</td>
 <td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>m</mi><mi>i</mi><mo>=</mo><msqrt><mrow><mi>p</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>s</mi><mi>i</mi><mi>o</mi><mi>n</mi><mo>*</mo><mi>r</mi><mi>e</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>l</mi></mrow></msqrt><mo>=</mo><msqrt><mrow><mi>P</mi><mi>P</mi><mi>V</mi><mo>*</mo><mi>T</mi><mi>P</mi><mi>R</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">fmi = \sqrt{precision * recall} = \sqrt{PPV * TPR}</annotation></semantics></math></td>
 </tr>
 <tr class="odd">
@@ -299,8 +300,9 @@ varies between 0-1, being 0 the worst and 1 the best.</td>
 <td align="left">Informedness</td>
 <td align="left">Also known as the Bookmaker Informedness, or as the
 Youden’s J-index. It is a suitable metric when the number of cases for
-each class is uneven. It varies between</td>
-<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mi>m</mi><mi>i</mi><mo>=</mo><mi>r</mi><mi>e</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>l</mi><mo>+</mo><mi>s</mi><mi>p</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>f</mi><mi>i</mi><mi>c</mi><mi>i</mi><mi>t</mi><mi>y</mi><mo>−</mo><mn>1</mn><mo>=</mo><mi>T</mi><mi>P</mi><mi>R</mi><mo>+</mo><mi>T</mi><mi>N</mi><mi>R</mi><mo>−</mo><mn>1</mn><mo>=</mo><mfrac><mrow><mi>F</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>P</mi><mo>+</mo><mi>T</mi><mi>N</mi><mo>+</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">bmi = recall + specificity -1 = TPR + TNR - 1 = \frac{FP+FN}{TP+FP+TN+FN}</annotation></semantics></math></td>
+each class is uneven. It varies between -1 and 1, being 1 the best, and
+0 equivalent to a random classification</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mi>m</mi><mi>i</mi><mo>=</mo><mi>r</mi><mi>e</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>l</mi><mo>+</mo><mi>s</mi><mi>p</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>f</mi><mi>i</mi><mi>c</mi><mi>i</mi><mi>t</mi><mi>y</mi><mo>−</mo><mn>1</mn><mo>=</mo><mi>T</mi><mi>P</mi><mi>R</mi><mo>+</mo><mi>T</mi><mi>N</mi><mi>R</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">bmi = recall + specificity -1 = TPR + TNR - 1</annotation></semantics></math></td>
 </tr>
 <tr class="even">
 <td align="left">14</td>
@@ -308,7 +310,7 @@ each class is uneven. It varies between</td>
 <td align="left">Positive Likelihood Ratio</td>
 <td align="left">The posLr, also known as LR(+) represents the odds of
 obtaining a positive prediction for actual positives.</td>
-<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>o</mi><mi>s</mi><mi>L</mi><mi>r</mi><mo>=</mo><mfrac><mrow><mi>r</mi><mi>e</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>l</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>s</mi><mi>p</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>f</mi><mi>i</mi><mi>c</mi><mi>i</mi><mi>t</mi><mi>y</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mi>R</mi></mrow><mrow><mi>F</mi><mi>P</mi><mi>R</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">posLr = \frac{recall}{1+specificity} = \frac{TPR}{FPR}</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>o</mi><mi>s</mi><mi>L</mi><mi>r</mi><mo>=</mo><mfrac><mrow><mi>r</mi><mi>e</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>l</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>s</mi><mi>p</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>f</mi><mi>i</mi><mi>c</mi><mi>i</mi><mi>t</mi><mi>y</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mi>R</mi></mrow><mrow><mi>F</mi><mi>P</mi><mi>R</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">posLr = \frac{recall}{1-specificity} = \frac{TPR}{FPR}</annotation></semantics></math></td>
 </tr>
 <tr class="odd">
 <td align="left">15</td>
@@ -333,10 +335,11 @@ obtaining a positive result</td>
 <tr class="odd">
 <td align="left">17</td>
 <td align="left"><code>npv</code></td>
-<td align="left">Negative predictive Value</td>
-<td align="left">It represents the complement of accuracy. It could vary
-between 0 and 1. Being 0 the best and 1 the worst</td>
-<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>p</mi><mi>v</mi><mo>=</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>P</mi><mi>P</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">npv = \frac{TP}{PP} = \frac{TP}{TP + FP}</annotation></semantics></math></td>
+<td align="left">Negative Predictive Value</td>
+<td align="left">It represents the proportion of well classified
+negative cases with respect to the total of cases predicted as negative.
+It could vary between 0 and 1, being 0 the worst and 1 the best</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>p</mi><mi>v</mi><mo>=</mo><mfrac><mrow><mi>T</mi><mi>N</mi></mrow><mrow><mi>P</mi><mi>N</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>N</mi><mo>+</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">npv = \frac{TN}{PN} = \frac{TN}{TN + FN}</annotation></semantics></math></td>
 </tr>
 <tr class="even">
 <td align="left">18</td>
@@ -375,18 +378,28 @@ It could vary between 0 and 1, being 0 the best and 1 the worst</td>
 <tr class="even">
 <td align="left">22</td>
 <td align="left"><code>preval</code></td>
-<td align="left">Error Rate</td>
-<td align="left">It represents the complement of accuracy. It could vary
-between 0 and 1. Being 0 the best and 1 the worst</td>
-<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mi>r</mi><mi>r</mi><mi>o</mi><mi>r</mi><mspace width="0.222em"></mspace><mi>r</mi><mi>a</mi><mi>t</mi><mi>e</mi><mo>=</mo><mfrac><mrow><mi>F</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>P</mi><mo>+</mo><mi>T</mi><mi>N</mi><mo>+</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">error~rate = \frac{FP+FN}{TP+FP+TN+FN}</annotation></semantics></math></td>
+<td align="left">Prevalence</td>
+<td align="left">It represents the proportion of actual positives with
+respect to the total number of cases. It could vary between 0 and 1. It
+describes the observed data, not the quality of the predictions. For
+multiclass cases, it is only available at a class level
+(<code>atom = TRUE</code>)</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>r</mi><mi>e</mi><mi>v</mi><mi>a</mi><mi>l</mi><mo>=</mo><mfrac><mi>P</mi><mrow><mi>P</mi><mo>+</mo><mi>N</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>P</mi><mo>+</mo><mi>T</mi><mi>N</mi><mo>+</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">preval = \frac{P}{P + N} = \frac{TP+FN}{TP+FP+TN+FN}</annotation></semantics></math></td>
 </tr>
 <tr class="odd">
 <td align="left">23</td>
 <td align="left"><code>preval_t</code></td>
-<td align="left">Error Rate</td>
-<td align="left">It represents the complement of accuracy. It could vary
-between 0 and 1. Being 0 the best and 1 the worst</td>
-<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mi>r</mi><mi>r</mi><mi>o</mi><mi>r</mi><mspace width="0.222em"></mspace><mi>r</mi><mi>a</mi><mi>t</mi><mi>e</mi><mo>=</mo><mfrac><mrow><mi>F</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>P</mi><mo>+</mo><mi>T</mi><mi>N</mi><mo>+</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">error~rate = \frac{FP+FN}{TP+FP+TN+FN}</annotation></semantics></math></td>
+<td align="left">Prevalence Threshold</td>
+<td align="left">It represents the prevalence below which the
+<code>precision</code> (or positive predictive value -<code>ppv</code>-)
+drops sharply. It could vary between 0 and 1. The lower the better. For
+multiclass cases, it is only available at a class level
+(<code>atom = TRUE</code>). Balayla (2020)</td>
+<td align="left">
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>r</mi><mi>e</mi><mi>v</mi><mi>a</mi><msub><mi>l</mi><mi>t</mi></msub><mo>=</mo><mfrac><mrow><msqrt><mrow><mi>T</mi><mi>P</mi><mi>R</mi><mo>*</mo><mi>F</mi><mi>P</mi><mi>R</mi></mrow></msqrt><mo>−</mo><mi>F</mi><mi>P</mi><mi>R</mi></mrow><mrow><mi>T</mi><mi>P</mi><mi>R</mi><mo>−</mo><mi>F</mi><mi>P</mi><mi>R</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">preval_t = \frac{\sqrt{TPR * FPR} - FPR}{TPR - FPR}</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mi>P</mi><mi>R</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>s</mi><mi>p</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>f</mi><mi>i</mi><mi>c</mi><mi>i</mi><mi>t</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">FPR = 1 - specificity</annotation></semantics></math>
+</td>
 </tr>
 <tr class="even">
 <td align="left">24</td>
@@ -397,7 +410,7 @@ between 0 and 1. Being 0 the best and 1 the worst</td>
 <td align="left">The <code>csi</code> is also known as the threat score
 (TS) or Jaccard’s Index. It could vary between 0 and 1, being 0 the
 worst and 1 the best</td>
-<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>s</mi><mi>i</mi><mo>=</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>P</mi><mo>+</mo><mi>T</mi><mi>N</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">csi = \frac{TP}{TP+FP+TN}</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>s</mi><mi>i</mi><mo>=</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">csi = \frac{TP}{TP+FP+FN}</annotation></semantics></math></td>
 </tr>
 <tr class="odd">
 <td align="left">25</td>
@@ -407,8 +420,8 @@ worst and 1 the best</td>
 <td align="left">Markedness or deltap</td>
 <td align="left">The <code>deltap</code> (a.k.a. Markedness
 -<code>mk</code>-) is a metric that quantifies the probability that a
-condition is marked by the predictor with respect to a random
-chance</td>
+condition is marked by the predictor with respect to a random chance. It
+varies between -1 and 1. The closer to 1 the better</td>
 <td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>e</mi><mi>l</mi><mi>t</mi><mi>a</mi><mi>p</mi><mo>=</mo><mi>p</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>s</mi><mi>i</mi><mi>o</mi><mi>n</mi><mo>+</mo><mi>n</mi><mi>p</mi><mi>v</mi><mo>−</mo><mn>1</mn><mo>=</mo><mi>P</mi><mi>P</mi><mi>V</mi><mo>+</mo><mi>N</mi><mi>P</mi><mi>V</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">deltap = precision+npv-1 = PPV + NPV -1</annotation></semantics></math></td>
 </tr>
 <tr class="even">
@@ -417,10 +430,12 @@ chance</td>
 <td align="left">Area Under the Curve</td>
 <td align="left">The <code>AUC_roc</code> estimates the area under the
 receiving operator characteristic curve following the trapezoid
-approach. It is bounded between 0 and 1. The closet to 1 the better.
-AUC_roc = 0.5 means the models predictions are the same than a random
-classifier.</td>
-<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>U</mi><msub><mi>C</mi><mrow><mi>r</mi><mi>o</mi><mi>c</mi></mrow></msub><mo>=</mo><mi>p</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>s</mi><mi>i</mi><mi>o</mi><mi>n</mi><mo>+</mo><mi>n</mi><mi>p</mi><mi>v</mi><mo>−</mo><mn>1</mn><mo>=</mo><mi>P</mi><mi>P</mi><mi>V</mi><mo>+</mo><mi>N</mi><mi>P</mi><mi>V</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">AUC_{roc} = precision+npv-1 = PPV + NPV -1</annotation></semantics></math></td>
+approach. It applies to predicted classes only (not to predicted
+probabilities), so it is equivalent to the balanced accuracy
+(<code>balacc</code>). It is bounded between 0 and 1. The closest to 1
+the better. AUC_roc = 0.5 means the model predictions are the same than
+a random classifier.</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>U</mi><msub><mi>C</mi><mrow><mi>r</mi><mi>o</mi><mi>c</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>r</mi><mi>e</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>l</mi><mo>+</mo><mi>s</mi><mi>p</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>f</mi><mi>i</mi><mi>c</mi><mi>i</mi><mi>t</mi><mi>y</mi></mrow><mn>2</mn></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mi>F</mi><mi>P</mi><mi>R</mi><mo>+</mo><mi>F</mi><mi>N</mi><mi>R</mi></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">AUC_{roc} = \frac{recall+specificity}{2} = 1 - \frac{FPR+FNR}{2}</annotation></semantics></math></td>
 </tr>
 <tr class="odd">
 <td align="left">27</td>
@@ -430,15 +445,35 @@ classifier.</td>
 (2023) as an extension of the <code>F-score</code>. It is bounded
 between 0 and 1. The closet to 1 the better. It integrates four metrics:
 <code>precision</code>, <code>recall</code>, <code>specificity</code>,
-and <code>npv</code>.</td>
-<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mn>4</mn><mo>=</mo><mfrac><mn>4</mn><mrow><mfrac><mn>1</mn><mrow><mi>p</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>s</mi><mi>i</mi><mi>o</mi><mi>n</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mi>r</mi><mi>e</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>l</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mi>s</mi><mi>p</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>f</mi><mi>i</mi><mi>c</mi><mi>i</mi><mi>t</mi><mi>y</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mi>n</mi><mi>p</mi><mi>v</mi></mrow></mfrac></mrow></mfrac></mrow><annotation encoding="application/x-tex">p4 = \frac{4} {\frac{1}{precision} + \frac{1}{recall} + \frac{1}{specificity} + \frac{1}{npv} }</annotation></semantics></math></td>
+and <code>npv</code>. For multiclass cases, it is the harmonic mean of
+the one-vs-rest <code>p4</code> of the K classes (Seredin and Kopylov,
+2024).</td>
+<td align="left">
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mn>4</mn><mo>=</mo><mfrac><mn>4</mn><mrow><mfrac><mn>1</mn><mrow><mi>p</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>s</mi><mi>i</mi><mi>o</mi><mi>n</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mi>r</mi><mi>e</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>l</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mi>s</mi><mi>p</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>f</mi><mi>i</mi><mi>c</mi><mi>i</mi><mi>t</mi><mi>y</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mi>n</mi><mi>p</mi><mi>v</mi></mrow></mfrac></mrow></mfrac></mrow><annotation encoding="application/x-tex">p4 = \frac{4} {\frac{1}{precision} + \frac{1}{recall} + \frac{1}{specificity} + \frac{1}{npv} }</annotation></semantics></math>;
+multiclass:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mn>4</mn><mo>=</mo><mfrac><mi>K</mi><mrow><msubsup><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></msubsup><mfrac><mn>1</mn><mrow><mi>p</mi><msub><mn>4</mn><mi>k</mi></msub></mrow></mfrac></mrow></mfrac></mrow><annotation encoding="application/x-tex">p4 = \frac{K} {\sum_{k=1}^{K} \frac{1}{p4_k}}</annotation></semantics></math>
+</td>
 </tr>
 </tbody>
 </table>
 <p><br></p>
+<p><strong>Classes missing from predictions or
+observations:</strong></p>
+<p>The confusion matrix always includes every class present in either
+the observed or the predicted values, so it is a square (n x n) matrix
+over all the n classes (Opitz, 2024). If a class is never predicted, its
+<code>precision</code> is undefined (zero denominator), and the same
+occurs with the <code>recall</code> of a class that is never observed.
+Following Opitz and Burst (2019), undefined scores are set to 0 with a
+warning, and they are included in the average of the classes. In the
+related context of cross-validation, Forman and Scholz (2010) showed
+that skipping the folds with an undefined F-score, instead of using 0,
+biases the average upwards.</p>
 <p><strong>List of additional abbreviations:</strong></p>
 <p>P = positive (true + false)</p>
 <p>N = negative (true + false)</p>
+<p>PP = predicted positive (TP + FP)</p>
+<p>PN = predicted negative (TN + FN)</p>
 <p>TP = true positive</p>
 <p>TN = true negative</p>
 <p>FP = false positive</p>
@@ -533,6 +568,17 @@ in diagnostic test assessment. <em>J. Thoracic Oncology 5(9):
 1315-1316</em> </p></li>
 <li><p>Sitarz, M. (2023). Extending F1 metric, probabilistic approach.
 <em>Adv. Artif. Intell. Mach. Learn., 3 (2):1025-1038.</em> </p></li>
+<li><p>Seredin, O.S., Kopylov, A.V. (2024). Harmonic Averaging in
+Classifier Quality Assessment. <em>Pattern Recognit. Image Anal.
+34:1160-1171.</em> </p></li>
+<li><p>Opitz, J., Burst, S. (2019). Macro F1 and Macro F1. <em>arXiv
+preprint.</em> </p></li>
+<li><p>Opitz, J. (2024). A Closer Look at Classification Evaluation
+Metrics and a Critical Reflection of Common Evaluation Practice.
+<em>Trans. Assoc. Comput. Linguist. 12, 820-836.</em> </p></li>
+<li><p>Forman, G., Scholz, M. (2010). Apples-to-apples in
+cross-validation studies: pitfalls in classifier performance
+measurement. <em>ACM SIGKDD Explor. Newsl. 12(1), 49-57.</em> </p></li>
 </ol>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

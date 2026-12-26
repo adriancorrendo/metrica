@@ -14,7 +14,11 @@ B1_sma(data = NULL, obs, pred, tidy = FALSE, orientation = "PO", na.rm = TRUE)
 - data:
 
   (Optional) argument to call an existing data frame containing the
-  data.
+  data. Leave it out inside
+  [`dplyr::summarise()`](https://dplyr.tidyverse.org/reference/summarise.html)
+  or
+  [`dplyr::reframe()`](https://dplyr.tidyverse.org/reference/reframe.html)
+  to evaluate each group separately.
 
 - obs:
 
@@ -57,7 +61,7 @@ the axis orientation). For the formula and more details, see
 
 Warton et al. (2006). Bivariate line-fitting methods for allometry.
 *Biol. Rev. Camb. Philos. Soc. 81, 259–291.*
-[doi:10.1002/1521-4036(200203)44:2\<161::AID-BIMJ161\>3.0.CO;2-N](https://doi.org/10.1002/1521-4036%28200203%2944%3A2%3C161%3A%3AAID-BIMJ161%3E3.0.CO%3B2-N)
+[doi:10.1017/S1464793106007007](https://doi.org/10.1017/S1464793106007007)
 
 ## Examples
 

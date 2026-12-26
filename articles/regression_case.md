@@ -213,12 +213,12 @@ metrics_summary(data = wheat,
 #> 17    MSE  2.77702701
 #> 18   RMSE  1.66644142
 #> 19  RRMSE  0.19094834
-#> 20    RSR  0.09678632
+#> 20    RSR  0.40160770
 #> 21 iqRMSE  0.25237725
 #> 22    MLA  0.14328045
 #> 23    MLP  2.63374656
-#> 24   RMLA  0.14328045
-#> 25   RMLP  2.63374656
+#> 24   RMLA  0.37852404
+#> 25   RMLP  1.62288218
 #> 26     SB  0.10122549
 #> 27   SDSD  0.04205496
 #> 28    LCS  2.63374656
@@ -231,7 +231,7 @@ metrics_summary(data = wheat,
 #> 35     E1  0.62843415
 #> 36   Erel  0.77057561
 #> 37    KGE  0.91064709
-#> 38      d  0.95632264
+#> 38      d  0.95629159
 #> 39     d1  0.80649196
 #> 40    d1r  0.81421707
 #> 41    RAC  0.95770115
@@ -239,6 +239,7 @@ metrics_summary(data = wheat,
 #> 43 lambda  0.91553253
 #> 44  dcorr  0.89747940
 #> 45    MIC  0.78940412
+#> 46  R2_ss  0.83871126
 ```
 
 If the user wants just specific metrics, within the same function
@@ -256,14 +257,72 @@ metrics_summary(data = wheat,
                 pred = pred,
                 type = "regression",
                 metrics_list = my.metrics) 
-#>   Metric      Score
-#> 1     R2 0.84555376
-#> 2    CCC 0.91553253
-#> 3    MBE 0.31815953
-#> 4   RMSE 1.66644142
-#> 5    RSR 0.09678632
-#> 6    NSE 0.83871126
-#> 7    KGE 0.91064709
+#>   Metric     Score
+#> 1     R2 0.8455538
+#> 2    CCC 0.9155325
+#> 3    MBE 0.3181595
+#> 4   RMSE 1.6664414
+#> 5    RSR 0.4016077
+#> 6    NSE 0.8387113
+#> 7    KGE 0.9106471
+```
+
+### 4.1. Data with groups
+
+To evaluate several groups (e.g. crops, sites, or models), use
+[`group_by()`](https://dplyr.tidyverse.org/reference/group_by.html) and
+leave out the `data` argument of the metrics, so `obs` and `pred` are
+taken from each group. With `data = .`, the pipe passes the whole data
+frame, so every group would get the same value.
+
+For a single metric, use
+[`summarise()`](https://dplyr.tidyverse.org/reference/summarise.html):
+
+``` r
+
+crops <- dplyr::bind_rows(list(wheat = metrica::wheat, 
+                               barley = metrica::barley), 
+                          .id = "crop")
+
+crops %>% 
+  dplyr::group_by(crop) %>% 
+  dplyr::summarise(R2 = R2(obs = obs, pred = pred)$R2)
+#> # A tibble: 2 × 2
+#>   crop      R2
+#>   <chr>  <dbl>
+#> 1 barley 0.451
+#> 2 wheat  0.846
+```
+
+The
+[`metrics_summary()`](https://adriancorrendo.github.io/metrica/reference/metrics_summary.md)
+function returns several rows per group, so use
+[`reframe()`](https://dplyr.tidyverse.org/reference/reframe.html):
+
+``` r
+
+crops %>% 
+  dplyr::group_by(crop) %>% 
+  dplyr::reframe(metrics_summary(obs = obs, pred = pred, 
+                                 type = "regression",
+                                 metrics_list = my.metrics))
+#> # A tibble: 14 × 3
+#>    crop   Metric Score
+#>    <chr>  <chr>  <dbl>
+#>  1 barley R2     0.451
+#>  2 barley CCC    0.669
+#>  3 barley MBE    0.207
+#>  4 barley RMSE   3.99 
+#>  5 barley RSR    0.785
+#>  6 barley NSE    0.384
+#>  7 barley KGE    0.666
+#>  8 wheat  R2     0.846
+#>  9 wheat  CCC    0.916
+#> 10 wheat  MBE    0.318
+#> 11 wheat  RMSE   1.67 
+#> 12 wheat  RSR    0.402
+#> 13 wheat  NSE    0.839
+#> 14 wheat  KGE    0.911
 ```
 
 ## 5. Time series 

@@ -14,7 +14,11 @@ d(data = NULL, obs, pred, tidy = FALSE, na.rm = TRUE)
 - data:
 
   (Optional) argument to call an existing data frame containing the
-  data.
+  data. Leave it out inside
+  [`dplyr::summarise()`](https://dplyr.tidyverse.org/reference/summarise.html)
+  or
+  [`dplyr::reframe()`](https://dplyr.tidyverse.org/reference/reframe.html)
+  to evaluate each group separately.
 
 - obs:
 
@@ -45,7 +49,12 @@ The d index it is a normalized, dimensionless metric that tests general
 agreement. It measures both accuracy and precision using squared
 residuals. It is bounded between 0 and 1. The disadvantage is that d is
 an asymmetric index, that is, dependent to what is orientation of
-predicted and observed values. For the formula and more details, see
+predicted and observed values.
+
+\$\$d = 1 - \frac{\sum{(O_i - P_i)^2}}{\sum{(\|P_i - \bar{O}\| + \|O_i -
+\bar{O}\|)^2}}\$\$
+
+For the formula and more details, see
 [online-documentation](https://adriancorrendo.github.io/metrica/articles/available_metrics_regression.html)
 
 ## References
@@ -62,7 +71,7 @@ X <- rnorm(n = 100, mean = 0, sd = 10)
 Y <- rnorm(n = 100, mean = 0, sd = 9)
 d(obs = X, pred = Y)
 #> $d
-#> [1] 0.3811637
+#> [1] 0.3777098
 #> 
 # }
 ```

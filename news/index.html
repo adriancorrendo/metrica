@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">metrica</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -51,14 +51,51 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.1.1" id="metrica-211">metrica 2.1.1<a class="anchor" aria-label="anchor" href="#metrica-211"></a></h2><p class="text-muted">CRAN release: 2026-03-18</p>
-<ul><li>Fixed vignette compatibility with current dplyr by replacing <code><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise()</a></code> with <code><a href="https://dplyr.tidyverse.org/reference/reframe.html" class="external-link">reframe()</a></code> where multiple rows are returned per group.</li>
-<li>Resolved vignette rebuild failure in <code>classification_case.Rmd</code>.</li>
-</ul><div id="section-2-1-1" class="section level102">
+<h2 class="pkg-version" data-toc-text="2.2.0" id="metrica-220">metrica 2.2.0<a class="anchor" aria-label="anchor" href="#metrica-220"></a></h2>
+<ul><li>Added <code><a href="../reference/R2_ss.html">R2_ss()</a></code>, the traditional coefficient of determination based on sums of squares (1 - RSS/TSS). It is also available in <code><a href="../reference/metrics_summary.html">metrics_summary()</a></code>. It is mathematically equivalent to <code><a href="../reference/NSE.html">NSE()</a></code>, while <code><a href="../reference/R2.html">R2()</a></code> remains the squared Pearson’s correlation.</li>
+<li>Added <code><a href="../reference/import_apsim_all.html">import_apsim_all()</a></code> to import all the APSIM Classic (.out) or Next Generation (.db) files in a folder. Files with the same columns are combined into a single data frame, with the column <code>source_file</code> identifying each file. Otherwise, it returns a list (<a href="https://github.com/adriancorrendo/metrica/issues/8" class="external-link uri">https://github.com/adriancorrendo/metrica/issues/8</a>).</li>
+<li>Corrected the <code><a href="../reference/R2.html">R2()</a></code> documentation, which stated that it may produce negative values.</li>
+<li>
+<code><a href="../reference/p4.html">p4()</a></code> now supports multiclass cases, using the harmonic mean of the one-vs-rest P4 of each class following Seredin and Kopylov (2024) <a href="doi:10.1134/S1054661824701220" class="uri">doi:10.1134/S1054661824701220</a>. <code>atom = TRUE</code> returns the P4 of each class. Two-class results do not change. Thanks to Oleg Seredin for the suggestion.</li>
+<li>Classification metrics no longer return wrong results or errors when a class is missing from the predictions or the observations (<a href="https://github.com/adriancorrendo/metrica/issues/41" class="external-link uri">https://github.com/adriancorrendo/metrica/issues/41</a>). <code><a href="../reference/confusion_matrix.html">confusion_matrix()</a></code> now always returns a square matrix over all the classes (Opitz, 2024). Undefined scores (zero denominator) are set to 0 with a warning, following Opitz and Burst (2019). Forman and Scholz (2010) offer related support for not skipping undefined scores. When every class is present in both vectors, results do not change, except that <code><a href="../reference/fscore.html">fscore()</a></code> and <code><a href="../reference/agf.html">agf()</a></code> return 0 instead of <code>NaN</code> for a class without correct predictions. Thanks to jibaer-izw for reporting it.</li>
+<li>
+<code>na.rm</code> now works in all the functions. It was documented, but it was not used. With <code>na.rm = TRUE</code> (default), rows with a missing observation or prediction are removed. With <code>na.rm = FALSE</code>, the metrics return <code>NA</code>.</li>
+<li>Metrics and plots now give a warning when <code>data</code> is a grouped data frame, because the groups are ignored (<a href="https://github.com/adriancorrendo/metrica/issues/10" class="external-link uri">https://github.com/adriancorrendo/metrica/issues/10</a>). For example, <code>R2(data = ., obs, pred)</code> within <code><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise()</a></code> returns the same value for every group. To evaluate each group, leave out the <code>data</code> argument, as now shown in the documentation. Results do not change.</li>
+<li>
+<code><a href="../reference/MASE.html">MASE()</a></code> now sorts the observations by the <code>time</code> argument, given as a column (<code>time = Year</code>) or as its name (<code>time = "Year"</code>). The name was ignored unless the column was called <code>time</code>, so results change if the data was not already sorted. It also works with any column names for <code>obs</code> and <code>pred</code>. It was returning <code>NaN</code> or wrong values when they were not called <code>obs</code> and <code>pred</code>.</li>
+<li>
+<code><a href="../reference/mcc.html">mcc()</a></code>, <code><a href="../reference/mcc.html">phi_coef()</a></code> and <code><a href="../reference/khat.html">khat()</a></code> no longer return <code>NA</code> with large samples, caused by an integer overflow.</li>
+<li>
+<code><a href="../reference/PAB.html">PAB()</a></code>, <code><a href="../reference/PPB.html">PPB()</a></code>, <code><a href="../reference/RMAE.html">RMAE()</a></code>, <code><a href="../reference/RSR.html">RSR()</a></code> and <code><a href="../reference/lambda.html">lambda()</a></code> no longer fail when using the <code>data</code> argument.</li>
+<li>
+<code><a href="../reference/RMLA.html">RMLA()</a></code> and <code><a href="../reference/RMLP.html">RMLP()</a></code> now return the square root of <code><a href="../reference/MLA.html">MLA()</a></code> and <code><a href="../reference/MLP.html">MLP()</a></code>, as documented. They were returning the same values as <code><a href="../reference/MLA.html">MLA()</a></code> and <code><a href="../reference/MLP.html">MLP()</a></code>.</li>
+<li>
+<code><a href="../reference/RSR.html">RSR()</a></code> now divides the RMSE by the standard deviation of the observed values, following equation 3 of Moriasi et al. (2007). It was dividing by the variance. The formula in the documentation was also corrected.</li>
+<li>
+<code><a href="../reference/csi.html">csi()</a></code> and <code><a href="../reference/csi.html">jaccardindex()</a></code> now use the false negatives instead of the true negatives: TP / (TP + FP + FN). The documentation was also corrected.</li>
+<li>
+<code><a href="../reference/prevalence.html">preval_t()</a></code> now uses the false positive rate (1 - specificity) in two-class cases. It was using the specificity. Multiclass cases were already correct.</li>
+<li>Corrected the formulas and descriptions of several metrics in the documentation (vignettes and help pages) to match what the functions estimate.</li>
+<li>
+<code><a href="../reference/lambda.html">lambda()</a></code> now follows the corrected equation of Duveiller et al. (2022) <a href="doi:10.1038/s41598-022-23771-z" class="uri">doi:10.1038/s41598-022-23771-z</a>, including the kappa term. It only changes for negative correlations, where lambda is now 0.</li>
+<li>
+<code><a href="../reference/d.html">d()</a></code> now follows the definition of Willmott (1981), using the mean of the observations in both terms of the denominator. One of them was using the mean of the predictions.</li>
+<li>
+<code><a href="../reference/AUC_roc.html">AUC_roc()</a></code> now returns the average of recall and specificity in two-class cases, as documented. It was ranking correct against incorrect predictions instead of positives against negatives. The documentation now states that it applies to predicted classes only, not to predicted probabilities. Multiclass cases do not change.</li>
+<li>
+<code><a href="../reference/MAPE.html">MAPE()</a></code> now takes the absolute value of the whole ratio. Results only change when there are negative observations.</li>
+<li>
+<code><a href="../reference/d1r.html">d1r()</a></code> now includes the second case of equation 5 of Willmott et al. (2012), so it is bounded between -1 and 1. Results only change when <code><a href="../reference/d1r.html">d1r()</a></code> was negative.</li>
+</ul><div id="section-2-2-0" class="section level102">
 <p class="heading"></p>
 <ul><li>PREVIOUS VERSIONS</li>
 </ul></div>
 </div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="2.1.1" id="metrica-211">metrica 2.1.1<a class="anchor" aria-label="anchor" href="#metrica-211"></a></h2><p class="text-muted">CRAN release: 2026-03-18</p>
+<ul><li>Fixed vignette compatibility with current dplyr by replacing <code><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise()</a></code> with <code><a href="https://dplyr.tidyverse.org/reference/reframe.html" class="external-link">reframe()</a></code> where multiple rows are returned per group.</li>
+<li>Resolved vignette rebuild failure in <code>classification_case.Rmd</code>.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2.1.0" id="metrica-210">metrica 2.1.0<a class="anchor" aria-label="anchor" href="#metrica-210"></a></h2><p class="text-muted">CRAN release: 2024-06-30</p>
 <p>Updates on this version:</p>
@@ -66,7 +103,8 @@
 <li><p>fixing an issue found for Debian for Importing APSIM NewGeneration files that violated CRAN Policy’s.</p></li>
 <li><p>adding a new classification metric called P4, following Sitarz, M. (2023) <a href="doi:10.54364/AAIML.2023.1161" class="uri">doi:10.54364/AAIML.2023.1161</a>. <a href="https://github.com/adriancorrendo/metrica/issues/36" class="external-link uri">https://github.com/adriancorrendo/metrica/issues/36</a> Special thanks to Davide Chicco for suggesting this metric.</p></li>
 <li><p>fixing an error in the invF05 formula from the adjusted F-score metric (agf):</p></li>
-</ol><ul><li>InvF0.5=(5/4) * ((npv * spec)/( (0.5^2*npv) +spec )) <a href="https://github.com/adriancorrendo/metrica/issues/37" class="external-link uri">https://github.com/adriancorrendo/metrica/issues/37</a> Special thanks to Gilles Koumou for pointing out the error and helping to fix it!</li>
+</ol><ul><li>InvF0.5=(5/4) * ((npv * spec)/( (0.5^2*npv) +spec ))</li>
+<li>The F2 formula was also corrected in this version: F2=5 * ((rec * prec)/( (4*prec) +rec )) <a href="https://github.com/adriancorrendo/metrica/issues/37" class="external-link uri">https://github.com/adriancorrendo/metrica/issues/37</a> Special thanks to Gilles Koumou for pointing out the error and helping to fix it!</li>
 </ul><ol start="5" style="list-style-type: decimal"><li><p>adding a new plot argument, shape_fill, indicating the shape fill for the data points on the ‘scatter_plot’ and ‘bland_altman_plot’ functions.</p></li>
 <li><p>replacing ‘size’ argument with ‘linewidth’ within plot functions using wrappers of ggplot2.</p></li>
 <li><p>replacing deprecated ‘aes_string()’ within several plot functions with ‘aes()’ following latest ggplot2 updates.</p></li>

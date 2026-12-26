@@ -17,7 +17,7 @@ value -PPV-) for a nominal/categorical predicted-observed dataset."></head><body
 
     <a class="navbar-brand me-2" href="../index.html">metrica</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -108,7 +108,8 @@ value -PPV-) for a nominal/categorical predicted-observed dataset.</p>
 
 
 <dl><dt id="arg-data">data<a class="anchor" aria-label="anchor" href="#arg-data"></a></dt>
-<dd><p>(Optional) argument to call an existing data frame containing the data.</p></dd>
+<dd><p>(Optional) argument to call an existing data frame containing the data.
+Leave it out inside <code><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">dplyr::summarise()</a></code> or <code><a href="https://dplyr.tidyverse.org/reference/reframe.html" class="external-link">dplyr::reframe()</a></code> to evaluate each group separately.</p></dd>
 
 
 <dt id="arg-obs">obs<a class="anchor" aria-label="anchor" href="#arg-obs"></a></dt>
@@ -163,6 +164,29 @@ of false positives with respect to the total number of cases predicted as positi
 Values towards zero indicate low precision of predictions.</p>
 <p>For the formula and more details, see
 <a href="https://adriancorrendo.github.io/metrica/articles/available_metrics_classification.html">online-documentation</a></p>
+    </div>
+    <div class="section level2">
+    <h2 id="classes-missing-from-predictions-or-observations">Classes missing from predictions or observations<a class="anchor" aria-label="anchor" href="#classes-missing-from-predictions-or-observations"></a></h2>
+
+
+<p>The confusion matrix always includes every class present in either the
+observed or the predicted values, in the same order in rows and columns, so it
+is a square (n x n) matrix over all the n classes (Opitz, 2024). If a
+class is never predicted, its precision is undefined (zero denominator), and
+the same occurs with the recall of a class that is never observed. Following
+Opitz and Burst (2019), undefined scores are set to 0 with a warning, and they
+are included in the average of the classes. The complementary error rates
+(e.g. FDR = 1 - precision) are therefore set to 1. In the related context of
+cross-validation, Forman and Scholz (2010) showed that skipping the folds with
+an undefined F-score, instead of using 0, biases the average upwards.</p>
+<p>Opitz, J. (2024). A Closer Look at Classification Evaluation Metrics and a
+Critical Reflection of Common Evaluation Practice.
+<em>Trans. Assoc. Comput. Linguist. 12, 820-836.</em> <a href="https://doi.org/10.1162/tacl_a_00675" class="external-link">doi:10.1162/tacl_a_00675</a></p>
+<p>Opitz, J., Burst, S. (2019). Macro F1 and Macro F1. <em>arXiv preprint.</em>
+<a href="https://doi.org/10.48550/arXiv.1911.03347" class="external-link">doi:10.48550/arXiv.1911.03347</a></p>
+<p>Forman, G., Scholz, M. (2010). Apples-to-apples in cross-validation studies:
+pitfalls in classifier performance measurement.
+<em>ACM SIGKDD Explor. Newsl. 12(1), 49-57.</em> <a href="https://doi.org/10.1145/1882471.1882479" class="external-link">doi:10.1145/1882471.1882479</a></p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>

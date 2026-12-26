@@ -11,7 +11,7 @@ By default, it calculates all available metrics for either regression or classif
 
     <a class="navbar-brand me-2" href="../index.html">metrica</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -80,7 +80,8 @@ By default, it calculates all available metrics for either regression or classif
 
 
 <dl><dt id="arg-data">data<a class="anchor" aria-label="anchor" href="#arg-data"></a></dt>
-<dd><p>argument to call an existing data frame containing the data (optional).</p></dd>
+<dd><p>argument to call an existing data frame containing the data (optional).
+Leave it out inside <code><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">dplyr::summarise()</a></code> or <code><a href="https://dplyr.tidyverse.org/reference/reframe.html" class="external-link">dplyr::reframe()</a></code> to evaluate each group separately.</p></dd>
 
 
 <dt id="arg-obs">obs<a class="anchor" aria-label="anchor" href="#arg-obs"></a></dt>
@@ -132,6 +133,11 @@ If looking for specific metrics, the user can pass a list of desired metrics usi
 argument “metrics_list” (e.g. metrics_list = c("R2","MAE", "RMSE", "RSR", "NSE", "KGE")).
 For the entire list of available metrics with formula,
 see <a href="https://adriancorrendo.github.io/metrica/">online-documentation</a></p>
+<p>For data with groups, use <code><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">dplyr::group_by()</a></code> and <code><a href="https://dplyr.tidyverse.org/reference/reframe.html" class="external-link">dplyr::reframe()</a></code> without the <code>data</code>
+argument, so <code>obs</code> and <code>pred</code> are taken from each group. With <code>data = .</code>, the pipe passes
+the whole data frame, so every group would get the same values. The metrics give a warning
+in that case if the data is grouped with <code><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">dplyr::group_by()</a></code>, but they cannot detect it
+when the groups are defined with the <code>.by</code> argument.</p>
     </div>
 
     <div class="section level2">
@@ -153,7 +159,7 @@ see <a href="https://adriancorrendo.github.io/metrica/">online-documentation</a>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 6     CCC  2.972457e-02</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 7     MAE  1.094530e+01</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 8    RMAE -1.017724e+01</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9    MAPE -2.233993e+01</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9    MAPE  2.860891e+02</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 10  SMAPE  1.497724e+02</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 11    RAE  1.452330e+00</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 12    RSE  1.961015e+00</span>
@@ -164,12 +170,12 @@ see <a href="https://adriancorrendo.github.io/metrica/">online-documentation</a>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 17    MSE  1.815336e+02</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 18   RMSE  1.347344e+01</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 19  RRMSE -1.252798e+01</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20    RSR  1.455467e-01</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20    RSR  1.400362e+00</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 21 iqRMSE  1.061780e+00</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 22    MLA  5.227917e+00</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 23    MLP  1.763057e+02</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 24   RMLA  5.227917e+00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 25   RMLP  1.763057e+02</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24   RMLA  2.286464e+00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25   RMLP  1.327802e+01</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 26     SB  5.198943e+00</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 27   SDSD  2.897447e-02</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 28    LCS  1.763057e+02</span>
@@ -182,7 +188,7 @@ see <a href="https://adriancorrendo.github.io/metrica/">online-documentation</a>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 35     E1 -4.523297e-01</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 36   Erel  7.188393e-01</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 37    KGE -1.992940e+00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 38      d  4.208294e-01</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 38      d  3.975824e-01</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 39     d1  2.782443e-01</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 40    d1r  2.738352e-01</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 41    RAC  5.080269e-01</span>
@@ -190,6 +196,7 @@ see <a href="https://adriancorrendo.github.io/metrica/">online-documentation</a>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 43 lambda  2.972457e-02</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 44  dcorr  1.374032e-01</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 45    MIC  1.911684e-01</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 46  R2_ss -9.610150e-01</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Categorical variable (classification)</span></span></span>
 <span class="r-in"><span><span class="va">binomial_case</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"True"</span>,<span class="st">"False"</span><span class="op">)</span>, <span class="fl">100</span>, </span></span>
@@ -212,7 +219,7 @@ see <a href="https://adriancorrendo.github.io/metrica/">online-documentation</a>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 11         mcc -0.03887781</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 12         fmi  0.46977924</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 13         bmi -0.03894018</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14         csi  0.30263158</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14         csi  0.30666667</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 15      deltap -0.03881553</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 16       posLr  0.92629179</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 17       negLr  1.08255319</span>
@@ -223,9 +230,29 @@ see <a href="https://adriancorrendo.github.io/metrica/">online-documentation</a>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 22         FDR  0.54901961</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 23         FOR  0.48979592</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 24      preval  0.47000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 25    preval_t  0.49540479</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 26     AUC_roc  0.47035256</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25    preval_t  0.50956958</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26     AUC_roc  0.48052991</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 27          p4  0.47956631</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Get a metrics summary for each group. Note that `data` is not specified</span></span></span>
+<span class="r-in"><span><span class="va">grouped_case</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">bind_rows</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>wheat <span class="op">=</span> <span class="va">wheat</span>, barley <span class="op">=</span> <span class="va">barley</span><span class="op">)</span>, .id <span class="op">=</span> <span class="st">"crop"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">grouped_case</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">grouped_case</span>, <span class="va">crop</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/reframe.html" class="external-link">reframe</a></span><span class="op">(</span><span class="va">grouped_case</span>, </span></span>
+<span class="r-in"><span>               <span class="fu">metrics_summary</span><span class="op">(</span>obs <span class="op">=</span> <span class="va">obs</span>, pred <span class="op">=</span> <span class="va">pred</span>, type <span class="op">=</span> <span class="st">"regression"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 92 × 3</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    crop   Metric  Score</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> barley B0      1.13 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> barley B1      0.929</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> barley r       0.672</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> barley R2      0.451</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> barley Xa      0.996</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> barley CCC     0.669</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> barley MAE     3.06 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> barley RMAE    0.163</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> barley MAPE   16.8  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> barley SMAPE  16.8  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 82 more rows</span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

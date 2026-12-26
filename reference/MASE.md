@@ -23,7 +23,8 @@ MASE(
 - data:
 
   (Required) argument to call an existing data frame containing the
-  data.
+  data. It must not be a grouped data frame. To evaluate groups, use
+  [`dplyr::group_modify()`](https://dplyr.tidyverse.org/reference/group_map.html).
 
 - obs:
 
@@ -35,9 +36,9 @@ MASE(
 
 - time:
 
-  (Optional) String with the "name" of the vector containing the time
-  variable to sort observations. "Optional" to ensure an appropriate
-  MASE estimation. Default: NULL, assumes observations are already
+  (Optional) Column of `data` with the time variable to sort
+  observations, or its name as a string (e.g. `time = Year` or
+  `time = "Year"`). Default: NULL, assumes observations are already
   sorted by time.
 
 - naive_step:
@@ -81,7 +82,7 @@ denominator because it is always available and it effectively scales the
 errors.Since it is based on absolute error, it is less sensitive to
 outliers compared to the classic MSE.
 
-\\MASE = \frac{1}{n}(\frac{\|O_i-P_i\|}{ \frac{1}{T-1}
+\\MASE = \frac{1}{n} \sum^n\_{i=1}(\frac{\|O_i-P_i\|}{ \frac{1}{T-1}
 \sum^T\_{t=2}~\|O_t - O\_{t-1}\| })\\
 
 If available, users may use and out-of-bag error from an independent
@@ -100,7 +101,7 @@ For the formula and more details, see
 
 Hyndman, R.J., Koehler, A.B. (2006). Another look at measures of
 forecast accuracy. \_ Int. J. Forecast\_
-[doi:10.3354/cr030079](https://doi.org/10.3354/cr030079)
+[doi:10.1016/j.ijforecast.2006.03.001](https://doi.org/10.1016/j.ijforecast.2006.03.001)
 
 ## Examples
 
@@ -116,7 +117,7 @@ time_data <- as.data.frame(list("observed" = X, "predicted" = Y, "time" = Z))
  
 MASE(data = time_data, obs = observed, pred = predicted, time = time)
 #> $MASE
-#> [1] 0
+#> [1] 1.318511
 #> 
 # }
 ```

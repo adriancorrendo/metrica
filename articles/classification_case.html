@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">metrica</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -80,7 +80,7 @@
                         <h4 data-toc-skip class="author">Luciana Nieto
 &amp; Adrian Correndo</h4>
             
-            <h4 data-toc-skip class="date">2026-12-25</h4>
+            <h4 data-toc-skip class="date">2026-12-26</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/adriancorrendo/metrica/blob/master/vignettes/classification_case.Rmd" class="external-link"><code>vignettes/classification_case.Rmd</code></a></small>
       <div class="d-none name"><code>classification_case.Rmd</code></div>
@@ -378,7 +378,7 @@ we can use the <code><a href="../reference/accuracy.html">accuracy()</a></code> 
 <span><span class="co">#&gt; 11         mcc   0.90668995</span></span>
 <span><span class="co">#&gt; 12         fmi   0.93877551</span></span>
 <span><span class="co">#&gt; 13         bmi   0.90668995</span></span>
-<span><span class="co">#&gt; 14         csi   0.32974910</span></span>
+<span><span class="co">#&gt; 14         csi   0.88461538</span></span>
 <span><span class="co">#&gt; 15      deltap   0.90668995</span></span>
 <span><span class="co">#&gt; 16       posLr  29.25850340</span></span>
 <span><span class="co">#&gt; 17       negLr   0.06325403</span></span>
@@ -389,29 +389,26 @@ we can use the <code><a href="../reference/accuracy.html">accuracy()</a></code> 
 <span><span class="co">#&gt; 22         FDR   0.06122449</span></span>
 <span><span class="co">#&gt; 23         FOR   0.03208556</span></span>
 <span><span class="co">#&gt; 24      preval   0.34385965</span></span>
-<span><span class="co">#&gt; 25    preval_t   0.50382084</span></span>
-<span><span class="co">#&gt; 26     AUC_roc   0.41849817</span></span>
+<span><span class="co">#&gt; 25    preval_t   0.15602783</span></span>
+<span><span class="co">#&gt; 26     AUC_roc   0.95334497</span></span>
 <span><span class="co">#&gt; 27          p4   0.95312232</span></span>
 <span></span>
 <span><span class="co"># Multiclass</span></span>
 <span><span class="va">multi_maize_phen</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="../reference/metrics_summary.html">metrics_summary</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">.</span>, obs <span class="op">=</span> <span class="va">actual</span>, pred <span class="op">=</span> <span class="va">predicted</span>, type <span class="op">=</span> <span class="st">"classification"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning in metrica::fscore(data = ~., obs = ~actual, pred = ~predicted, : For</span></span>
+<span><span class="co">#&gt; Warning in metrica::fscore(data = ~NULL, obs = ~c("R1", "R2", "R2", "R2", : For</span></span>
 <span><span class="co">#&gt; multiclass cases, the fscore should be estimated at a class level. Please,</span></span>
 <span><span class="co">#&gt; consider using `atom = TRUE`</span></span>
-<span><span class="co">#&gt; Warning in metrica::agf(data = ~., obs = ~actual, pred = ~predicted, pos_level</span></span>
-<span><span class="co">#&gt; = pos_level): For multiclass cases, the agf should be estimated at a class</span></span>
-<span><span class="co">#&gt; level. Please, consider using `atom = TRUE`</span></span>
-<span><span class="co">#&gt; Warning in metrica::fmi(data = ~., obs = ~actual, pred = ~predicted, pos_level</span></span>
-<span><span class="co">#&gt; = pos_level): The Fowlkes-Mallows Index is not available for multiclass cases.</span></span>
-<span><span class="co">#&gt; The result has been recorded as NaN.</span></span>
-<span><span class="co">#&gt; Warning in metrica::preval(data = ~., obs = ~actual, pred = ~predicted, : For</span></span>
+<span><span class="co">#&gt; Warning in metrica::agf(data = ~NULL, obs = ~c("R1", "R2", "R2", "R2", "R2", :</span></span>
+<span><span class="co">#&gt; For multiclass cases, the agf should be estimated at a class level. Please,</span></span>
+<span><span class="co">#&gt; consider using `atom = TRUE`</span></span>
+<span><span class="co">#&gt; Warning in metrica::fmi(data = ~NULL, obs = ~c("R1", "R2", "R2", "R2", "R2", :</span></span>
+<span><span class="co">#&gt; The Fowlkes-Mallows Index is not available for multiclass cases. The result has</span></span>
+<span><span class="co">#&gt; been recorded as NaN.</span></span>
+<span><span class="co">#&gt; Warning in metrica::preval(data = ~NULL, obs = ~c("R1", "R2", "R2", "R2", : For</span></span>
 <span><span class="co">#&gt; multiclass cases, prevalence should be estimated at a class level. A NaN has</span></span>
 <span><span class="co">#&gt; been recorded as the result. Please, use `atom = TRUE`</span></span>
-<span><span class="co">#&gt; Warning in metrica::preval_t(data = ~., obs = ~actual, pred = ~predicted, : For multiclass cases, prevalence threshold should be estimated at a class level. </span></span>
+<span><span class="co">#&gt; Warning in metrica::preval_t(data = ~NULL, obs = ~c("R1", "R2", "R2", "R2", : For multiclass cases, prevalence threshold should be estimated at a class level. </span></span>
 <span><span class="co">#&gt;       A NaN has been recorded as the result. Please, use `atom = TRUE`.</span></span>
-<span><span class="co">#&gt; Warning in metrica::p4(data = ~., obs = ~actual, pred = ~predicted, pos_level =</span></span>
-<span><span class="co">#&gt; pos_level): Sorry, the p4 metric has not been generalized for multinomial</span></span>
-<span><span class="co">#&gt; cases. A NaN has been recorded as the result</span></span>
 <span><span class="co">#&gt;         Metric        Score</span></span>
 <span><span class="co">#&gt; 1     accuracy 8.834951e-01</span></span>
 <span><span class="co">#&gt; 2   error_rate 1.165049e-01</span></span>
@@ -426,7 +423,7 @@ we can use the <code><a href="../reference/accuracy.html">accuracy()</a></code> 
 <span><span class="co">#&gt; 11         mcc 8.636129e-01</span></span>
 <span><span class="co">#&gt; 12         fmi          NaN</span></span>
 <span><span class="co">#&gt; 13         bmi 8.320932e-01</span></span>
-<span><span class="co">#&gt; 14         csi 5.577765e-02</span></span>
+<span><span class="co">#&gt; 14         csi 7.465526e-01</span></span>
 <span><span class="co">#&gt; 15      deltap 8.254693e-01</span></span>
 <span><span class="co">#&gt; 16       posLr 9.978151e+01</span></span>
 <span><span class="co">#&gt; 17       negLr 1.608381e-01</span></span>
@@ -439,7 +436,7 @@ we can use the <code><a href="../reference/accuracy.html">accuracy()</a></code> 
 <span><span class="co">#&gt; 24      preval          NaN</span></span>
 <span><span class="co">#&gt; 25    preval_t          NaN</span></span>
 <span><span class="co">#&gt; 26     AUC_roc 9.160466e-01</span></span>
-<span><span class="co">#&gt; 27          p4          NaN</span></span></code></pre></div>
+<span><span class="co">#&gt; 27          p4 0.000000e+00</span></span></code></pre></div>
 <p>Alternatively, if the user is only looking for specific metrics,
 within the same function <code><a href="../reference/metrics_summary.html">metrics_summary()</a></code>, the user can
 pass a list of desired metrics using the argument “metrics_list” as
@@ -461,23 +458,20 @@ follows: <br></p>
 <span>                  obs <span class="op">=</span> <span class="va">actual</span>, pred <span class="op">=</span> <span class="va">predicted</span>, </span>
 <span>                  type <span class="op">=</span> <span class="st">"classification"</span>,</span>
 <span>                  metrics_list <span class="op">=</span> <span class="va">selected_class_metrics</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning in metrica::fscore(data = ~., obs = ~actual, pred = ~predicted, : For</span></span>
+<span><span class="co">#&gt; Warning in metrica::fscore(data = ~NULL, obs = ~c("R1", "R2", "R2", "R2", : For</span></span>
 <span><span class="co">#&gt; multiclass cases, the fscore should be estimated at a class level. Please,</span></span>
 <span><span class="co">#&gt; consider using `atom = TRUE`</span></span>
-<span><span class="co">#&gt; Warning in metrica::agf(data = ~., obs = ~actual, pred = ~predicted, pos_level</span></span>
-<span><span class="co">#&gt; = pos_level): For multiclass cases, the agf should be estimated at a class</span></span>
-<span><span class="co">#&gt; level. Please, consider using `atom = TRUE`</span></span>
-<span><span class="co">#&gt; Warning in metrica::fmi(data = ~., obs = ~actual, pred = ~predicted, pos_level</span></span>
-<span><span class="co">#&gt; = pos_level): The Fowlkes-Mallows Index is not available for multiclass cases.</span></span>
-<span><span class="co">#&gt; The result has been recorded as NaN.</span></span>
-<span><span class="co">#&gt; Warning in metrica::preval(data = ~., obs = ~actual, pred = ~predicted, : For</span></span>
+<span><span class="co">#&gt; Warning in metrica::agf(data = ~NULL, obs = ~c("R1", "R2", "R2", "R2", "R2", :</span></span>
+<span><span class="co">#&gt; For multiclass cases, the agf should be estimated at a class level. Please,</span></span>
+<span><span class="co">#&gt; consider using `atom = TRUE`</span></span>
+<span><span class="co">#&gt; Warning in metrica::fmi(data = ~NULL, obs = ~c("R1", "R2", "R2", "R2", "R2", :</span></span>
+<span><span class="co">#&gt; The Fowlkes-Mallows Index is not available for multiclass cases. The result has</span></span>
+<span><span class="co">#&gt; been recorded as NaN.</span></span>
+<span><span class="co">#&gt; Warning in metrica::preval(data = ~NULL, obs = ~c("R1", "R2", "R2", "R2", : For</span></span>
 <span><span class="co">#&gt; multiclass cases, prevalence should be estimated at a class level. A NaN has</span></span>
 <span><span class="co">#&gt; been recorded as the result. Please, use `atom = TRUE`</span></span>
-<span><span class="co">#&gt; Warning in metrica::preval_t(data = ~., obs = ~actual, pred = ~predicted, : For multiclass cases, prevalence threshold should be estimated at a class level. </span></span>
+<span><span class="co">#&gt; Warning in metrica::preval_t(data = ~NULL, obs = ~c("R1", "R2", "R2", "R2", : For multiclass cases, prevalence threshold should be estimated at a class level. </span></span>
 <span><span class="co">#&gt;       A NaN has been recorded as the result. Please, use `atom = TRUE`.</span></span>
-<span><span class="co">#&gt; Warning in metrica::p4(data = ~., obs = ~actual, pred = ~predicted, pos_level =</span></span>
-<span><span class="co">#&gt; pos_level): Sorry, the p4 metric has not been generalized for multinomial</span></span>
-<span><span class="co">#&gt; cases. A NaN has been recorded as the result</span></span>
 <span><span class="co">#&gt;      Metric     Score</span></span>
 <span><span class="co">#&gt; 1  accuracy 0.8834951</span></span>
 <span><span class="co">#&gt; 2 precision 0.8335108</span></span>
@@ -633,9 +627,9 @@ the agreement analysis for several datasets as follows: <br></p>
 <span><span class="co">#&gt; <span style="color: #949494;"># Groups:   id [3]</span></span></span>
 <span><span class="co">#&gt;   id     Metric   Score</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> fold_1 AUC_roc 0.418 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> fold_2 AUC_roc 0.446 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> fold_3 AUC_roc 0.513 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> fold_1 AUC_roc 0.953 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> fold_2 AUC_roc 0.432 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> fold_3 AUC_roc 0.516 </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> fold_1 FDR     0.061<span style="text-decoration: underline;">2</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> fold_2 FDR     0.620 </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> fold_3 FDR     0.471</span></span></code></pre></div>
@@ -670,7 +664,7 @@ the agreement analysis for several datasets as follows: <br></p>
 <span><span class="co">#&gt; 11         mcc   0.90668995</span></span>
 <span><span class="co">#&gt; 12         fmi   0.93877551</span></span>
 <span><span class="co">#&gt; 13         bmi   0.90668995</span></span>
-<span><span class="co">#&gt; 14         csi   0.32974910</span></span>
+<span><span class="co">#&gt; 14         csi   0.88461538</span></span>
 <span><span class="co">#&gt; 15      deltap   0.90668995</span></span>
 <span><span class="co">#&gt; 16       posLr  29.25850340</span></span>
 <span><span class="co">#&gt; 17       negLr   0.06325403</span></span>
@@ -681,8 +675,8 @@ the agreement analysis for several datasets as follows: <br></p>
 <span><span class="co">#&gt; 22         FDR   0.06122449</span></span>
 <span><span class="co">#&gt; 23         FOR   0.03208556</span></span>
 <span><span class="co">#&gt; 24      preval   0.34385965</span></span>
-<span><span class="co">#&gt; 25    preval_t   0.50382084</span></span>
-<span><span class="co">#&gt; 26     AUC_roc   0.41849817</span></span>
+<span><span class="co">#&gt; 25    preval_t   0.15602783</span></span>
+<span><span class="co">#&gt; 26     AUC_roc   0.95334497</span></span>
 <span><span class="co">#&gt; 27          p4   0.95312232</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; [[2]]</span></span>
@@ -700,7 +694,7 @@ the agreement analysis for several datasets as follows: <br></p>
 <span><span class="co">#&gt; 11         mcc -0.1345500</span></span>
 <span><span class="co">#&gt; 12         fmi  0.3926794</span></span>
 <span><span class="co">#&gt; 13         bmi -0.1351513</span></span>
-<span><span class="co">#&gt; 14         csi  0.2488038</span></span>
+<span><span class="co">#&gt; 14         csi  0.2441315</span></span>
 <span><span class="co">#&gt; 15      deltap -0.1339515</span></span>
 <span><span class="co">#&gt; 16       posLr  0.7503676</span></span>
 <span><span class="co">#&gt; 17       negLr  1.2947049</span></span>
@@ -711,8 +705,8 @@ the agreement analysis for several datasets as follows: <br></p>
 <span><span class="co">#&gt; 22         FDR  0.6204380</span></span>
 <span><span class="co">#&gt; 23         FOR  0.5135135</span></span>
 <span><span class="co">#&gt; 24      preval  0.4491228</span></span>
-<span><span class="co">#&gt; 25    preval_t  0.5151462</span></span>
-<span><span class="co">#&gt; 26     AUC_roc  0.4457023</span></span>
+<span><span class="co">#&gt; 25    preval_t  0.5358374</span></span>
+<span><span class="co">#&gt; 26     AUC_roc  0.4324244</span></span>
 <span><span class="co">#&gt; 27          p4  0.4286205</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; [[3]]</span></span>
@@ -730,7 +724,7 @@ the agreement analysis for several datasets as follows: <br></p>
 <span><span class="co">#&gt; 11         mcc 0.03202444</span></span>
 <span><span class="co">#&gt; 12         fmi 0.51759643</span></span>
 <span><span class="co">#&gt; 13         bmi 0.03202917</span></span>
-<span><span class="co">#&gt; 14         csi 0.34741784</span></span>
+<span><span class="co">#&gt; 14         csi 0.34905660</span></span>
 <span><span class="co">#&gt; 15      deltap 0.03201970</span></span>
 <span><span class="co">#&gt; 16       posLr 1.06745538</span></span>
 <span><span class="co">#&gt; 17       negLr 0.93901295</span></span>
@@ -741,16 +735,21 @@ the agreement analysis for several datasets as follows: <br></p>
 <span><span class="co">#&gt; 22         FDR 0.47142857</span></span>
 <span><span class="co">#&gt; 23         FOR 0.49655172</span></span>
 <span><span class="co">#&gt; 24      preval 0.51228070</span></span>
-<span><span class="co">#&gt; 25    preval_t 0.50444076</span></span>
-<span><span class="co">#&gt; 26     AUC_roc 0.51257025</span></span>
+<span><span class="co">#&gt; 25    preval_t 0.49184102</span></span>
+<span><span class="co">#&gt; 26     AUC_roc 0.51601459</span></span>
 <span><span class="co">#&gt; 27          p4 0.51577792</span></span></code></pre></div>
 </div>
 <div class="section level4">
-<h4 id="using-summarise">4.4.1.2. Using <code>summarise()</code> <br><a class="anchor" aria-label="anchor" href="#using-summarise"></a>
+<h4 id="using-reframe">4.4.1.2. Using <code>reframe()</code> <br><a class="anchor" aria-label="anchor" href="#using-reframe"></a>
 </h4>
+<p>The <code><a href="../reference/metrics_summary.html">metrics_summary()</a></code> function returns several rows per
+group, so it must be used within <code><a href="https://dplyr.tidyverse.org/reference/reframe.html" class="external-link">reframe()</a></code> instead of
+<code><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise()</a></code>. Please, do not specify the <code>data</code>
+argument here. With <code>data = .</code>, the pipe passes the whole
+data frame, so every group would get the same values. <br></p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
-<span><span class="co"># Using summarise()</span></span>
+<span><span class="co"># Using reframe()</span></span>
 <span><span class="va">binary_folds_summary_3</span> <span class="op">&lt;-</span> <span class="va">non_nested_folds</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> </span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">id</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> </span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/reframe.html" class="external-link">reframe</a></span><span class="op">(</span><span class="fu"><a href="../reference/metrics_summary.html">metrics_summary</a></span><span class="op">(</span>obs <span class="op">=</span> <span class="va">actual</span>, pred <span class="op">=</span> <span class="va">predicted</span>, type <span class="op">=</span> <span class="st">"classification"</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
@@ -760,9 +759,9 @@ the agreement analysis for several datasets as follows: <br></p>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 81 × 3</span></span></span>
 <span><span class="co">#&gt;    id     Metric   Score</span></span>
 <span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> fold_1 AUC_roc 0.418 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> fold_2 AUC_roc 0.446 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> fold_3 AUC_roc 0.513 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> fold_1 AUC_roc 0.953 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> fold_2 AUC_roc 0.432 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> fold_3 AUC_roc 0.516 </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> fold_1 FDR     0.061<span style="text-decoration: underline;">2</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> fold_2 FDR     0.620 </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> fold_3 FDR     0.471 </span></span>
@@ -817,23 +816,20 @@ print.metrics = TRUE. Warning: do not forget to specify your
 <span>                   metrics_list <span class="op">=</span> <span class="va">selected_metrics</span>,</span>
 <span>                   <span class="co"># Position (bottom or top)</span></span>
 <span>                   position_metrics <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning in metrica::fscore(data = ~data, obs = ~actual, pred = ~predicted, :</span></span>
-<span><span class="co">#&gt; For multiclass cases, the fscore should be estimated at a class level. Please,</span></span>
+<span><span class="co">#&gt; Warning in metrica::fscore(data = ~NULL, obs = ~c("R1", "R2", "R2", "R2", : For</span></span>
+<span><span class="co">#&gt; multiclass cases, the fscore should be estimated at a class level. Please,</span></span>
 <span><span class="co">#&gt; consider using `atom = TRUE`</span></span>
-<span><span class="co">#&gt; Warning in metrica::agf(data = ~data, obs = ~actual, pred = ~predicted, : For</span></span>
-<span><span class="co">#&gt; multiclass cases, the agf should be estimated at a class level. Please,</span></span>
+<span><span class="co">#&gt; Warning in metrica::agf(data = ~NULL, obs = ~c("R1", "R2", "R2", "R2", "R2", :</span></span>
+<span><span class="co">#&gt; For multiclass cases, the agf should be estimated at a class level. Please,</span></span>
 <span><span class="co">#&gt; consider using `atom = TRUE`</span></span>
-<span><span class="co">#&gt; Warning in metrica::fmi(data = ~data, obs = ~actual, pred = ~predicted, : The</span></span>
-<span><span class="co">#&gt; Fowlkes-Mallows Index is not available for multiclass cases. The result has</span></span>
+<span><span class="co">#&gt; Warning in metrica::fmi(data = ~NULL, obs = ~c("R1", "R2", "R2", "R2", "R2", :</span></span>
+<span><span class="co">#&gt; The Fowlkes-Mallows Index is not available for multiclass cases. The result has</span></span>
 <span><span class="co">#&gt; been recorded as NaN.</span></span>
-<span><span class="co">#&gt; Warning in metrica::preval(data = ~data, obs = ~actual, pred = ~predicted, :</span></span>
-<span><span class="co">#&gt; For multiclass cases, prevalence should be estimated at a class level. A NaN</span></span>
-<span><span class="co">#&gt; has been recorded as the result. Please, use `atom = TRUE`</span></span>
-<span><span class="co">#&gt; Warning in metrica::preval_t(data = ~data, obs = ~actual, pred = ~predicted, : For multiclass cases, prevalence threshold should be estimated at a class level. </span></span>
+<span><span class="co">#&gt; Warning in metrica::preval(data = ~NULL, obs = ~c("R1", "R2", "R2", "R2", : For</span></span>
+<span><span class="co">#&gt; multiclass cases, prevalence should be estimated at a class level. A NaN has</span></span>
+<span><span class="co">#&gt; been recorded as the result. Please, use `atom = TRUE`</span></span>
+<span><span class="co">#&gt; Warning in metrica::preval_t(data = ~NULL, obs = ~c("R1", "R2", "R2", "R2", : For multiclass cases, prevalence threshold should be estimated at a class level. </span></span>
 <span><span class="co">#&gt;       A NaN has been recorded as the result. Please, use `atom = TRUE`.</span></span>
-<span><span class="co">#&gt; Warning in metrica::p4(data = ~data, obs = ~actual, pred = ~predicted,</span></span>
-<span><span class="co">#&gt; pos_level = pos_level): Sorry, the p4 metric has not been generalized for</span></span>
-<span><span class="co">#&gt; multinomial cases. A NaN has been recorded as the result</span></span>
 <span>  </span>
 <span><span class="va">multinomial_matrix_metrics</span></span></code></pre></div>
 <p><img src="classification_case_files/figure-html/scatter_plot%20print_metrics-2.png" class="r-plt" alt="" width="360">

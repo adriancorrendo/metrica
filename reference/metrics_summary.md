@@ -25,7 +25,11 @@ metrics_summary(
 - data:
 
   argument to call an existing data frame containing the data
-  (optional).
+  (optional). Leave it out inside
+  [`dplyr::summarise()`](https://dplyr.tidyverse.org/reference/summarise.html)
+  or
+  [`dplyr::reframe()`](https://dplyr.tidyverse.org/reference/reframe.html)
+  to evaluate each group separately.
 
 - obs:
 
@@ -81,6 +85,18 @@ metrics, the user can pass a list of desired metrics using the argument
 "KGE")). For the entire list of available metrics with formula, see
 [online-documentation](https://adriancorrendo.github.io/metrica/)
 
+For data with groups, use
+[`dplyr::group_by()`](https://dplyr.tidyverse.org/reference/group_by.html)
+and
+[`dplyr::reframe()`](https://dplyr.tidyverse.org/reference/reframe.html)
+without the `data` argument, so `obs` and `pred` are taken from each
+group. With `data = .`, the pipe passes the whole data frame, so every
+group would get the same values. The metrics give a warning in that case
+if the data is grouped with
+[`dplyr::group_by()`](https://dplyr.tidyverse.org/reference/group_by.html),
+but they cannot detect it when the groups are defined with the `.by`
+argument.
+
 ## Examples
 
 ``` r
@@ -101,7 +117,7 @@ metrics_summary(regression_case, obs = X, pred = Y, type = "regression")
 #> 6     CCC  2.972457e-02
 #> 7     MAE  1.094530e+01
 #> 8    RMAE -1.017724e+01
-#> 9    MAPE -2.233993e+01
+#> 9    MAPE  2.860891e+02
 #> 10  SMAPE  1.497724e+02
 #> 11    RAE  1.452330e+00
 #> 12    RSE  1.961015e+00
@@ -112,12 +128,12 @@ metrics_summary(regression_case, obs = X, pred = Y, type = "regression")
 #> 17    MSE  1.815336e+02
 #> 18   RMSE  1.347344e+01
 #> 19  RRMSE -1.252798e+01
-#> 20    RSR  1.455467e-01
+#> 20    RSR  1.400362e+00
 #> 21 iqRMSE  1.061780e+00
 #> 22    MLA  5.227917e+00
 #> 23    MLP  1.763057e+02
-#> 24   RMLA  5.227917e+00
-#> 25   RMLP  1.763057e+02
+#> 24   RMLA  2.286464e+00
+#> 25   RMLP  1.327802e+01
 #> 26     SB  5.198943e+00
 #> 27   SDSD  2.897447e-02
 #> 28    LCS  1.763057e+02
@@ -130,7 +146,7 @@ metrics_summary(regression_case, obs = X, pred = Y, type = "regression")
 #> 35     E1 -4.523297e-01
 #> 36   Erel  7.188393e-01
 #> 37    KGE -1.992940e+00
-#> 38      d  4.208294e-01
+#> 38      d  3.975824e-01
 #> 39     d1  2.782443e-01
 #> 40    d1r  2.738352e-01
 #> 41    RAC  5.080269e-01
@@ -138,6 +154,7 @@ metrics_summary(regression_case, obs = X, pred = Y, type = "regression")
 #> 43 lambda  2.972457e-02
 #> 44  dcorr  1.374032e-01
 #> 45    MIC  1.911684e-01
+#> 46  R2_ss -9.610150e-01
 
 # Categorical variable (classification)
 binomial_case <- data.frame(labels = sample(c("True","False"), 100, 
@@ -160,7 +177,7 @@ type = "classification")
 #> 11         mcc -0.03887781
 #> 12         fmi  0.46977924
 #> 13         bmi -0.03894018
-#> 14         csi  0.30263158
+#> 14         csi  0.30666667
 #> 15      deltap -0.03881553
 #> 16       posLr  0.92629179
 #> 17       negLr  1.08255319
@@ -171,8 +188,28 @@ type = "classification")
 #> 22         FDR  0.54901961
 #> 23         FOR  0.48979592
 #> 24      preval  0.47000000
-#> 25    preval_t  0.49540479
-#> 26     AUC_roc  0.47035256
+#> 25    preval_t  0.50956958
+#> 26     AUC_roc  0.48052991
 #> 27          p4  0.47956631
+
+# Get a metrics summary for each group. Note that `data` is not specified
+grouped_case <- dplyr::bind_rows(list(wheat = wheat, barley = barley), .id = "crop")
+grouped_case <- dplyr::group_by(grouped_case, crop)
+dplyr::reframe(grouped_case, 
+               metrics_summary(obs = obs, pred = pred, type = "regression"))
+#> # A tibble: 92 × 3
+#>    crop   Metric  Score
+#>    <chr>  <chr>   <dbl>
+#>  1 barley B0      1.13 
+#>  2 barley B1      0.929
+#>  3 barley r       0.672
+#>  4 barley R2      0.451
+#>  5 barley Xa      0.996
+#>  6 barley CCC     0.669
+#>  7 barley MAE     3.06 
+#>  8 barley RMAE    0.163
+#>  9 barley MAPE   16.8  
+#> 10 barley SMAPE  16.8  
+#> # ℹ 82 more rows
 # }
 ```

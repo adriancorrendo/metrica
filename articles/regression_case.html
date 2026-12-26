@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">metrica</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -80,7 +80,7 @@
                         <h4 data-toc-skip class="author">Leo Bastos
 &amp; Adrian Correndo</h4>
             
-            <h4 data-toc-skip class="date">2026-12-25</h4>
+            <h4 data-toc-skip class="date">2026-12-26</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/adriancorrendo/metrica/blob/master/vignettes/regression_case.Rmd" class="external-link"><code>vignettes/regression_case.Rmd</code></a></small>
       <div class="d-none name"><code>regression_case.Rmd</code></div>
@@ -288,12 +288,12 @@ we can use the <code><a href="../reference/R2.html">R2()</a></code> function:</p
 <span><span class="co">#&gt; 17    MSE  2.77702701</span></span>
 <span><span class="co">#&gt; 18   RMSE  1.66644142</span></span>
 <span><span class="co">#&gt; 19  RRMSE  0.19094834</span></span>
-<span><span class="co">#&gt; 20    RSR  0.09678632</span></span>
+<span><span class="co">#&gt; 20    RSR  0.40160770</span></span>
 <span><span class="co">#&gt; 21 iqRMSE  0.25237725</span></span>
 <span><span class="co">#&gt; 22    MLA  0.14328045</span></span>
 <span><span class="co">#&gt; 23    MLP  2.63374656</span></span>
-<span><span class="co">#&gt; 24   RMLA  0.14328045</span></span>
-<span><span class="co">#&gt; 25   RMLP  2.63374656</span></span>
+<span><span class="co">#&gt; 24   RMLA  0.37852404</span></span>
+<span><span class="co">#&gt; 25   RMLP  1.62288218</span></span>
 <span><span class="co">#&gt; 26     SB  0.10122549</span></span>
 <span><span class="co">#&gt; 27   SDSD  0.04205496</span></span>
 <span><span class="co">#&gt; 28    LCS  2.63374656</span></span>
@@ -306,14 +306,15 @@ we can use the <code><a href="../reference/R2.html">R2()</a></code> function:</p
 <span><span class="co">#&gt; 35     E1  0.62843415</span></span>
 <span><span class="co">#&gt; 36   Erel  0.77057561</span></span>
 <span><span class="co">#&gt; 37    KGE  0.91064709</span></span>
-<span><span class="co">#&gt; 38      d  0.95632264</span></span>
+<span><span class="co">#&gt; 38      d  0.95629159</span></span>
 <span><span class="co">#&gt; 39     d1  0.80649196</span></span>
 <span><span class="co">#&gt; 40    d1r  0.81421707</span></span>
 <span><span class="co">#&gt; 41    RAC  0.95770115</span></span>
 <span><span class="co">#&gt; 42     AC  0.84174217</span></span>
 <span><span class="co">#&gt; 43 lambda  0.91553253</span></span>
 <span><span class="co">#&gt; 44  dcorr  0.89747940</span></span>
-<span><span class="co">#&gt; 45    MIC  0.78940412</span></span></code></pre></div>
+<span><span class="co">#&gt; 45    MIC  0.78940412</span></span>
+<span><span class="co">#&gt; 46  R2_ss  0.83871126</span></span></code></pre></div>
 <p>If the user wants just specific metrics, within the same function
 <code><a href="../reference/metrics_summary.html">metrics_summary()</a></code>, user can pass a list of desired metrics
 using the argument “metrics_list” as follows:</p>
@@ -326,14 +327,62 @@ using the argument “metrics_list” as follows:</p>
 <span>                pred <span class="op">=</span> <span class="va">pred</span>,</span>
 <span>                type <span class="op">=</span> <span class="st">"regression"</span>,</span>
 <span>                metrics_list <span class="op">=</span> <span class="va">my.metrics</span><span class="op">)</span> </span>
-<span><span class="co">#&gt;   Metric      Score</span></span>
-<span><span class="co">#&gt; 1     R2 0.84555376</span></span>
-<span><span class="co">#&gt; 2    CCC 0.91553253</span></span>
-<span><span class="co">#&gt; 3    MBE 0.31815953</span></span>
-<span><span class="co">#&gt; 4   RMSE 1.66644142</span></span>
-<span><span class="co">#&gt; 5    RSR 0.09678632</span></span>
-<span><span class="co">#&gt; 6    NSE 0.83871126</span></span>
-<span><span class="co">#&gt; 7    KGE 0.91064709</span></span></code></pre></div>
+<span><span class="co">#&gt;   Metric     Score</span></span>
+<span><span class="co">#&gt; 1     R2 0.8455538</span></span>
+<span><span class="co">#&gt; 2    CCC 0.9155325</span></span>
+<span><span class="co">#&gt; 3    MBE 0.3181595</span></span>
+<span><span class="co">#&gt; 4   RMSE 1.6664414</span></span>
+<span><span class="co">#&gt; 5    RSR 0.4016077</span></span>
+<span><span class="co">#&gt; 6    NSE 0.8387113</span></span>
+<span><span class="co">#&gt; 7    KGE 0.9106471</span></span></code></pre></div>
+<div class="section level3">
+<h3 id="data-with-groups">4.1. Data with groups<a class="anchor" aria-label="anchor" href="#data-with-groups"></a>
+</h3>
+<p>To evaluate several groups (e.g. crops, sites, or models), use
+<code><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by()</a></code> and leave out the <code>data</code> argument of
+the metrics, so <code>obs</code> and <code>pred</code> are taken from
+each group. With <code>data = .</code>, the pipe passes the whole data
+frame, so every group would get the same value.</p>
+<p>For a single metric, use <code><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise()</a></code>:</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">crops</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">bind_rows</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>wheat <span class="op">=</span> <span class="fu">metrica</span><span class="fu">::</span><span class="va"><a href="../reference/wheat.html">wheat</a></span>, </span>
+<span>                               barley <span class="op">=</span> <span class="fu">metrica</span><span class="fu">::</span><span class="va"><a href="../reference/barley.html">barley</a></span><span class="op">)</span>, </span>
+<span>                          .id <span class="op">=</span> <span class="st">"crop"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">crops</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> </span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">crop</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> </span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>R2 <span class="op">=</span> <span class="fu"><a href="../reference/R2.html">R2</a></span><span class="op">(</span>obs <span class="op">=</span> <span class="va">obs</span>, pred <span class="op">=</span> <span class="va">pred</span><span class="op">)</span><span class="op">$</span><span class="va">R2</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 2</span></span></span>
+<span><span class="co">#&gt;   crop      R2</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> barley 0.451</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> wheat  0.846</span></span></code></pre></div>
+<p>The <code><a href="../reference/metrics_summary.html">metrics_summary()</a></code> function returns several rows per
+group, so use <code><a href="https://dplyr.tidyverse.org/reference/reframe.html" class="external-link">reframe()</a></code>:</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">crops</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> </span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">crop</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> </span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/reframe.html" class="external-link">reframe</a></span><span class="op">(</span><span class="fu"><a href="../reference/metrics_summary.html">metrics_summary</a></span><span class="op">(</span>obs <span class="op">=</span> <span class="va">obs</span>, pred <span class="op">=</span> <span class="va">pred</span>, </span>
+<span>                                 type <span class="op">=</span> <span class="st">"regression"</span>,</span>
+<span>                                 metrics_list <span class="op">=</span> <span class="va">my.metrics</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 14 × 3</span></span></span>
+<span><span class="co">#&gt;    crop   Metric Score</span></span>
+<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> barley R2     0.451</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> barley CCC    0.669</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> barley MBE    0.207</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> barley RMSE   3.99 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> barley RSR    0.785</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> barley NSE    0.384</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> barley KGE    0.666</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> wheat  R2     0.846</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> wheat  CCC    0.916</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> wheat  MBE    0.318</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span> wheat  RMSE   1.67 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">12</span> wheat  RSR    0.402</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">13</span> wheat  NSE    0.839</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">14</span> wheat  KGE    0.911</span></span></code></pre></div>
+</div>
 </div>
 <div class="section level2">
 <h2 id="time-series">5. Time series <br><a class="anchor" aria-label="anchor" href="#time-series"></a>
@@ -352,7 +401,7 @@ Thus, we may get a random sample from the wheat data set and assume they
 represent the time series of interest. Therefore, we create a new
 <code>time</code> variable called <code>Year</code> that will serve to
 sort the observations.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">165</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">wheat_time</span> <span class="op">&lt;-</span> <span class="fu">metrica</span><span class="fu">::</span><span class="va"><a href="../reference/wheat.html">wheat</a></span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/sample_n.html" class="external-link">sample_n</a></span><span class="op">(</span><span class="va">.</span>, size <span class="op">=</span> <span class="fl">20</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> </span>
@@ -392,7 +441,7 @@ method to scale the MASE is the <code>naive</code> forecast
 (random-walk), which requires the user to define the size of the
 <code>naive_step</code>. Otherwise, an out-of-bag MAE can be specified
 with the <code>oob_mae</code> argument. <br></p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
 <span><span class="co"># MASE estimate, with naive approach (random-walk, i.e. using observation of t-1 as prediction)</span></span>
 <span><span class="fu">metrica</span><span class="fu">::</span><span class="fu"><a href="../reference/MASE.html">MASE</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">wheat_time</span>, obs <span class="op">=</span> <span class="va">obs</span>, pred <span class="op">=</span> <span class="va">pred</span>, </span>
@@ -422,7 +471,7 @@ also <strong>selected metrics and their values</strong> plus the
 <strong>SMA regression equation</strong>.</p>
 <p>This is accomplished with the function
 <code><a href="../reference/scatter_plot.html">scatter_plot()</a></code>:</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/scatter_plot.html">scatter_plot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">wheat</span>,</span>
 <span>             obs <span class="op">=</span> <span class="va">obs</span>, </span>
 <span>             pred <span class="op">=</span> <span class="va">pred</span><span class="op">)</span></span></code></pre></div>
@@ -430,7 +479,7 @@ also <strong>selected metrics and their values</strong> plus the
 <p>To print the metrics on the <code><a href="../reference/scatter_plot.html">scatter_plot()</a></code>, just use
 print.metrics. Warning: do not forget to specify your
 ‘metrics.list’:</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
 <span><span class="va">my.metrica.plot</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/scatter_plot.html">scatter_plot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">wheat</span>,</span>
 <span>                                obs <span class="op">=</span> <span class="va">obs</span>, </span>
@@ -440,7 +489,7 @@ print.metrics. Warning: do not forget to specify your
 <span><span class="va">my.metrica.plot</span></span></code></pre></div>
 <p><img src="regression_case_files/figure-html/scatter_plot%20print_metrics-1.png" class="r-plt" alt="" width="540">
 Also, as a ggplot element, outputs are flexible of further edition:</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
 <span><span class="va">my.metrica.plot</span> <span class="op">+</span></span>
 <span>  <span class="co"># Modify labels</span></span>
@@ -448,7 +497,7 @@ Also, as a ggplot element, outputs are flexible of further edition:</p>
 <span>  <span class="co"># Modify theme</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_light</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><img src="regression_case_files/figure-html/scatter_plot.edit-1.png" class="r-plt" alt="" width="540"></p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
 <span><span class="va">my.metrica.plot</span> <span class="op">+</span></span>
 <span>  <span class="co"># Modify labels</span></span>
@@ -462,7 +511,7 @@ Also, as a ggplot element, outputs are flexible of further edition:</p>
 </h2>
 <p>To export the metrics summary table, the user can simply write it to
 file with the function <code><a href="https://rdrr.io/r/utils/write.table.html" class="external-link">write.csv()</a></code>:</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/metrics_summary.html">metrics_summary</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">wheat</span>,</span>
 <span>                obs <span class="op">=</span> <span class="va">obs</span>, </span>
 <span>                pred <span class="op">=</span> <span class="va">pred</span>,</span>
@@ -470,7 +519,7 @@ file with the function <code><a href="https://rdrr.io/r/utils/write.table.html" 
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/write.table.html" class="external-link">write.csv</a></span><span class="op">(</span><span class="st">"metrics_summary.csv"</span><span class="op">)</span></span></code></pre></div>
 <p>Similarly, to export a plot, the user can simply write it to file
 with the function <code><a href="https://ggplot2.tidyverse.org/reference/ggsave.html" class="external-link">ggsave()</a></code>:</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggsave.html" class="external-link">ggsave</a></span><span class="op">(</span>plot <span class="op">=</span> <span class="va">my.metrica.plot</span>,</span>
 <span>       <span class="st">"scatter_metrics.png"</span>,</span>

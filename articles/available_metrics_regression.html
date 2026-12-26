@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">metrica</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -80,7 +80,7 @@
                         <h4 data-toc-skip class="author">Adrian
 Correndo</h4>
             
-            <h4 data-toc-skip class="date">2026-12-25</h4>
+            <h4 data-toc-skip class="date">2026-12-26</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/adriancorrendo/metrica/blob/master/vignettes/available_metrics_regression.Rmd" class="external-link"><code>vignettes/available_metrics_regression.Rmd</code></a></small>
       <div class="d-none name"><code>available_metrics_regression.Rmd</code></div>
@@ -95,16 +95,17 @@ Correndo</h4>
 regression (continuous) and classification (categorical) prediction
 performance from multiple perspectives. <br></p>
 <p>For regression models, it includes 4 plotting functions (scatter,
-tiles, density, &amp; Bland-Altman plots), and 48 prediction performance
+tiles, density, &amp; Bland-Altman plots), and 51 prediction performance
 scores including error metrics (MBE, MAE, RAE, RMAE, MAPE, SMAPE, MSE,
-RMSE, RRMSE, RSR, PBE, iqRMSE), error decomposition (MLA, MLP, PLA, PLP,
-PAB, PPB, SB, SDSD, LCS, Ub, Uc, Ue), model efficiency (NSE, E1, Erel,
-KGE), indices of agreement (d, d1, d1r, RAC, AC, lambda), goodness of
-fit (r, R2, RSS, TSS, RSE), adjusted correlation coefficients (CCC, Xa,
-distance correlation-dcorr-, maximal information coefficient -MIC-),
-variability (uSD, var_u), and symmetric regression coefficients (B0_sma,
-B1_sma). Specifically for time-series predictions, <code>metrica</code>
-also includes the Mean Absolute Scaled Error (MASE). <br></p>
+RMSE, RRMSE, RSR, PBE, iqRMSE), error decomposition (MLA, MLP, RMLA,
+RMLP, PLA, PLP, PAB, PPB, SB, SDSD, LCS, Ub, Uc, Ue), model efficiency
+(NSE, E1, Erel, KGE), indices of agreement (d, d1, d1r, RAC, AC,
+lambda), goodness of fit (r, R2, R2_ss, RSS, TSS, RSE), adjusted
+correlation coefficients (CCC, Xa, distance correlation-dcorr-, maximal
+information coefficient -MIC-), variability (uSD, var_u), and symmetric
+regression coefficients (B0_sma, B1_sma). Specifically for time-series
+predictions, <code>metrica</code> also includes the Mean Absolute Scaled
+Error (MASE). <br></p>
 <p>For supervised models, always keep in mind the concept of
 “cross-validation” since predicted values should ideally come from
 out-of-bag samples (unseen by training sets) to avoid overestimation of
@@ -170,10 +171,10 @@ to estimate explained variance</td>
 <td align="left">Sample variance, uncorrected</td>
 <td align="left">The mean of sum of squared differences between values
 of an <code>x</code> and its mean (divided by n, not n-1)</td>
-<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi>a</mi><msub><mi>r</mi><mi>u</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mrow><annotation encoding="application/x-tex">var_u = \frac{1}{n}\sum{(x - \bar{x})^2}</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi>a</mi><msub><mi>r</mi><mi>u</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mrow><annotation encoding="application/x-tex">var_u = \frac{1}{n}\sum{(x_i - \bar{x})^2}</annotation></semantics></math></td>
 </tr>
 <tr class="even">
-<td align="left">4</td>
+<td align="left">04</td>
 <td align="left"><code>uSD</code></td>
 <td align="left">Sample standard deviation, uncorrected</td>
 <td align="left">The square root of the mean of sum of squared
@@ -182,7 +183,7 @@ n, not n-1)</td>
 <td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mi>S</mi><mi>D</mi><mo>=</mo><msqrt><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mrow></msqrt></mrow><annotation encoding="application/x-tex">uSD = \sqrt{\frac{1}{n}\sum{(x_i - \bar{x})^2}}</annotation></semantics></math></td>
 </tr>
 <tr class="odd">
-<td align="left">04</td>
+<td align="left">05</td>
 <td align="left"><code>B0</code></td>
 <td align="left">Intercept of SMA regression</td>
 <td align="left">SMA is a symmetric linear regression (invariant
@@ -190,7 +191,7 @@ results/interpretation to axis orientation) recommended to describe the
 bivariate scatter instead of OLS regression (classic linear model, which
 results vary with the axis orientation). B0 could be used to test
 agreement along with B1 (H0: B0 = 0, B1 = 1) . Warton et al. (2006)</td>
-<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><msub><mn>0</mn><mrow><mi>P</mi><mi>O</mi></mrow></msub></msub><mo>=</mo><mover><mi>P</mi><mo accent="true">‾</mo></mover><mo>−</mo><mfrac><msub><mi>S</mi><mi>P</mi></msub><msub><mi>S</mi><mi>O</mi></msub></mfrac><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><msub><mi>β</mi><msub><mn>0</mn><mrow><mi>O</mi><mi>P</mi></mrow></msub></msub><mo>=</mo><mover><mi>O</mi><mo accent="true">‾</mo></mover><mo>−</mo><mfrac><msub><mi>S</mi><mi>O</mi></msub><msub><mi>S</mi><mi>P</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">\beta_{0_{PO}} = \bar{P} - \frac{S_P}{S_O} \, ;\, \beta_{0_{OP}} = \bar{O} - \frac{S_O}{S_P}</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><msub><mn>0</mn><mrow><mi>P</mi><mi>O</mi></mrow></msub></msub><mo>=</mo><mover><mi>P</mi><mo accent="true">‾</mo></mover><mo>−</mo><mfrac><msub><mi>S</mi><mi>P</mi></msub><msub><mi>S</mi><mi>O</mi></msub></mfrac><mover><mi>O</mi><mo accent="true">‾</mo></mover><mspace width="0.167em"></mspace><mo>;</mo><mspace width="0.167em"></mspace><msub><mi>β</mi><msub><mn>0</mn><mrow><mi>O</mi><mi>P</mi></mrow></msub></msub><mo>=</mo><mover><mi>O</mi><mo accent="true">‾</mo></mover><mo>−</mo><mfrac><msub><mi>S</mi><mi>O</mi></msub><msub><mi>S</mi><mi>P</mi></msub></mfrac><mover><mi>P</mi><mo accent="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">\beta_{0_{PO}} = \bar{P} - \frac{S_P}{S_O}\bar{O} \, ;\, \beta_{0_{OP}} = \bar{O} - \frac{S_O}{S_P}\bar{P}</annotation></semantics></math></td>
 </tr>
 <tr class="even">
 <td align="left">06</td>
@@ -213,7 +214,7 @@ However, it measures “precision” but no accuracy. Kirch (2008)</td>
 <td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mfrac><msub><mi>S</mi><mrow><mi>P</mi><mi>O</mi></mrow></msub><mrow><msub><mi>S</mi><mi>P</mi></msub><msub><mi>S</mi><mi>O</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">r = \frac{{S}_{PO}}{{S}_{P}{S}_{O}}</annotation></semantics></math></td>
 </tr>
 <tr class="even">
-<td align="left">8</td>
+<td align="left">08</td>
 <td align="left"><code>R2</code></td>
 <td align="left">Coefficient of determination</td>
 <td align="left">Strength of linear association between P and O.
@@ -226,7 +227,7 @@ However, it measures “precision” but no accuracy</td>
 <td align="left">Accuracy coefficient</td>
 <td align="left">Measures accuracy. Used to adjust the precision
 measured by <code>r</code> to estimate agreement</td>
-<td align="left">$ X_a = $</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>a</mi></msub><mo>=</mo><mfrac><mn>2</mn><mrow><mfrac><msub><mi>S</mi><mi>P</mi></msub><msub><mi>S</mi><mi>O</mi></msub></mfrac><mo>+</mo><mfrac><msub><mi>S</mi><mi>O</mi></msub><msub><mi>S</mi><mi>P</mi></msub></mfrac><mo>+</mo><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mover><mi>O</mi><mo accent="true">‾</mo></mover><mo>−</mo><mover><mi>P</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mrow><msub><mi>S</mi><mi>O</mi></msub><msub><mi>S</mi><mi>P</mi></msub></mrow></mfrac></mrow></mfrac></mrow><annotation encoding="application/x-tex">X_a = \frac{2}{\frac{S_P}{S_O} + \frac{S_O}{S_P} + \frac{(\bar{O}-\bar{P})^2}{S_O S_P}}</annotation></semantics></math></td>
 </tr>
 <tr class="even">
 <td align="left">10</td>
@@ -261,7 +262,7 @@ observations</td>
 <td align="left">Percentage units (independent scale). Easy to explain
 and to compare performance across models with different response
 variables. Asymmetric and unbounded.</td>
-<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>A</mi><mi>P</mi><mi>E</mi><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>∑</mo><mrow><mo stretchy="false" form="prefix">|</mo><mfrac><mrow><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><msub><mi>P</mi><mi>i</mi></msub></mrow><msub><mi>O</mi><mi>i</mi></msub></mfrac><mo stretchy="false" form="prefix">|</mo></mrow></mrow><annotation encoding="application/x-tex">MAPE = \frac{1}{n}\sum{|\frac{O_i-P_i}{O_i}|}</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>A</mi><mi>P</mi><mi>E</mi><mo>=</mo><mfrac><mn>100</mn><mi>n</mi></mfrac><mo>∑</mo><mrow><mo stretchy="false" form="prefix">|</mo><mfrac><mrow><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><msub><mi>P</mi><mi>i</mi></msub></mrow><msub><mi>O</mi><mi>i</mi></msub></mfrac><mo stretchy="false" form="prefix">|</mo></mrow></mrow><annotation encoding="application/x-tex">MAPE = \frac{100}{n}\sum{|\frac{O_i-P_i}{O_i}|}</annotation></semantics></math></td>
 </tr>
 <tr class="even">
 <td align="left">14</td>
@@ -269,7 +270,7 @@ variables. Asymmetric and unbounded.</td>
 <td align="left">Symmetric Mean Absolute Percentage Error</td>
 <td align="left">SMAPE tackles the asymmetry issues of MAPE and includes
 lower (0%) and upper (200%) bounds. Makridakis (1993)</td>
-<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>M</mi><mi>A</mi><mi>P</mi><mi>E</mi><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>∑</mo><mrow><mo stretchy="false" form="prefix">|</mo><mfrac><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><msub><mi>P</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>O</mi><mi>i</mi></msub><mo>+</mo><msub><mi>P</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow></mfrac><mo stretchy="false" form="prefix">|</mo></mrow></mrow><annotation encoding="application/x-tex">SMAPE = \frac{1}{n}\sum{|\frac{|O_i-P_i|}{(O_i+P_i)/2}|}</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>M</mi><mi>A</mi><mi>P</mi><mi>E</mi><mo>=</mo><mfrac><mn>100</mn><mi>n</mi></mfrac><mo>∑</mo><mfrac><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><msub><mi>P</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>O</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo><mi>+</mi><mo stretchy="false" form="prefix">|</mo><msub><mi>P</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">SMAPE = \frac{100}{n}\sum{\frac{|O_i-P_i|}{(|O_i|+|P_i|)/2}}</annotation></semantics></math></td>
 </tr>
 <tr class="odd">
 <td align="left">15</td>
@@ -307,7 +308,7 @@ Janssen &amp; Heuberger (1995)</td>
 predictions. Percentage units. As the MBE, PBE negative values indicate
 overestimation, while positive values indicate underestimation.
 Unbounded. Gupta et al. (1999)</td>
-<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>B</mi><mi>E</mi><mo>=</mo><mn>100</mn><mfrac><mrow><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mi>i</mi></msub><mo>−</mo><msub><mi>O</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></mrow><mrow><mo>∑</mo><msub><mi>O</mi><mi>i</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">PBE = 100 \frac{\sum{(P_i-O_i)}}{\sum O_i}</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>B</mi><mi>E</mi><mo>=</mo><mn>100</mn><mfrac><mrow><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><msub><mi>P</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></mrow><mrow><mo>∑</mo><msub><mi>O</mi><mi>i</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">PBE = 100 \frac{\sum{(O_i-P_i)}}{\sum O_i}</annotation></semantics></math></td>
 </tr>
 <tr class="odd">
 <td align="left">19</td>
@@ -325,7 +326,7 @@ predictions and observations</td>
 <td align="left">Percentage of the MSE related to systematic
 proportionality issues on the predictions. Related to slope of
 regression line describing the bivariate scatter</td>
-<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>P</mi><mi>B</mi><mo>=</mo><mn>100</mn><mfrac><mrow><msub><mi>S</mi><mi>O</mi></msub><msub><mi>S</mi><mi>P</mi></msub></mrow><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mi>i</mi></msub><mo>−</mo><msub><mi>O</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">PPB = 100 \frac{S_O S_P}{\frac{1}{n} \sum{(P_i - O_i)^2}}</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>P</mi><mi>B</mi><mo>=</mo><mn>100</mn><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>O</mi></msub><mo>−</mo><msub><mi>S</mi><mi>P</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mi>i</mi></msub><mo>−</mo><msub><mi>O</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">PPB = 100 \frac{(S_O - S_P)^2}{\frac{1}{n} \sum{(P_i - O_i)^2}}</annotation></semantics></math></td>
 </tr>
 <tr class="odd">
 <td align="left">21</td>
@@ -356,7 +357,7 @@ units than the variable of interest. Very sensitive to outliers</td>
 <td align="left">Root Mean Standard Deviation Ratio</td>
 <td align="left">RMSE normalized by the standard deviation of
 observations. Moriasi et al. (2007)</td>
-<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>S</mi><mi>R</mi><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mi>i</mi></msub><mo>−</mo><msub><mi>O</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mrow><annotation encoding="application/x-tex">RSR = \frac{1}{n} \sum{(P_i - O_i)^2}</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>S</mi><mi>R</mi><mo>=</mo><mfrac><mrow><mi>R</mi><mi>M</mi><mi>S</mi><mi>E</mi></mrow><mrow><mi>S</mi><mi>T</mi><mi>D</mi><mi>E</mi><msub><mi>V</mi><mrow><mi>o</mi><mi>b</mi><mi>s</mi></mrow></msub></mrow></mfrac><mo>=</mo><mfrac><msqrt><mrow><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><msub><mi>P</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mrow></msqrt><msqrt><mrow><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><mover><mi>O</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">RSR = \frac{RMSE}{STDEV_{obs}} = \frac{\sqrt{\sum{(O_i - P_i)^2}}}{\sqrt{\sum{(O_i - \bar{O})^2}}}</annotation></semantics></math></td>
 </tr>
 <tr class="odd">
 <td align="left">25</td>
@@ -426,10 +427,10 @@ and Salam (2000)</td>
 <tr class="odd">
 <td align="left">33</td>
 <td align="left"><code>SDSD</code></td>
-<td align="left">Product of Standard Deviations</td>
+<td align="left">Squared Difference between Standard Deviations</td>
 <td align="left">Proportional bias component, MSE decomposition.
 Kobayashi and Salam (2000)</td>
-<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>D</mi><mi>S</mi><mi>D</mi><mo>=</mo><msub><mi>S</mi><mi>O</mi></msub><msub><mi>S</mi><mi>P</mi></msub></mrow><annotation encoding="application/x-tex">SDSD = S_O S_P</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>D</mi><mi>S</mi><mi>D</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>O</mi></msub><mo>−</mo><msub><mi>S</mi><mi>P</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">SDSD = (S_O - S_P)^2</annotation></semantics></math></td>
 </tr>
 <tr class="even">
 <td align="left">34</td>
@@ -447,7 +448,7 @@ and Salam (2000)</td>
 squares related to the random error (unsystematic error or variance)
 following the sum of squares decomposition suggested by Smith and Rose
 (1995) also known as Theil’s partial inequalities</td>
-<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mi>e</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>S</mi><mi>O</mi></msub><msub><mi>S</mi><mi>P</mi></msub></mrow><mrow><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><msub><mi>P</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">Ue = \frac{2n(1-r)S_O S_P}{\sum{(O_i-P_i)^2}}</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mi>e</mi><mo>=</mo><mn>100</mn><mfrac><mrow><mn>2</mn><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>S</mi><mi>O</mi></msub><msub><mi>S</mi><mi>P</mi></msub></mrow><mrow><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><msub><mi>P</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">Ue = 100 \frac{2n(1-r)S_O S_P}{\sum{(O_i-P_i)^2}}</annotation></semantics></math></td>
 </tr>
 <tr class="even">
 <td align="left">36</td>
@@ -457,7 +458,7 @@ following the sum of squares decomposition suggested by Smith and Rose
 squares related to the lack of consistency (proportional bias) following
 the sum of squares decomposition suggested by Smith and Rose (1995) also
 known as Theil’s partial inequalities</td>
-<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mi>c</mi><mo>=</mo><mfrac><mrow><mi>n</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>O</mi></msub><mo>−</mo><msub><mi>S</mi><mi>P</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mrow><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><msub><mi>P</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">Uc = \frac{n(S_O-S_P)^2}{\sum{(O_i-P_i)^2}}</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mi>c</mi><mo>=</mo><mn>100</mn><mfrac><mrow><mi>n</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>O</mi></msub><mo>−</mo><msub><mi>S</mi><mi>P</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mrow><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><msub><mi>P</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">Uc = 100 \frac{n(S_O-S_P)^2}{\sum{(O_i-P_i)^2}}</annotation></semantics></math></td>
 </tr>
 <tr class="odd">
 <td align="left">37</td>
@@ -467,7 +468,7 @@ known as Theil’s partial inequalities</td>
 squares related to the mean bias following the sum of squares
 decomposition suggested by Smith and Rose (1995) also known as Theil’s
 partial inequalities</td>
-<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mi>b</mi><mo>=</mo><mfrac><mrow><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>O</mi><mo accent="true">‾</mo></mover><mo>−</mo><mover><mi>P</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mrow><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><msub><mi>P</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">Ub = \frac{n(\bar{O}-\bar{P})^2}{\sum{(O_i-P_i)^2}}</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mi>b</mi><mo>=</mo><mn>100</mn><mfrac><mrow><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>O</mi><mo accent="true">‾</mo></mover><mo>−</mo><mover><mi>P</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mrow><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><msub><mi>P</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">Ub = 100 \frac{n(\bar{O}-\bar{P})^2}{\sum{(O_i-P_i)^2}}</annotation></semantics></math></td>
 </tr>
 <tr class="even">
 <td align="left">38</td>
@@ -492,7 +493,7 @@ residuals instead of squared residuals. Legates and McCabe (1999)</td>
 <td align="left">Compared to the NSE, the Erel is suggested as more
 sensitive to systematic over- or under-predictions. Krause et
 al. (2005)</td>
-<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>r</mi><mi>e</mi><mi>l</mi><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><mfrac><mrow><msub><mi>P</mi><mi>i</mi></msub><mo>−</mo><msub><mi>O</mi><mi>i</mi></msub></mrow><mrow><mi>O</mi><mi>i</mi></mrow></mfrac><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mrow><mrow><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><mfrac><mrow><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><mover><mi>O</mi><mo accent="true">‾</mo></mover></mrow><mrow><mi>O</mi><mi>i</mi></mrow></mfrac><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">Erel = 1- \frac{\sum{(\frac{P_i - O_i}{Oi})^2}}{\sum{(\frac{O_i - \bar{O}}{Oi})^2}}</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>r</mi><mi>e</mi><mi>l</mi><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><mfrac><mrow><msub><mi>P</mi><mi>i</mi></msub><mo>−</mo><msub><mi>O</mi><mi>i</mi></msub></mrow><msub><mi>O</mi><mi>i</mi></msub></mfrac><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mrow><mrow><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><mfrac><mrow><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><mover><mi>O</mi><mo accent="true">‾</mo></mover></mrow><mover><mi>O</mi><mo accent="true">‾</mo></mover></mfrac><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">Erel = 1- \frac{\sum{(\frac{P_i - O_i}{O_i})^2}}{\sum{(\frac{O_i - \bar{O}}{\bar{O}})^2}}</annotation></semantics></math></td>
 </tr>
 <tr class="odd">
 <td align="left">41</td>
@@ -500,7 +501,7 @@ al. (2005)</td>
 <td align="left">Kling-Gupta Model Efficiency</td>
 <td align="left">Model efficiency with accuracy, precision, and
 consistency components. Kling et al. (2012)</td>
-<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>G</mi><mi>E</mi><mo>=</mo><mn>1</mn><mo>−</mo><msqrt><mrow><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mfrac><msub><mi>S</mi><mi>P</mi></msub><msub><mi>S</mi><mi>O</mi></msub></mfrac><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mfrac><mover><mi>P</mi><mo accent="true">‾</mo></mover><mover><mi>O</mi><mo accent="true">‾</mo></mover></mfrac><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">KGE = 1- \sqrt{(r-1)^2+ (\frac{S_P}{S_O}-1)^2+(\frac{\bar{P}}{\bar{O}}-1)^2}</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>G</mi><mi>E</mi><mo>=</mo><mn>1</mn><mo>−</mo><msqrt><mrow><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mfrac><mrow><msub><mi>S</mi><mi>P</mi></msub><mi>/</mi><mover><mi>P</mi><mo accent="true">‾</mo></mover></mrow><mrow><msub><mi>S</mi><mi>O</mi></msub><mi>/</mi><mover><mi>O</mi><mo accent="true">‾</mo></mover></mrow></mfrac><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mfrac><mover><mi>P</mi><mo accent="true">‾</mo></mover><mover><mi>O</mi><mo accent="true">‾</mo></mover></mfrac><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">KGE = 1- \sqrt{(r-1)^2+ (\frac{S_P / \bar{P}}{S_O / \bar{O}}-1)^2+(\frac{\bar{P}}{\bar{O}}-1)^2}</annotation></semantics></math></td>
 </tr>
 <tr class="even">
 <td align="left">42</td>
@@ -509,7 +510,7 @@ consistency components. Kling et al. (2012)</td>
 <td align="left">Measures accuracy and precision using squared
 residuals. Dimensionless (normalized). Bounded [0;1]. Asymmetric
 Willmott (1981)</td>
-<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><msub><mi>P</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mrow><mrow><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><mover><mi>P</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="prefix">|</mo><mi>+</mi><mo stretchy="false" form="prefix">|</mo><msub><mi>P</mi><mi>i</mi></msub><mo>−</mo><mover><mi>O</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="prefix">|</mo></mrow><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">d = 1- \frac{\sum{(O_i - P_i)^2}}{\sum{(|O_i - \bar{P}| + |P_i - \bar{O}|})^2}</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><msub><mi>P</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mrow><mrow><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>P</mi><mi>i</mi></msub><mo>−</mo><mover><mi>O</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="prefix">|</mo><mi>+</mi><mo stretchy="false" form="prefix">|</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><mover><mi>O</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="prefix">|</mo><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">d = 1- \frac{\sum{(O_i - P_i)^2}}{\sum{(|P_i - \bar{O}| + |O_i - \bar{O}|)^2}}</annotation></semantics></math></td>
 </tr>
 <tr class="odd">
 <td align="left">43</td>
@@ -525,9 +526,13 @@ Willmott et al. (1985)</td>
 <td align="left"><code>d1r</code></td>
 <td align="left">Refined Index of Agreement</td>
 <td align="left">Refines d1 by a modification on the denominator
-(potential error) to normalize absolute error. Willmott et
-al. (2012)</td>
-<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mn>1</mn><mi>r</mi><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mo>∑</mo><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><msub><mi>P</mi><mi>i</mi></msub></mrow><mo stretchy="false" form="prefix">|</mo></mrow><mrow><mn>2</mn><mo>∑</mo><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><mover><mi>O</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="prefix">|</mo></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">d1r = 1- \frac{\sum{|O_i - P_i}|}{2\sum{|O_i - \bar{O}|}}</annotation></semantics></math></td>
+(potential error) to normalize absolute error. Dimensionless
+(normalized). Bounded [-1;1]. Asymmetric. Willmott et al. (2012)</td>
+<td align="left">
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mn>1</mn><mi>r</mi><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mo>∑</mo><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>P</mi><mi>i</mi></msub><mo>−</mo><msub><mi>O</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow></mrow><mrow><mn>2</mn><mo>∑</mo><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><mover><mi>O</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="prefix">|</mo></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">d1r = 1- \frac{\sum{|P_i - O_i|}}{2\sum{|O_i - \bar{O}|}}</annotation></semantics></math>,
+when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>P</mi><mi>i</mi></msub><mo>−</mo><msub><mi>O</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow><mo>≤</mo><mn>2</mn><mo>∑</mo><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><mover><mi>O</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="prefix">|</mo></mrow></mrow><annotation encoding="application/x-tex">\sum{|P_i - O_i|} \leq 2\sum{|O_i - \bar{O}|}</annotation></semantics></math><br> otherwise <br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mn>1</mn><mi>r</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mo>∑</mo><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><mover><mi>O</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="prefix">|</mo></mrow></mrow><mrow><mo>∑</mo><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>P</mi><mi>i</mi></msub><mo>−</mo><msub><mi>O</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow></mrow></mfrac><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d1r = \frac{2\sum{|O_i - \bar{O}|}}{\sum{|P_i - O_i|}} - 1</annotation></semantics></math>
+</td>
 </tr>
 <tr class="odd">
 <td align="left">45</td>
@@ -537,7 +542,7 @@ al. (2012)</td>
 agreement). Dimensionless (normalized). Bounded [0;1]. Symmetric.
 Robinson (1957; 1959)</td>
 <td align="left">
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>A</mi><mi>C</mi><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><msub><mi>Z</mi><mi>i</mi></msub></mrow><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mi>i</mi></msub><mo>−</mo><msub><mi>Z</mi><mi>i</mi></msub></mrow><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mrow><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><mover><mi>Z</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mi>i</mi></msub><mo>−</mo><mover><mi>Z</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">RAC = 1- \frac{\sum{(O_i - Z_i})^2 + \sum{(P_i - Z_i})^2}{\sum{(O_i - \bar{Z})^2 + \sum{(P_i - \bar{Z})^2} } }</annotation></semantics></math><br> where <br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mi>i</mi><mo>=</mo><mfrac><mrow><msub><mi>O</mi><mi>i</mi></msub><mo>+</mo><msub><mi>P</mi><mi>i</mi></msub></mrow><mn>2</mn></mfrac><mo>;</mo><mover><mi>Z</mi><mo accent="true">‾</mo></mover><mo>=</mo><mover><mi>O</mi><mo accent="true">‾</mo></mover><mo>+</mo><mover><mi>P</mi><mo accent="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">Zi = \frac{O_i + P_i}{2}; \bar{Z} = \bar{O} + \bar{P}</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>A</mi><mi>C</mi><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><msub><mi>Z</mi><mi>i</mi></msub></mrow><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mi>i</mi></msub><mo>−</mo><msub><mi>Z</mi><mi>i</mi></msub></mrow><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mrow><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><mover><mi>Z</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mi>i</mi></msub><mo>−</mo><mover><mi>Z</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">RAC = 1- \frac{\sum{(O_i - Z_i})^2 + \sum{(P_i - Z_i})^2}{\sum{(O_i - \bar{Z})^2 + \sum{(P_i - \bar{Z})^2} } }</annotation></semantics></math><br> where <br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>O</mi><mi>i</mi></msub><mo>+</mo><msub><mi>P</mi><mi>i</mi></msub></mrow><mn>2</mn></mfrac><mo>;</mo><mover><mi>Z</mi><mo accent="true">‾</mo></mover><mo>=</mo><mfrac><mrow><mover><mi>O</mi><mo accent="true">‾</mo></mover><mo>+</mo><mover><mi>P</mi><mo accent="true">‾</mo></mover></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">Z_i = \frac{O_i + P_i}{2}; \bar{Z} = \frac{\bar{O} + \bar{P}}{2}</annotation></semantics></math>
 </td>
 </tr>
 <tr class="even">
@@ -555,9 +560,10 @@ agreement). Dimensionless (normalized). Positively bounded
 <td align="left">Duveiller’s Lambda Coefficient</td>
 <td align="left">
 <code>lambda</code> measures both accuracy and
-precision. Dimensionless (normalized). Bounded [-1;1]. Symmetric.
-Equivalent to CCC when <code>r</code> is greater or equal to 0.
-Duveiller et al. (2016)</td>
+precision. Dimensionless (normalized). Bounded [0;1]. Symmetric.
+Equivalent to CCC when <code>r</code> is greater or equal to 0, and 0
+when <code>r</code> is negative. Duveiller et al. (2016), following the
+corrected equation (Duveiller et al., 2022)</td>
 <td align="left">
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>∑</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><msub><mi>P</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mrow><msubsup><mi>S</mi><mi>P</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>S</mi><mi>O</mi><mn>2</mn></msubsup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mover><mi>O</mi><mo accent="true">‾</mo></mover><mo>−</mo><mover><mi>P</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><msup><mi>n</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>k</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\lambda = 1 - \frac{\frac{1}{n}\sum(O_i-P_i)^2}{S^2_P+S^2_O+(\bar{O}-\bar{P})^2+ n^{-1}k}</annotation></semantics></math><br> where <br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>0</mn><mspace width="0.167em"></mspace><mspace width="0.167em"></mspace><mi>i</mi><mi>f</mi><mspace width="0.167em"></mspace><mspace width="0.167em"></mspace><mi>r</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k = 0\,\, if\,\, r \geq{0}</annotation></semantics></math>,
 <br> otherwise <br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">|</mo><mo>∑</mo><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><mover><mi>O</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mi>i</mi></msub><mo>−</mo><mover><mi>P</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">k = 2|\sum[(O_i-\bar{O})(P_i-\bar{P})]|</annotation></semantics></math>
@@ -615,7 +621,20 @@ a naive forecast (error with respect to previous historical
 observation). MASE &lt;1 indicates that the model performs better than
 naive forecast, and MASE &gt; 1 indicates a bad performance of the
 predictions. See Hyndman &amp; Koehler (2006)</td>
-<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>A</mi><mi>S</mi><mi>E</mi><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mo stretchy="false" form="prefix">(</mo><mfrac><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><msub><mi>P</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow><mrow><mfrac><mn>1</mn><mrow><mi>T</mi><mo>−</mo><mn>1</mn></mrow></mfrac><msubsup><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>2</mn></mrow><mi>T</mi></msubsup><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">|</mo><msub><mi>O</mi><mi>t</mi></msub><mo>−</mo><msub><mi>O</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">|</mo></mrow></mfrac><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">MASE = \frac{1}{n}(\frac{|O_i-P_i|}{ \frac{1}{T-1} \sum^T_{t=2}~|O_t - O_{t-1}| })</annotation></semantics></math></td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>A</mi><mi>S</mi><mi>E</mi><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><mo stretchy="false" form="prefix">(</mo><mfrac><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><msub><mi>P</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow><mrow><mfrac><mn>1</mn><mrow><mi>T</mi><mo>−</mo><mn>1</mn></mrow></mfrac><msubsup><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>2</mn></mrow><mi>T</mi></msubsup><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">|</mo><msub><mi>O</mi><mi>t</mi></msub><mo>−</mo><msub><mi>O</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">|</mo></mrow></mfrac><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">MASE = \frac{1}{n} \sum^n_{i=1}(\frac{|O_i-P_i|}{ \frac{1}{T-1} \sum^T_{t=2}~|O_t - O_{t-1}| })</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td align="left">51</td>
+<td align="left"><code>R2_ss</code></td>
+<td align="left">Coefficient of determination based on sums of squares
+(a.k.a. traditional R2)</td>
+<td align="left">One minus the ratio between the residual and the total
+sum of squares. Alexander et al. (2015). Unlike <code>R2</code> (squared
+correlation), it also penalizes lack of accuracy. Positively bounded
+[-infinity;1]. Mathematically equivalent to <code>NSE</code>, and to 1 -
+<code>RSE</code>
+</td>
+<td align="left"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><msub><mn>2</mn><mrow><mi>s</mi><mi>s</mi></mrow></msub><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><msub><mi>P</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mrow><mrow><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><mover><mi>O</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">R2_{ss} = 1 - \frac{\sum{(O_i - P_i)^2}}{\sum{(O_i - \bar{O})^2}}</annotation></semantics></math></td>
 </tr>
 </tbody>
 </table>
@@ -630,7 +649,8 @@ agreement in continuous predicted-observed datasets. <em>Agric. Syst.
 192, 103194.</em> <br></p></li>
 <li><p>Duveiller et al. (2016). Revisiting the concept of a symmetric
 index of agreement for continuous datasets. <em>Sci. Rep. 6, 1-14.</em>
-<br></p></li>
+. Corrected in: Duveiller et al. (2022). Author Correction. <em>Sci.
+Rep. 12, 20138.</em> <br></p></li>
 <li><p>Gupta et al. (1999). Status of automatic calibration for
 hydrologic models: Comparison with multilevel expert calibration. <em>J.
 Hydrologic Eng. 4(2): 135-143.</em> <br></p></li>
@@ -694,7 +714,11 @@ Turnbaugh, P., Lander, R., Mitzenmacher, M., and Sabeti, P. (2011).
 Detecting novel associations in large datasets. <em>Science 334,
 6062</em>. </p></li>
 <li><p>Hyndman, R.J., Koehler, A.B. (2006). Another look at measures of
-forecast accuracy. <em>Int. J. Forecast</em> <br></p></li>
+forecast accuracy. <em>Int. J. Forecast. 22(4), 679-688.</em>
+<br></p></li>
+<li><p>Alexander et al. (2015). Beware of R2: Simple, unambiguous
+assessment of the prediction accuracy of QSAR and QSPR models. <em>J.
+Chem. Inf. Model. 55(7), 1316-1322.</em> <br></p></li>
 </ol>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

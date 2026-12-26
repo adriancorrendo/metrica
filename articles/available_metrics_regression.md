@@ -7,16 +7,16 @@ The **metrica** package compiles +80 functions to assess regression
 from multiple perspectives.  
 
 For regression models, it includes 4 plotting functions (scatter, tiles,
-density, & Bland-Altman plots), and 48 prediction performance scores
+density, & Bland-Altman plots), and 51 prediction performance scores
 including error metrics (MBE, MAE, RAE, RMAE, MAPE, SMAPE, MSE, RMSE,
-RRMSE, RSR, PBE, iqRMSE), error decomposition (MLA, MLP, PLA, PLP, PAB,
-PPB, SB, SDSD, LCS, Ub, Uc, Ue), model efficiency (NSE, E1, Erel, KGE),
-indices of agreement (d, d1, d1r, RAC, AC, lambda), goodness of fit (r,
-R2, RSS, TSS, RSE), adjusted correlation coefficients (CCC, Xa, distance
-correlation-dcorr-, maximal information coefficient -MIC-), variability
-(uSD, var_u), and symmetric regression coefficients (B0_sma, B1_sma).
-Specifically for time-series predictions, `metrica` also includes the
-Mean Absolute Scaled Error (MASE).  
+RRMSE, RSR, PBE, iqRMSE), error decomposition (MLA, MLP, RMLA, RMLP,
+PLA, PLP, PAB, PPB, SB, SDSD, LCS, Ub, Uc, Ue), model efficiency (NSE,
+E1, Erel, KGE), indices of agreement (d, d1, d1r, RAC, AC, lambda),
+goodness of fit (r, R2, R2_ss, RSS, TSS, RSE), adjusted correlation
+coefficients (CCC, Xa, distance correlation-dcorr-, maximal information
+coefficient -MIC-), variability (uSD, var_u), and symmetric regression
+coefficients (B0_sma, B1_sma). Specifically for time-series predictions,
+`metrica` also includes the Mean Absolute Scaled Error (MASE).  
 
 For supervised models, always keep in mind the concept of
 “cross-validation” since predicted values should ideally come from
@@ -52,7 +52,9 @@ linear regression describing the bivariate scatter (SMA).
     192, 103194.*  
 
 2.  Duveiller et al. (2016). Revisiting the concept of a symmetric index
-    of agreement for continuous datasets. *Sci. Rep. 6, 1-14.*  
+    of agreement for continuous datasets. *Sci. Rep. 6, 1-14.* .
+    Corrected in: Duveiller et al. (2022). Author Correction. *Sci.
+    Rep. 12, 20138.*  
 
 3.  Gupta et al. (1999). Status of automatic calibration for hydrologic
     models: Comparison with multilevel expert calibration. *J.
@@ -134,4 +136,8 @@ linear regression describing the bivariate scatter (SMA).
     Detecting novel associations in large datasets. *Science 334, 6062*.
 
 26. Hyndman, R.J., Koehler, A.B. (2006). Another look at measures of
-    forecast accuracy. *Int. J. Forecast*  
+    forecast accuracy. *Int. J. Forecast. 22(4), 679-688.*  
+
+27. Alexander et al. (2015). Beware of R2: Simple, unambiguous
+    assessment of the prediction accuracy of QSAR and QSPR models. *J.
+    Chem. Inf. Model. 55(7), 1316-1322.*  

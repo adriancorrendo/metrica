@@ -15,7 +15,11 @@ RMLP(data = NULL, obs, pred, tidy = FALSE, na.rm = TRUE)
 - data:
 
   (Optional) argument to call an existing data frame containing the
-  data.
+  data. Leave it out inside
+  [`dplyr::summarise()`](https://dplyr.tidyverse.org/reference/summarise.html)
+  or
+  [`dplyr::reframe()`](https://dplyr.tidyverse.org/reference/reframe.html)
+  to evaluate each group separately.
 
 - obs:
 
@@ -67,7 +71,7 @@ X <- rnorm(n = 100, mean = 0, sd = 10)
 Y <- X + rnorm(n=100, mean = 0, sd = 3)
 RMLP(obs = X, pred = Y)
 #> $RMLP
-#> [1] 7.978492
+#> [1] 2.824622
 #> 
 # }
 ```

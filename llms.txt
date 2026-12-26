@@ -1,7 +1,5 @@
 # metrica: Prediction performance metrics.
 
-[![AppVeyor build
-status](https://ci.appveyor.com/api/projects/status/github/adriancorrendo/metrica?branch=master&svg=true)](https://ci.appveyor.com/project/adriancorrendo/metrica)
 [![R-CMD-check](https://github.com/adriancorrendo/metrica/workflows/R-CMD-check/badge.svg)](https://github.com/adriancorrendo/metrica/actions)
 [![codecov](https://codecov.io/gh/adriancorrendo/metrica/branch/master/graph/badge.svg?token=CfK5NhXzYn)](https://app.codecov.io/gh/adriancorrendo/metrica)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.6474101.svg)](https://doi.org/10.5281/zenodo.6474101)
@@ -10,7 +8,7 @@ status](https://ci.appveyor.com/api/projects/status/github/adriancorrendo/metric
 
 ## Introduction 
 
-![](reference/figures/metrica_logo.png)  
+![metrica logo](reference/figures/metrica_logo.png)  
 `metrica` is a compilation of more than 80 functions designed to
 quantitatively and visually evaluate the prediction performance of
 regression (continuous variables) and classification (categorical
@@ -58,16 +56,16 @@ Cheatsheet](https://adriancorrendo.github.io/metrica/articles/Cheatsheet.html)
 ## Functions 
 
 For regression models, it includes 4 plotting functions (scatter, tiles,
-density, & Bland-Altman plots), and 48 prediction performance scores
+density, & Bland-Altman plots), and 51 prediction performance scores
 including error metrics (MBE, MAE, RAE, RMAE, MAPE, SMAPE, MSE, RMSE,
-RRMSE, RSR, PBE, iqRMSE), error decomposition (MLA, MLP, PLA, PLP, PAB,
-PPB, SB, SDSD, LCS, Ub, Uc, Ue), model efficiency (NSE, E1, Erel, KGE),
-indices of agreement (d, d1, d1r, RAC, AC, lambda), goodness of fit (r,
-R2, RSS, TSS, RSE), adjusted correlation coefficients (CCC, Xa, distance
-correlation-dcorr-, maximal information coefficient -MIC-), variability
-(uSD, var_u), and symmetric regression coefficients (B0_sma, B1_sma).
-Specifically for time-series predictions, `metrica` also includes the
-Mean Absolute Scaled Error (MASE).  
+RRMSE, RSR, PBE, iqRMSE), error decomposition (MLA, MLP, RMLA, RMLP,
+PLA, PLP, PAB, PPB, SB, SDSD, LCS, Ub, Uc, Ue), model efficiency (NSE,
+E1, Erel, KGE), indices of agreement (d, d1, d1r, RAC, AC, lambda),
+goodness of fit (r, R2, R2_ss, RSS, TSS, RSE), adjusted correlation
+coefficients (CCC, Xa, distance correlation-dcorr-, maximal information
+coefficient -MIC-), variability (uSD, var_u), and symmetric regression
+coefficients (B0_sma, B1_sma). Specifically for time-series predictions,
+`metrica` also includes the Mean Absolute Scaled Error (MASE).  
 
 For classification (binomial and multinomial) tasks, it includes a
 function to visualize the confusion matrix using ggplot2, and 27
@@ -82,8 +80,8 @@ value (npv), positive and negative likelihood ratios (posLr, negLr),
 diagnostic odds ratio (dor), prevalence (preval), prevalence threshold
 (preval_t), critical success index (csi, a.k.a. threat score or Jaccard
 Index -jaccardindex-), false positive rate (FPR), false negative rate
-(FNR), false detection rate (FDR), false omission rate (FOR), and area
-under the ROC curve (AUC_roc).  
+(FNR), false detection rate (FDR), false omission rate (FOR), area under
+the ROC curve (AUC_roc), and the P4-metric (p4).  
 
 `metrica` also offers a function () that allows users to run all
 prediction performance scores at once. The user just needs to specify
@@ -332,7 +330,7 @@ metrica::MBE(data = example.data, obs = measured, pred = simulated)
 # c. Estimate index of agreement (d)
 metrica::d(data = example.data, obs = measured, pred = simulated)
 #> $d
-#> [1] 0.8191397
+#> [1] 0.8186664
 
 # e. Estimate SMA regression intercept (B0)
 metrica::B0_sma(data = example.data, obs = measured, pred = simulated, tidy = TRUE)
@@ -379,16 +377,16 @@ metrics.sum.wide <- metrics.sum %>%
                       values_from = "Score")
 
 metrics.sum.wide
-#> # A tibble: 1 × 45
+#> # A tibble: 1 × 46
 #>      B0    B1     r    R2    Xa   CCC   MAE  RMAE  MAPE SMAPE   RAE   RSE   MBE
 #>   <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl>
 #> 1  1.13 0.929 0.672 0.451 0.996 0.669  3.06 0.163  16.8  16.8 0.764 0.616 0.207
-#> # ℹ 32 more variables: PBE <dbl>, PAB <dbl>, PPB <dbl>, MSE <dbl>, RMSE <dbl>,
+#> # ℹ 33 more variables: PBE <dbl>, PAB <dbl>, PPB <dbl>, MSE <dbl>, RMSE <dbl>,
 #> #   RRMSE <dbl>, RSR <dbl>, iqRMSE <dbl>, MLA <dbl>, MLP <dbl>, RMLA <dbl>,
 #> #   RMLP <dbl>, SB <dbl>, SDSD <dbl>, LCS <dbl>, PLA <dbl>, PLP <dbl>,
 #> #   Ue <dbl>, Uc <dbl>, Ub <dbl>, NSE <dbl>, E1 <dbl>, Erel <dbl>, KGE <dbl>,
 #> #   d <dbl>, d1 <dbl>, d1r <dbl>, RAC <dbl>, AC <dbl>, lambda <dbl>,
-#> #   dcorr <dbl>, MIC <dbl>
+#> #   dcorr <dbl>, MIC <dbl>, R2_ss <dbl>
 ```
 
 ### 3.1.3. Run multiple datasets at once
@@ -426,10 +424,10 @@ head(multiple.sum)
 #> # A tibble: 4 × 3
 #>   id       data               performance  
 #>   <chr>    <list>             <list>       
-#> 1 wheat    <tibble [137 × 2]> <df [45 × 2]>
-#> 2 barley   <tibble [69 × 2]>  <df [45 × 2]>
-#> 3 sorghum  <tibble [36 × 2]>  <df [45 × 2]>
-#> 4 chickpea <tibble [39 × 2]>  <df [45 × 2]>
+#> 1 wheat    <tibble [137 × 2]> <df [46 × 2]>
+#> 2 barley   <tibble [69 × 2]>  <df [46 × 2]>
+#> 3 sorghum  <tibble [36 × 2]>  <df [46 × 2]>
+#> 4 chickpea <tibble [39 × 2]>  <df [46 × 2]>
 ```
 
 ### 3.1.3.2. Non-nested data 
@@ -438,12 +436,12 @@ head(multiple.sum)
 
 non_nested_summary <- nested.examples %>% unnest(cols = "data") %>% 
   group_by(id) %>% 
-  summarise(metrics_summary(obs = obs, pred = pred, type = "regression")) %>% 
+  # Do not specify `data` here, so each group is evaluated separately
+  dplyr::reframe(metrics_summary(obs = obs, pred = pred, type = "regression")) %>% 
   dplyr::arrange(Metric)
 
 head(non_nested_summary)
 #> # A tibble: 6 × 3
-#> # Groups:   id [4]
 #>   id       Metric    Score
 #>   <chr>    <chr>     <dbl>
 #> 1 barley   AC       0.253 
@@ -574,7 +572,7 @@ binomial_case %>% fscore(data = ., obs = labels, pred = predictions, tidy=TRUE)
 #> 1 0.5794393
 binomial_case %>% agf(data = ., obs = labels, pred = predictions, tidy=TRUE)
 #>         agf
-#> 1 0.5462663
+#> 1 0.5371528
 binomial_case %>% gmean(data = ., obs = labels, pred = predictions, tidy=TRUE)
 #>       gmean
 #> 1 0.5482755
@@ -607,7 +605,7 @@ binomial_case %>% metrics_summary(data = ., obs = labels, pred = predictions, ty
 #> 5  specificity 0.53333333
 #> 6       balacc 0.54848485
 #> 7       fscore 0.57943925
-#> 8          agf 0.54626632
+#> 8          agf 0.53715280
 #> 9        gmean 0.54827553
 #> 10        khat 0.09638554
 #> 11         mcc 0.09656091
@@ -624,29 +622,26 @@ binomial_case %>% metrics_summary(data = ., obs = labels, pred = predictions, ty
 #> 22         FDR 0.40384615
 #> 23         FOR 0.50000000
 #> 24      preval 0.55000000
-#> 25    preval_t 0.49309260
+#> 25    preval_t 0.47641825
 #> 26     AUC_roc 0.54848485
 #> 27          p4 0.54595487
 
 # Multinomial
 multinomial_case %>% metrics_summary(data = ., obs = labels, pred = predictions, type = "classification")
-#> Warning in metrica::fscore(data = ~., obs = ~labels, pred = ~predictions, : For
+#> Warning in metrica::fscore(data = ~NULL, obs = ~structure(c(1L, 3L, 2L, : For
 #> multiclass cases, the fscore should be estimated at a class level. Please,
 #> consider using `atom = TRUE`
-#> Warning in metrica::agf(data = ~., obs = ~labels, pred = ~predictions,
-#> pos_level = pos_level): For multiclass cases, the agf should be estimated at a
-#> class level. Please, consider using `atom = TRUE`
-#> Warning in metrica::fmi(data = ~., obs = ~labels, pred = ~predictions,
-#> pos_level = pos_level): The Fowlkes-Mallows Index is not available for
-#> multiclass cases. The result has been recorded as NaN.
-#> Warning in metrica::preval(data = ~., obs = ~labels, pred = ~predictions, : For
+#> Warning in metrica::agf(data = ~NULL, obs = ~structure(c(1L, 3L, 2L, 3L, : For
+#> multiclass cases, the agf should be estimated at a class level. Please,
+#> consider using `atom = TRUE`
+#> Warning in metrica::fmi(data = ~NULL, obs = ~structure(c(1L, 3L, 2L, 3L, : The
+#> Fowlkes-Mallows Index is not available for multiclass cases. The result has
+#> been recorded as NaN.
+#> Warning in metrica::preval(data = ~NULL, obs = ~structure(c(1L, 3L, 2L, : For
 #> multiclass cases, prevalence should be estimated at a class level. A NaN has
 #> been recorded as the result. Please, use `atom = TRUE`
-#> Warning in metrica::preval_t(data = ~., obs = ~labels, pred = ~predictions, : For multiclass cases, prevalence threshold should be estimated at a class level. 
+#> Warning in metrica::preval_t(data = ~NULL, obs = ~structure(c(1L, 3L, 2L, : For multiclass cases, prevalence threshold should be estimated at a class level. 
 #>       A NaN has been recorded as the result. Please, use `atom = TRUE`.
-#> Warning in metrica::p4(data = ~., obs = ~labels, pred = ~predictions, pos_level
-#> = pos_level): Sorry, the p4 metric has not been generalized for multinomial
-#> cases. A NaN has been recorded as the result
 #>         Metric       Score
 #> 1     accuracy  0.32000000
 #> 2   error_rate  0.68000000
@@ -655,13 +650,13 @@ multinomial_case %>% metrics_summary(data = ., obs = labels, pred = predictions,
 #> 5  specificity  0.66031031
 #> 6       balacc  0.49030504
 #> 7       fscore  0.32024709
-#> 8          agf  0.45982261
+#> 8          agf  0.45986798
 #> 9        gmean  0.45988829
 #> 10        khat -0.01918465
 #> 11         mcc -0.01926552
 #> 12         fmi         NaN
 #> 13         bmi -0.01938991
-#> 14         csi  0.13793860
+#> 14         csi  0.18989678
 #> 15      deltap -0.01951385
 #> 16       posLr  0.94291874
 #> 17       negLr  1.02936485
@@ -674,7 +669,7 @@ multinomial_case %>% metrics_summary(data = ., obs = labels, pred = predictions,
 #> 24      preval         NaN
 #> 25    preval_t         NaN
 #> 26     AUC_roc  0.49030504
-#> 27          p4         NaN
+#> 27          p4  0.42849160
 
 # Get a selected list at once with metrics_summary()
 selected_class_metrics <- c("accuracy", "recall", "fscore")
@@ -690,23 +685,20 @@ binomial_case %>% metrics_summary(data = ., obs = labels, pred = predictions, ty
 # Multiclass
 multinomial_case %>% metrics_summary(data = ., obs = labels, pred = predictions, type = "classification",
                                   metrics_list = selected_class_metrics)
-#> Warning in metrica::fscore(data = ~., obs = ~labels, pred = ~predictions, : For
+#> Warning in metrica::fscore(data = ~NULL, obs = ~structure(c(1L, 3L, 2L, : For
 #> multiclass cases, the fscore should be estimated at a class level. Please,
 #> consider using `atom = TRUE`
-#> Warning in metrica::agf(data = ~., obs = ~labels, pred = ~predictions,
-#> pos_level = pos_level): For multiclass cases, the agf should be estimated at a
-#> class level. Please, consider using `atom = TRUE`
-#> Warning in metrica::fmi(data = ~., obs = ~labels, pred = ~predictions,
-#> pos_level = pos_level): The Fowlkes-Mallows Index is not available for
-#> multiclass cases. The result has been recorded as NaN.
-#> Warning in metrica::preval(data = ~., obs = ~labels, pred = ~predictions, : For
+#> Warning in metrica::agf(data = ~NULL, obs = ~structure(c(1L, 3L, 2L, 3L, : For
+#> multiclass cases, the agf should be estimated at a class level. Please,
+#> consider using `atom = TRUE`
+#> Warning in metrica::fmi(data = ~NULL, obs = ~structure(c(1L, 3L, 2L, 3L, : The
+#> Fowlkes-Mallows Index is not available for multiclass cases. The result has
+#> been recorded as NaN.
+#> Warning in metrica::preval(data = ~NULL, obs = ~structure(c(1L, 3L, 2L, : For
 #> multiclass cases, prevalence should be estimated at a class level. A NaN has
 #> been recorded as the result. Please, use `atom = TRUE`
-#> Warning in metrica::preval_t(data = ~., obs = ~labels, pred = ~predictions, : For multiclass cases, prevalence threshold should be estimated at a class level. 
+#> Warning in metrica::preval_t(data = ~NULL, obs = ~structure(c(1L, 3L, 2L, : For multiclass cases, prevalence threshold should be estimated at a class level. 
 #>       A NaN has been recorded as the result. Please, use `atom = TRUE`.
-#> Warning in metrica::p4(data = ~., obs = ~labels, pred = ~predictions, pos_level
-#> = pos_level): Sorry, the p4 metric has not been generalized for multinomial
-#> cases. A NaN has been recorded as the result
 #>     Metric     Score
 #> 1 accuracy 0.3200000
 #> 2   recall 0.3202998
@@ -744,8 +736,8 @@ multinomial_case %>% agf(data = ., obs = labels, pred = predictions, tidy=TRUE)
 #> Warning in agf(data = ., obs = labels, pred = predictions, tidy = TRUE): For
 #> multiclass cases, the agf should be estimated at a class level. Please,
 #> consider using `atom = TRUE`
-#>         agf
-#> 1 0.4598226
+#>        agf
+#> 1 0.459868
 multinomial_case %>% gmean(data = ., obs = labels, pred = predictions, tidy=TRUE)
 #>       gmean
 #> 1 0.4598883
@@ -775,7 +767,7 @@ multinomial_case %>% deltap(data = ., obs = labels, pred = predictions, tidy=TRU
 #> 1 -0.01951385
 multinomial_case %>% csi(data = ., obs = labels, pred = predictions, tidy=TRUE)
 #>         csi
-#> 1 0.1379386
+#> 1 0.1898968
 multinomial_case %>% FPR(data = ., obs = labels, pred = predictions, tidy=TRUE)
 #>         FPR
 #> 1 0.3396897
@@ -805,6 +797,14 @@ multinomial_case %>% AUC_roc(data = ., obs = labels, pred = predictions, tidy=TR
 ```
 
 ## 4. Import data from APSIM
+
+Use
+[`import_apsim_out()`](https://adriancorrendo.github.io/metrica/reference/import_apsim_out.md)
+(APSIM Classic, .out) or
+[`import_apsim_db()`](https://adriancorrendo.github.io/metrica/reference/import_apsim_db.md)
+(APSIM Next Generation, .db) to import a single file, and
+[`import_apsim_all()`](https://adriancorrendo.github.io/metrica/reference/import_apsim_all.md)
+to import all the files in a folder.
 
 Please, visit the
 [vignette](https://adriancorrendo.github.io/metrica/articles/apsim_open.html)
@@ -891,6 +891,8 @@ By contributing to this project, you agree to abide by its terms.
   Percentage Proportional Bias (PPB)
 - [`R2()`](https://adriancorrendo.github.io/metrica/reference/R2.md) :
   Coefficient of determination (R2).
+- [`R2_ss()`](https://adriancorrendo.github.io/metrica/reference/R2_ss.md)
+  : Coefficient of determination based on sums of squares (R2_ss).
 - [`RAC()`](https://adriancorrendo.github.io/metrica/reference/RAC.md) :
   Robinson's Agreement Coefficient (RAC).
 - [`RAE()`](https://adriancorrendo.github.io/metrica/reference/RAE.md) :
@@ -952,7 +954,7 @@ By contributing to this project, you agree to abide by its terms.
 - [`d1()`](https://adriancorrendo.github.io/metrica/reference/d1.md) :
   Modified Index of Agreement (d1).
 - [`d1r()`](https://adriancorrendo.github.io/metrica/reference/d1r.md) :
-  Refined Index of Agreement (d1).
+  Refined Index of Agreement (d1r).
 - [`dcorr()`](https://adriancorrendo.github.io/metrica/reference/dcorr.md)
   : Distance Correlation
 - [`deltap()`](https://adriancorrendo.github.io/metrica/reference/deltap.md)
@@ -968,6 +970,8 @@ By contributing to this project, you agree to abide by its terms.
   : F-score
 - [`gmean()`](https://adriancorrendo.github.io/metrica/reference/gmean.md)
   : Geometric Mean
+- [`import_apsim_all()`](https://adriancorrendo.github.io/metrica/reference/import_apsim_all.md)
+  : Import all the APSIM files in a folder
 - [`import_apsim_db()`](https://adriancorrendo.github.io/metrica/reference/import_apsim_db.md)
   : Import SQLite databases generated by APSIM NextGen
 - [`import_apsim_out()`](https://adriancorrendo.github.io/metrica/reference/import_apsim_out.md)

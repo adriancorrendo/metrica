@@ -316,7 +316,7 @@ binary_landCover %>% metrics_summary(data = ., obs = actual, pred = predicted, t
 #> 11         mcc   0.90668995
 #> 12         fmi   0.93877551
 #> 13         bmi   0.90668995
-#> 14         csi   0.32974910
+#> 14         csi   0.88461538
 #> 15      deltap   0.90668995
 #> 16       posLr  29.25850340
 #> 17       negLr   0.06325403
@@ -327,29 +327,26 @@ binary_landCover %>% metrics_summary(data = ., obs = actual, pred = predicted, t
 #> 22         FDR   0.06122449
 #> 23         FOR   0.03208556
 #> 24      preval   0.34385965
-#> 25    preval_t   0.50382084
-#> 26     AUC_roc   0.41849817
+#> 25    preval_t   0.15602783
+#> 26     AUC_roc   0.95334497
 #> 27          p4   0.95312232
 
 # Multiclass
 multi_maize_phen %>% metrics_summary(data = ., obs = actual, pred = predicted, type = "classification")
-#> Warning in metrica::fscore(data = ~., obs = ~actual, pred = ~predicted, : For
+#> Warning in metrica::fscore(data = ~NULL, obs = ~c("R1", "R2", "R2", "R2", : For
 #> multiclass cases, the fscore should be estimated at a class level. Please,
 #> consider using `atom = TRUE`
-#> Warning in metrica::agf(data = ~., obs = ~actual, pred = ~predicted, pos_level
-#> = pos_level): For multiclass cases, the agf should be estimated at a class
-#> level. Please, consider using `atom = TRUE`
-#> Warning in metrica::fmi(data = ~., obs = ~actual, pred = ~predicted, pos_level
-#> = pos_level): The Fowlkes-Mallows Index is not available for multiclass cases.
-#> The result has been recorded as NaN.
-#> Warning in metrica::preval(data = ~., obs = ~actual, pred = ~predicted, : For
+#> Warning in metrica::agf(data = ~NULL, obs = ~c("R1", "R2", "R2", "R2", "R2", :
+#> For multiclass cases, the agf should be estimated at a class level. Please,
+#> consider using `atom = TRUE`
+#> Warning in metrica::fmi(data = ~NULL, obs = ~c("R1", "R2", "R2", "R2", "R2", :
+#> The Fowlkes-Mallows Index is not available for multiclass cases. The result has
+#> been recorded as NaN.
+#> Warning in metrica::preval(data = ~NULL, obs = ~c("R1", "R2", "R2", "R2", : For
 #> multiclass cases, prevalence should be estimated at a class level. A NaN has
 #> been recorded as the result. Please, use `atom = TRUE`
-#> Warning in metrica::preval_t(data = ~., obs = ~actual, pred = ~predicted, : For multiclass cases, prevalence threshold should be estimated at a class level. 
+#> Warning in metrica::preval_t(data = ~NULL, obs = ~c("R1", "R2", "R2", "R2", : For multiclass cases, prevalence threshold should be estimated at a class level. 
 #>       A NaN has been recorded as the result. Please, use `atom = TRUE`.
-#> Warning in metrica::p4(data = ~., obs = ~actual, pred = ~predicted, pos_level =
-#> pos_level): Sorry, the p4 metric has not been generalized for multinomial
-#> cases. A NaN has been recorded as the result
 #>         Metric        Score
 #> 1     accuracy 8.834951e-01
 #> 2   error_rate 1.165049e-01
@@ -364,7 +361,7 @@ multi_maize_phen %>% metrics_summary(data = ., obs = actual, pred = predicted, t
 #> 11         mcc 8.636129e-01
 #> 12         fmi          NaN
 #> 13         bmi 8.320932e-01
-#> 14         csi 5.577765e-02
+#> 14         csi 7.465526e-01
 #> 15      deltap 8.254693e-01
 #> 16       posLr 9.978151e+01
 #> 17       negLr 1.608381e-01
@@ -377,7 +374,7 @@ multi_maize_phen %>% metrics_summary(data = ., obs = actual, pred = predicted, t
 #> 24      preval          NaN
 #> 25    preval_t          NaN
 #> 26     AUC_roc 9.160466e-01
-#> 27          p4          NaN
+#> 27          p4 0.000000e+00
 ```
 
 Alternatively, if the user is only looking for specific metrics, within
@@ -404,23 +401,20 @@ multi_maize_phen %>%
                   obs = actual, pred = predicted, 
                   type = "classification",
                   metrics_list = selected_class_metrics)
-#> Warning in metrica::fscore(data = ~., obs = ~actual, pred = ~predicted, : For
+#> Warning in metrica::fscore(data = ~NULL, obs = ~c("R1", "R2", "R2", "R2", : For
 #> multiclass cases, the fscore should be estimated at a class level. Please,
 #> consider using `atom = TRUE`
-#> Warning in metrica::agf(data = ~., obs = ~actual, pred = ~predicted, pos_level
-#> = pos_level): For multiclass cases, the agf should be estimated at a class
-#> level. Please, consider using `atom = TRUE`
-#> Warning in metrica::fmi(data = ~., obs = ~actual, pred = ~predicted, pos_level
-#> = pos_level): The Fowlkes-Mallows Index is not available for multiclass cases.
-#> The result has been recorded as NaN.
-#> Warning in metrica::preval(data = ~., obs = ~actual, pred = ~predicted, : For
+#> Warning in metrica::agf(data = ~NULL, obs = ~c("R1", "R2", "R2", "R2", "R2", :
+#> For multiclass cases, the agf should be estimated at a class level. Please,
+#> consider using `atom = TRUE`
+#> Warning in metrica::fmi(data = ~NULL, obs = ~c("R1", "R2", "R2", "R2", "R2", :
+#> The Fowlkes-Mallows Index is not available for multiclass cases. The result has
+#> been recorded as NaN.
+#> Warning in metrica::preval(data = ~NULL, obs = ~c("R1", "R2", "R2", "R2", : For
 #> multiclass cases, prevalence should be estimated at a class level. A NaN has
 #> been recorded as the result. Please, use `atom = TRUE`
-#> Warning in metrica::preval_t(data = ~., obs = ~actual, pred = ~predicted, : For multiclass cases, prevalence threshold should be estimated at a class level. 
+#> Warning in metrica::preval_t(data = ~NULL, obs = ~c("R1", "R2", "R2", "R2", : For multiclass cases, prevalence threshold should be estimated at a class level. 
 #>       A NaN has been recorded as the result. Please, use `atom = TRUE`.
-#> Warning in metrica::p4(data = ~., obs = ~actual, pred = ~predicted, pos_level =
-#> pos_level): Sorry, the p4 metric has not been generalized for multinomial
-#> cases. A NaN has been recorded as the result
 #>      Metric     Score
 #> 1  accuracy 0.8834951
 #> 2 precision 0.8335108
@@ -580,9 +574,9 @@ head(binary_folds_summary)
 #> # Groups:   id [3]
 #>   id     Metric   Score
 #>   <chr>  <chr>    <dbl>
-#> 1 fold_1 AUC_roc 0.418 
-#> 2 fold_2 AUC_roc 0.446 
-#> 3 fold_3 AUC_roc 0.513 
+#> 1 fold_1 AUC_roc 0.953 
+#> 2 fold_2 AUC_roc 0.432 
+#> 3 fold_3 AUC_roc 0.516 
 #> 4 fold_1 FDR     0.0612
 #> 5 fold_2 FDR     0.620 
 #> 6 fold_3 FDR     0.471
@@ -617,7 +611,7 @@ binary_folds_summary_2
 #> 11         mcc   0.90668995
 #> 12         fmi   0.93877551
 #> 13         bmi   0.90668995
-#> 14         csi   0.32974910
+#> 14         csi   0.88461538
 #> 15      deltap   0.90668995
 #> 16       posLr  29.25850340
 #> 17       negLr   0.06325403
@@ -628,8 +622,8 @@ binary_folds_summary_2
 #> 22         FDR   0.06122449
 #> 23         FOR   0.03208556
 #> 24      preval   0.34385965
-#> 25    preval_t   0.50382084
-#> 26     AUC_roc   0.41849817
+#> 25    preval_t   0.15602783
+#> 26     AUC_roc   0.95334497
 #> 27          p4   0.95312232
 #> 
 #> [[2]]
@@ -647,7 +641,7 @@ binary_folds_summary_2
 #> 11         mcc -0.1345500
 #> 12         fmi  0.3926794
 #> 13         bmi -0.1351513
-#> 14         csi  0.2488038
+#> 14         csi  0.2441315
 #> 15      deltap -0.1339515
 #> 16       posLr  0.7503676
 #> 17       negLr  1.2947049
@@ -658,8 +652,8 @@ binary_folds_summary_2
 #> 22         FDR  0.6204380
 #> 23         FOR  0.5135135
 #> 24      preval  0.4491228
-#> 25    preval_t  0.5151462
-#> 26     AUC_roc  0.4457023
+#> 25    preval_t  0.5358374
+#> 26     AUC_roc  0.4324244
 #> 27          p4  0.4286205
 #> 
 #> [[3]]
@@ -677,7 +671,7 @@ binary_folds_summary_2
 #> 11         mcc 0.03202444
 #> 12         fmi 0.51759643
 #> 13         bmi 0.03202917
-#> 14         csi 0.34741784
+#> 14         csi 0.34905660
 #> 15      deltap 0.03201970
 #> 16       posLr 1.06745538
 #> 17       negLr 0.93901295
@@ -688,17 +682,27 @@ binary_folds_summary_2
 #> 22         FDR 0.47142857
 #> 23         FOR 0.49655172
 #> 24      preval 0.51228070
-#> 25    preval_t 0.50444076
-#> 26     AUC_roc 0.51257025
+#> 25    preval_t 0.49184102
+#> 26     AUC_roc 0.51601459
 #> 27          p4 0.51577792
 ```
 
-#### 4.4.1.2. Using `summarise()` 
+#### 4.4.1.2. Using `reframe()` 
+
+The
+[`metrics_summary()`](https://adriancorrendo.github.io/metrica/reference/metrics_summary.md)
+function returns several rows per group, so it must be used within
+[`reframe()`](https://dplyr.tidyverse.org/reference/reframe.html)
+instead of
+[`summarise()`](https://dplyr.tidyverse.org/reference/summarise.html).
+Please, do not specify the `data` argument here. With `data = .`, the
+pipe passes the whole data frame, so every group would get the same
+values.  
 
 ``` r
 
 
-# Using summarise()
+# Using reframe()
 binary_folds_summary_3 <- non_nested_folds %>% 
   dplyr::group_by(id) %>% 
   dplyr::reframe(metrics_summary(obs = actual, pred = predicted, type = "classification")) %>%
@@ -708,9 +712,9 @@ binary_folds_summary_3
 #> # A tibble: 81 × 3
 #>    id     Metric   Score
 #>    <chr>  <chr>    <dbl>
-#>  1 fold_1 AUC_roc 0.418 
-#>  2 fold_2 AUC_roc 0.446 
-#>  3 fold_3 AUC_roc 0.513 
+#>  1 fold_1 AUC_roc 0.953 
+#>  2 fold_2 AUC_roc 0.432 
+#>  3 fold_3 AUC_roc 0.516 
 #>  4 fold_1 FDR     0.0612
 #>  5 fold_2 FDR     0.620 
 #>  6 fold_3 FDR     0.471 
@@ -769,23 +773,20 @@ multinomial_matrix_metrics <-
                    metrics_list = selected_metrics,
                    # Position (bottom or top)
                    position_metrics = "bottom")
-#> Warning in metrica::fscore(data = ~data, obs = ~actual, pred = ~predicted, :
-#> For multiclass cases, the fscore should be estimated at a class level. Please,
+#> Warning in metrica::fscore(data = ~NULL, obs = ~c("R1", "R2", "R2", "R2", : For
+#> multiclass cases, the fscore should be estimated at a class level. Please,
 #> consider using `atom = TRUE`
-#> Warning in metrica::agf(data = ~data, obs = ~actual, pred = ~predicted, : For
-#> multiclass cases, the agf should be estimated at a class level. Please,
+#> Warning in metrica::agf(data = ~NULL, obs = ~c("R1", "R2", "R2", "R2", "R2", :
+#> For multiclass cases, the agf should be estimated at a class level. Please,
 #> consider using `atom = TRUE`
-#> Warning in metrica::fmi(data = ~data, obs = ~actual, pred = ~predicted, : The
-#> Fowlkes-Mallows Index is not available for multiclass cases. The result has
+#> Warning in metrica::fmi(data = ~NULL, obs = ~c("R1", "R2", "R2", "R2", "R2", :
+#> The Fowlkes-Mallows Index is not available for multiclass cases. The result has
 #> been recorded as NaN.
-#> Warning in metrica::preval(data = ~data, obs = ~actual, pred = ~predicted, :
-#> For multiclass cases, prevalence should be estimated at a class level. A NaN
-#> has been recorded as the result. Please, use `atom = TRUE`
-#> Warning in metrica::preval_t(data = ~data, obs = ~actual, pred = ~predicted, : For multiclass cases, prevalence threshold should be estimated at a class level. 
+#> Warning in metrica::preval(data = ~NULL, obs = ~c("R1", "R2", "R2", "R2", : For
+#> multiclass cases, prevalence should be estimated at a class level. A NaN has
+#> been recorded as the result. Please, use `atom = TRUE`
+#> Warning in metrica::preval_t(data = ~NULL, obs = ~c("R1", "R2", "R2", "R2", : For multiclass cases, prevalence threshold should be estimated at a class level. 
 #>       A NaN has been recorded as the result. Please, use `atom = TRUE`.
-#> Warning in metrica::p4(data = ~data, obs = ~actual, pred = ~predicted,
-#> pos_level = pos_level): Sorry, the p4 metric has not been generalized for
-#> multinomial cases. A NaN has been recorded as the result
   
 multinomial_matrix_metrics
 ```

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">metrica</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -65,7 +65,8 @@
 
 
 <dl><dt id="arg-data">data<a class="anchor" aria-label="anchor" href="#arg-data"></a></dt>
-<dd><p>(optional) argument to call an existing data frame containing the data.</p></dd>
+<dd><p>(optional) argument to call an existing data frame containing the data.
+Leave it out inside <code><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">dplyr::summarise()</a></code> or <code><a href="https://dplyr.tidyverse.org/reference/reframe.html" class="external-link">dplyr::reframe()</a></code> to evaluate each group separately.</p></dd>
 
 
 <dt id="arg-obs">obs<a class="anchor" aria-label="anchor" href="#arg-obs"></a></dt>
@@ -96,8 +97,9 @@ returns a data.frame, FALSE returns a list; Default : FALSE.</p></dd>
     <p>The MAPE is expressed in percentage units (independent scale), which it
 makes easy to explain and to compare performance across models with different response variables.
 MAPE is asymmetric (sensitive to axis orientation). The lower the better.
-As main disadvantage, MAPE produces infinite or undefined values for zero or close-to-zero observed values.
-For the formula and more details, see <a href="https://adriancorrendo.github.io/metrica/articles/available_metrics_regression.html">online-documentation</a></p>
+As main disadvantage, MAPE produces infinite or undefined values for zero or close-to-zero observed values.</p>
+<p>$$MAPE = \frac{100}{n}\sum{\left|\frac{O_i-P_i}{O_i}\right|}$$</p>
+<p>For the formula and more details, see <a href="https://adriancorrendo.github.io/metrica/articles/available_metrics_regression.html">online-documentation</a></p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
@@ -114,7 +116,7 @@ _Int. J. Forecast. 32, 669-679._<a href="https://doi.org/10.1016/j.ijforecast.20
 <span class="r-in"><span><span class="va">Y</span> <span class="op">&lt;-</span> <span class="va">X</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span>n<span class="op">=</span><span class="fl">100</span>, mean <span class="op">=</span> <span class="fl">0</span>, sd <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">MAPE</span><span class="op">(</span>obs <span class="op">=</span> <span class="va">X</span>, pred <span class="op">=</span> <span class="va">Y</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $MAPE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 542.9795</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 651.0999</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>

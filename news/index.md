@@ -1,5 +1,130 @@
 # Changelog
 
+## metrica 2.2.0
+
+- Added
+  [`R2_ss()`](https://adriancorrendo.github.io/metrica/reference/R2_ss.md),
+  the traditional coefficient of determination based on sums of squares
+  (1 - RSS/TSS). It is also available in
+  [`metrics_summary()`](https://adriancorrendo.github.io/metrica/reference/metrics_summary.md).
+  It is mathematically equivalent to
+  [`NSE()`](https://adriancorrendo.github.io/metrica/reference/NSE.md),
+  while
+  [`R2()`](https://adriancorrendo.github.io/metrica/reference/R2.md)
+  remains the squared Pearson’s correlation.
+- Added
+  [`import_apsim_all()`](https://adriancorrendo.github.io/metrica/reference/import_apsim_all.md)
+  to import all the APSIM Classic (.out) or Next Generation (.db) files
+  in a folder. Files with the same columns are combined into a single
+  data frame, with the column `source_file` identifying each file.
+  Otherwise, it returns a list
+  (<https://github.com/adriancorrendo/metrica/issues/8>).
+- Corrected the
+  [`R2()`](https://adriancorrendo.github.io/metrica/reference/R2.md)
+  documentation, which stated that it may produce negative values.
+- [`p4()`](https://adriancorrendo.github.io/metrica/reference/p4.md) now
+  supports multiclass cases, using the harmonic mean of the one-vs-rest
+  P4 of each class following Seredin and Kopylov (2024)
+  <doi:10.1134/S1054661824701220>. `atom = TRUE` returns the P4 of each
+  class. Two-class results do not change. Thanks to Oleg Seredin for the
+  suggestion.
+- Classification metrics no longer return wrong results or errors when a
+  class is missing from the predictions or the observations
+  (<https://github.com/adriancorrendo/metrica/issues/41>).
+  [`confusion_matrix()`](https://adriancorrendo.github.io/metrica/reference/confusion_matrix.md)
+  now always returns a square matrix over all the classes (Opitz, 2024).
+  Undefined scores (zero denominator) are set to 0 with a warning,
+  following Opitz and Burst (2019). Forman and Scholz (2010) offer
+  related support for not skipping undefined scores. When every class is
+  present in both vectors, results do not change, except that
+  [`fscore()`](https://adriancorrendo.github.io/metrica/reference/fscore.md)
+  and
+  [`agf()`](https://adriancorrendo.github.io/metrica/reference/agf.md)
+  return 0 instead of `NaN` for a class without correct predictions.
+  Thanks to jibaer-izw for reporting it.
+- `na.rm` now works in all the functions. It was documented, but it was
+  not used. With `na.rm = TRUE` (default), rows with a missing
+  observation or prediction are removed. With `na.rm = FALSE`, the
+  metrics return `NA`.
+- Metrics and plots now give a warning when `data` is a grouped data
+  frame, because the groups are ignored
+  (<https://github.com/adriancorrendo/metrica/issues/10>). For example,
+  `R2(data = ., obs, pred)` within
+  [`summarise()`](https://dplyr.tidyverse.org/reference/summarise.html)
+  returns the same value for every group. To evaluate each group, leave
+  out the `data` argument, as now shown in the documentation. Results do
+  not change.
+- [`MASE()`](https://adriancorrendo.github.io/metrica/reference/MASE.md)
+  now sorts the observations by the `time` argument, given as a column
+  (`time = Year`) or as its name (`time = "Year"`). The name was ignored
+  unless the column was called `time`, so results change if the data was
+  not already sorted. It also works with any column names for `obs` and
+  `pred`. It was returning `NaN` or wrong values when they were not
+  called `obs` and `pred`.
+- [`mcc()`](https://adriancorrendo.github.io/metrica/reference/mcc.md),
+  [`phi_coef()`](https://adriancorrendo.github.io/metrica/reference/mcc.md)
+  and
+  [`khat()`](https://adriancorrendo.github.io/metrica/reference/khat.md)
+  no longer return `NA` with large samples, caused by an integer
+  overflow.
+- [`PAB()`](https://adriancorrendo.github.io/metrica/reference/PAB.md),
+  [`PPB()`](https://adriancorrendo.github.io/metrica/reference/PPB.md),
+  [`RMAE()`](https://adriancorrendo.github.io/metrica/reference/RMAE.md),
+  [`RSR()`](https://adriancorrendo.github.io/metrica/reference/RSR.md)
+  and
+  [`lambda()`](https://adriancorrendo.github.io/metrica/reference/lambda.md)
+  no longer fail when using the `data` argument.
+- [`RMLA()`](https://adriancorrendo.github.io/metrica/reference/RMLA.md)
+  and
+  [`RMLP()`](https://adriancorrendo.github.io/metrica/reference/RMLP.md)
+  now return the square root of
+  [`MLA()`](https://adriancorrendo.github.io/metrica/reference/MLA.md)
+  and
+  [`MLP()`](https://adriancorrendo.github.io/metrica/reference/MLP.md),
+  as documented. They were returning the same values as
+  [`MLA()`](https://adriancorrendo.github.io/metrica/reference/MLA.md)
+  and
+  [`MLP()`](https://adriancorrendo.github.io/metrica/reference/MLP.md).
+- [`RSR()`](https://adriancorrendo.github.io/metrica/reference/RSR.md)
+  now divides the RMSE by the standard deviation of the observed values,
+  following equation 3 of Moriasi et al. (2007). It was dividing by the
+  variance. The formula in the documentation was also corrected.
+- [`csi()`](https://adriancorrendo.github.io/metrica/reference/csi.md)
+  and
+  [`jaccardindex()`](https://adriancorrendo.github.io/metrica/reference/csi.md)
+  now use the false negatives instead of the true negatives: TP / (TP +
+  FP + FN). The documentation was also corrected.
+- [`preval_t()`](https://adriancorrendo.github.io/metrica/reference/prevalence.md)
+  now uses the false positive rate (1 - specificity) in two-class cases.
+  It was using the specificity. Multiclass cases were already correct.
+- Corrected the formulas and descriptions of several metrics in the
+  documentation (vignettes and help pages) to match what the functions
+  estimate.
+- [`lambda()`](https://adriancorrendo.github.io/metrica/reference/lambda.md)
+  now follows the corrected equation of Duveiller et al. (2022)
+  <doi:10.1038/s41598-022-23771-z>, including the kappa term. It only
+  changes for negative correlations, where lambda is now 0.
+- [`d()`](https://adriancorrendo.github.io/metrica/reference/d.md) now
+  follows the definition of Willmott (1981), using the mean of the
+  observations in both terms of the denominator. One of them was using
+  the mean of the predictions.
+- [`AUC_roc()`](https://adriancorrendo.github.io/metrica/reference/AUC_roc.md)
+  now returns the average of recall and specificity in two-class cases,
+  as documented. It was ranking correct against incorrect predictions
+  instead of positives against negatives. The documentation now states
+  that it applies to predicted classes only, not to predicted
+  probabilities. Multiclass cases do not change.
+- [`MAPE()`](https://adriancorrendo.github.io/metrica/reference/MAPE.md)
+  now takes the absolute value of the whole ratio. Results only change
+  when there are negative observations.
+- [`d1r()`](https://adriancorrendo.github.io/metrica/reference/d1r.md)
+  now includes the second case of equation 5 of Willmott et al. (2012),
+  so it is bounded between -1 and 1. Results only change when
+  [`d1r()`](https://adriancorrendo.github.io/metrica/reference/d1r.md)
+  was negative.
+
+- PREVIOUS VERSIONS
+
 ## metrica 2.1.1
 
 CRAN release: 2026-03-18
@@ -9,8 +134,6 @@ CRAN release: 2026-03-18
   with [`reframe()`](https://dplyr.tidyverse.org/reference/reframe.html)
   where multiple rows are returned per group.
 - Resolved vignette rebuild failure in `classification_case.Rmd`.
-
-- PREVIOUS VERSIONS
 
 ## metrica 2.1.0
 
@@ -33,6 +156,8 @@ Updates on this version:
     metric (agf):
 
 - InvF0.5=(5/4) \* ((npv \* spec)/( (0.5^2\*npv) +spec ))
+- The F2 formula was also corrected in this version: F2=5 \* ((rec \*
+  prec)/( (4\*prec) +rec ))
   <https://github.com/adriancorrendo/metrica/issues/37> Special thanks
   to Gilles Koumou for pointing out the error and helping to fix it!
 

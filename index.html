@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="index.html">metrica</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -77,11 +77,11 @@
 </h1></div>
 <!-- badges: start -->
 
-<p><a href="https://ci.appveyor.com/project/adriancorrendo/metrica" class="external-link"><img src="https://ci.appveyor.com/api/projects/status/github/adriancorrendo/metrica?branch=master&amp;svg=true" alt="AppVeyor build status"></a> <a href="https://github.com/adriancorrendo/metrica/actions" class="external-link"><img src="https://github.com/adriancorrendo/metrica/workflows/R-CMD-check/badge.svg" alt="R-CMD-check"></a> <a href="https://app.codecov.io/gh/adriancorrendo/metrica" class="external-link"><img src="https://codecov.io/gh/adriancorrendo/metrica/branch/master/graph/badge.svg?token=CfK5NhXzYn" alt="codecov"></a> <a href="https://doi.org/10.5281/zenodo.6474101" class="external-link"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.6474101.svg" alt="DOI"></a> <a href="https://joss.theoj.org/papers/10.21105/joss.04655" class="external-link"><img src="https://joss.theoj.org/papers/10.21105/joss.04655/status.svg" alt="status"></a> <a href="https://github.com/adriancorrendo/metrica/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/adriancorrendo/metrica/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a> <!-- badges: end --></p>
+<p><a href="https://github.com/adriancorrendo/metrica/actions" class="external-link"><img src="https://github.com/adriancorrendo/metrica/workflows/R-CMD-check/badge.svg" alt="R-CMD-check"></a> <a href="https://app.codecov.io/gh/adriancorrendo/metrica" class="external-link"><img src="https://codecov.io/gh/adriancorrendo/metrica/branch/master/graph/badge.svg?token=CfK5NhXzYn" alt="codecov"></a> <a href="https://doi.org/10.5281/zenodo.6474101" class="external-link"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.6474101.svg" alt="DOI"></a> <a href="https://joss.theoj.org/papers/10.21105/joss.04655" class="external-link"><img src="https://joss.theoj.org/papers/10.21105/joss.04655/status.svg" alt="status"></a> <a href="https://github.com/adriancorrendo/metrica/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/adriancorrendo/metrica/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a> <!-- badges: end --></p>
 <div class="section level2">
 <h2 id="introduction--">Introduction <br><a class="anchor" aria-label="anchor" href="#introduction--"></a>
 </h2>
-<p><img src="reference/figures/metrica_logo.png" align="right" height="150" style="float:right; height:150px;"><br><code>metrica</code> is a compilation of more than 80 functions designed to quantitatively and visually evaluate the prediction performance of regression (continuous variables) and classification (categorical variables) point-forecast models (e.g. APSIM, DSSAT, DNDC, Supervised Machine Learning). <code>metrica</code> offers a toolbox with a wide spectrum of goodness of fit, error metrics, indices, and coefficients accounting for different aspects of the agreement between predicted and observed values, plus some basic visualization functions to assess models performance (e.g. confusion matrix, scatter with regression line; Bland-Altman plot) provided in customizable format (ggplot).</p>
+<p><img src="reference/figures/metrica_logo.png" align="right" height="150" style="float:right; height:150px;" alt="metrica logo"><br><code>metrica</code> is a compilation of more than 80 functions designed to quantitatively and visually evaluate the prediction performance of regression (continuous variables) and classification (categorical variables) point-forecast models (e.g. APSIM, DSSAT, DNDC, Supervised Machine Learning). <code>metrica</code> offers a toolbox with a wide spectrum of goodness of fit, error metrics, indices, and coefficients accounting for different aspects of the agreement between predicted and observed values, plus some basic visualization functions to assess models performance (e.g. confusion matrix, scatter with regression line; Bland-Altman plot) provided in customizable format (ggplot).</p>
 <p>For supervised models, always keep in mind the concept of “cross-validation” since predicted values should ideally come from out-of-bag samples (unseen by training sets) to avoid overestimation of the prediction performance. <br></p>
 <p>Check the Documentation at <a href="https://adriancorrendo.github.io/metrica/" class="uri">https://adriancorrendo.github.io/metrica/</a> <br></p>
 <p><strong>Vignettes</strong> <br></p>
@@ -97,8 +97,8 @@
 <div class="section level2">
 <h2 id="functions--">Functions <br><a class="anchor" aria-label="anchor" href="#functions--"></a>
 </h2>
-<p>For regression models, it includes 4 plotting functions (scatter, tiles, density, &amp; Bland-Altman plots), and 48 prediction performance scores including error metrics (MBE, MAE, RAE, RMAE, MAPE, SMAPE, MSE, RMSE, RRMSE, RSR, PBE, iqRMSE), error decomposition (MLA, MLP, PLA, PLP, PAB, PPB, SB, SDSD, LCS, Ub, Uc, Ue), model efficiency (NSE, E1, Erel, KGE), indices of agreement (d, d1, d1r, RAC, AC, lambda), goodness of fit (r, R2, RSS, TSS, RSE), adjusted correlation coefficients (CCC, Xa, distance correlation-dcorr-, maximal information coefficient -MIC-), variability (uSD, var_u), and symmetric regression coefficients (B0_sma, B1_sma). Specifically for time-series predictions, <code>metrica</code> also includes the Mean Absolute Scaled Error (MASE). <br></p>
-<p>For classification (binomial and multinomial) tasks, it includes a function to visualize the confusion matrix using ggplot2, and 27 functions of prediction scores including: accuracy, error rate, precision (predictive positive value -ppv-), recall (or true positive rate-TPR-), specificity (or true negative rate-TNR-, or selectivity), balanced accuracy (balacc), F-score (fscore), adjusted F-score (agf), G-mean (gmean), Bookmaker Informedness (bmi, a.k.a. Youden’s J-index -jindex-), Markedness (deltaP, or mk), Matthews Correlation Coefficient (mcc, a.k.a. phi-coefficient), Cohen’s Kappa (khat), negative predictive value (npv), positive and negative likelihood ratios (posLr, negLr), diagnostic odds ratio (dor), prevalence (preval), prevalence threshold (preval_t), critical success index (csi, a.k.a. threat score or Jaccard Index -jaccardindex-), false positive rate (FPR), false negative rate (FNR), false detection rate (FDR), false omission rate (FOR), and area under the ROC curve (AUC_roc). <br></p>
+<p>For regression models, it includes 4 plotting functions (scatter, tiles, density, &amp; Bland-Altman plots), and 51 prediction performance scores including error metrics (MBE, MAE, RAE, RMAE, MAPE, SMAPE, MSE, RMSE, RRMSE, RSR, PBE, iqRMSE), error decomposition (MLA, MLP, RMLA, RMLP, PLA, PLP, PAB, PPB, SB, SDSD, LCS, Ub, Uc, Ue), model efficiency (NSE, E1, Erel, KGE), indices of agreement (d, d1, d1r, RAC, AC, lambda), goodness of fit (r, R2, R2_ss, RSS, TSS, RSE), adjusted correlation coefficients (CCC, Xa, distance correlation-dcorr-, maximal information coefficient -MIC-), variability (uSD, var_u), and symmetric regression coefficients (B0_sma, B1_sma). Specifically for time-series predictions, <code>metrica</code> also includes the Mean Absolute Scaled Error (MASE). <br></p>
+<p>For classification (binomial and multinomial) tasks, it includes a function to visualize the confusion matrix using ggplot2, and 27 functions of prediction scores including: accuracy, error rate, precision (predictive positive value -ppv-), recall (or true positive rate-TPR-), specificity (or true negative rate-TNR-, or selectivity), balanced accuracy (balacc), F-score (fscore), adjusted F-score (agf), G-mean (gmean), Bookmaker Informedness (bmi, a.k.a. Youden’s J-index -jindex-), Markedness (deltaP, or mk), Matthews Correlation Coefficient (mcc, a.k.a. phi-coefficient), Cohen’s Kappa (khat), negative predictive value (npv), positive and negative likelihood ratios (posLr, negLr), diagnostic odds ratio (dor), prevalence (preval), prevalence threshold (preval_t), critical success index (csi, a.k.a. threat score or Jaccard Index -jaccardindex-), false positive rate (FPR), false negative rate (FNR), false detection rate (FDR), false omission rate (FOR), area under the ROC curve (AUC_roc), and the P4-metric (p4). <br></p>
 <p><code>metrica</code> also offers a function () that allows users to run all prediction performance scores at once. The user just needs to specify the type of model (“regression” or “classification”). <br></p>
 <p>For more details visit the vignettes <a href="https://adriancorrendo.github.io/metrica/" class="uri">https://adriancorrendo.github.io/metrica/</a>.</p>
 </div>
@@ -215,7 +215,7 @@
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_x_continuous</a></span><span class="op">(</span>breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>,<span class="fl">30</span>, by <span class="op">=</span> <span class="fl">5</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">barley.scat.plot</span></span></code></pre></div>
-<p><img src="reference/figures/README-unnamed-chunk-4-1.png" width="100%"></p>
+<p><img src="reference/figures/README-unnamed-chunk-4-1.png" alt="" width="100%"></p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
 <span><span class="co"># Alternative using vectors instead of dataframe</span></span>
@@ -234,7 +234,7 @@
 <span>                      colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>low <span class="op">=</span> <span class="st">"pink"</span>, high <span class="op">=</span> <span class="st">"steelblue"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">barley.tiles.plot</span></span></code></pre></div>
-<p><img src="reference/figures/README-unnamed-chunk-5-1.png" width="100%"></p>
+<p><img src="reference/figures/README-unnamed-chunk-5-1.png" alt="" width="100%"></p>
 </div>
 <div class="section level3">
 <h3 id="id_3113-create-a-density-plot-with-op-orientation">3.1.1.3. Create a density plot with OP orientation<a class="anchor" aria-label="anchor" href="#id_3113-create-a-density-plot-with-op-orientation"></a>
@@ -249,7 +249,7 @@
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">barley.density.plot</span></span></code></pre></div>
-<p><img src="reference/figures/README-unnamed-chunk-6-1.png" width="100%"></p>
+<p><img src="reference/figures/README-unnamed-chunk-6-1.png" alt="" width="100%"></p>
 </div>
 <div class="section level3">
 <h3 id="id_3114-create-a-bland-altman-plot">3.1.1.4. Create a Bland-Altman plot<a class="anchor" aria-label="anchor" href="#id_3114-create-a-bland-altman-plot"></a>
@@ -259,7 +259,7 @@
 <span>                                             obs <span class="op">=</span> <span class="va">measured</span>, pred <span class="op">=</span> <span class="va">simulated</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">barley.ba.plot</span></span></code></pre></div>
-<p><img src="reference/figures/README-unnamed-chunk-7-1.png" width="100%"></p>
+<p><img src="reference/figures/README-unnamed-chunk-7-1.png" alt="" width="100%"></p>
 </div>
 <div class="section level3">
 <h3 id="id_312-metrics-functions">3.1.2. Metrics functions<a class="anchor" aria-label="anchor" href="#id_312-metrics-functions"></a>
@@ -288,7 +288,7 @@
 <span><span class="co"># c. Estimate index of agreement (d)</span></span>
 <span><span class="fu">metrica</span><span class="fu">::</span><span class="fu"><a href="reference/d.html">d</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">example.data</span>, obs <span class="op">=</span> <span class="va">measured</span>, pred <span class="op">=</span> <span class="va">simulated</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $d</span></span>
-<span><span class="co">#&gt; [1] 0.8191397</span></span>
+<span><span class="co">#&gt; [1] 0.8186664</span></span>
 <span></span>
 <span><span class="co"># e. Estimate SMA regression intercept (B0)</span></span>
 <span><span class="fu">metrica</span><span class="fu">::</span><span class="fu"><a href="reference/B0_sma.html">B0_sma</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">example.data</span>, obs <span class="op">=</span> <span class="va">measured</span>, pred <span class="op">=</span> <span class="va">simulated</span>, tidy <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
@@ -334,16 +334,16 @@
 <span>                      values_from <span class="op">=</span> <span class="st">"Score"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">metrics.sum.wide</span></span>
-<span><span class="co">#&gt; # A tibble: 1 × 45</span></span>
+<span><span class="co">#&gt; # A tibble: 1 × 46</span></span>
 <span><span class="co">#&gt;      B0    B1     r    R2    Xa   CCC   MAE  RMAE  MAPE SMAPE   RAE   RSE   MBE</span></span>
 <span><span class="co">#&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
 <span><span class="co">#&gt; 1  1.13 0.929 0.672 0.451 0.996 0.669  3.06 0.163  16.8  16.8 0.764 0.616 0.207</span></span>
-<span><span class="co">#&gt; # ℹ 32 more variables: PBE &lt;dbl&gt;, PAB &lt;dbl&gt;, PPB &lt;dbl&gt;, MSE &lt;dbl&gt;, RMSE &lt;dbl&gt;,</span></span>
+<span><span class="co">#&gt; # ℹ 33 more variables: PBE &lt;dbl&gt;, PAB &lt;dbl&gt;, PPB &lt;dbl&gt;, MSE &lt;dbl&gt;, RMSE &lt;dbl&gt;,</span></span>
 <span><span class="co">#&gt; #   RRMSE &lt;dbl&gt;, RSR &lt;dbl&gt;, iqRMSE &lt;dbl&gt;, MLA &lt;dbl&gt;, MLP &lt;dbl&gt;, RMLA &lt;dbl&gt;,</span></span>
 <span><span class="co">#&gt; #   RMLP &lt;dbl&gt;, SB &lt;dbl&gt;, SDSD &lt;dbl&gt;, LCS &lt;dbl&gt;, PLA &lt;dbl&gt;, PLP &lt;dbl&gt;,</span></span>
 <span><span class="co">#&gt; #   Ue &lt;dbl&gt;, Uc &lt;dbl&gt;, Ub &lt;dbl&gt;, NSE &lt;dbl&gt;, E1 &lt;dbl&gt;, Erel &lt;dbl&gt;, KGE &lt;dbl&gt;,</span></span>
 <span><span class="co">#&gt; #   d &lt;dbl&gt;, d1 &lt;dbl&gt;, d1r &lt;dbl&gt;, RAC &lt;dbl&gt;, AC &lt;dbl&gt;, lambda &lt;dbl&gt;,</span></span>
-<span><span class="co">#&gt; #   dcorr &lt;dbl&gt;, MIC &lt;dbl&gt;</span></span></code></pre></div>
+<span><span class="co">#&gt; #   dcorr &lt;dbl&gt;, MIC &lt;dbl&gt;, R2_ss &lt;dbl&gt;</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="id_313-run-multiple-datasets-at-once">3.1.3. Run multiple datasets at once<a class="anchor" aria-label="anchor" href="#id_313-run-multiple-datasets-at-once"></a>
@@ -382,10 +382,10 @@
 <span><span class="co">#&gt; # A tibble: 4 × 3</span></span>
 <span><span class="co">#&gt;   id       data               performance  </span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;    &lt;list&gt;             &lt;list&gt;       </span></span>
-<span><span class="co">#&gt; 1 wheat    &lt;tibble [137 × 2]&gt; &lt;df [45 × 2]&gt;</span></span>
-<span><span class="co">#&gt; 2 barley   &lt;tibble [69 × 2]&gt;  &lt;df [45 × 2]&gt;</span></span>
-<span><span class="co">#&gt; 3 sorghum  &lt;tibble [36 × 2]&gt;  &lt;df [45 × 2]&gt;</span></span>
-<span><span class="co">#&gt; 4 chickpea &lt;tibble [39 × 2]&gt;  &lt;df [45 × 2]&gt;</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 wheat    &lt;tibble [137 × 2]&gt; &lt;df [46 × 2]&gt;</span></span>
+<span><span class="co">#&gt; 2 barley   &lt;tibble [69 × 2]&gt;  &lt;df [46 × 2]&gt;</span></span>
+<span><span class="co">#&gt; 3 sorghum  &lt;tibble [36 × 2]&gt;  &lt;df [46 × 2]&gt;</span></span>
+<span><span class="co">#&gt; 4 chickpea &lt;tibble [39 × 2]&gt;  &lt;df [46 × 2]&gt;</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="id_3132-non-nested-data--">3.1.3.2. Non-nested data <br><a class="anchor" aria-label="anchor" href="#id_3132-non-nested-data--"></a>
@@ -393,12 +393,12 @@
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">non_nested_summary</span> <span class="op">&lt;-</span> <span class="va">nested.examples</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="https://tidyr.tidyverse.org/reference/unnest.html" class="external-link">unnest</a></span><span class="op">(</span>cols <span class="op">=</span> <span class="st">"data"</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">id</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> </span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span><span class="fu"><a href="reference/metrics_summary.html">metrics_summary</a></span><span class="op">(</span>obs <span class="op">=</span> <span class="va">obs</span>, pred <span class="op">=</span> <span class="va">pred</span>, type <span class="op">=</span> <span class="st">"regression"</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> </span>
+<span>  <span class="co"># Do not specify `data` here, so each group is evaluated separately</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/reframe.html" class="external-link">reframe</a></span><span class="op">(</span><span class="fu"><a href="reference/metrics_summary.html">metrics_summary</a></span><span class="op">(</span>obs <span class="op">=</span> <span class="va">obs</span>, pred <span class="op">=</span> <span class="va">pred</span>, type <span class="op">=</span> <span class="st">"regression"</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> </span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="va">Metric</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">non_nested_summary</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 6 × 3</span></span>
-<span><span class="co">#&gt; # Groups:   id [4]</span></span>
 <span><span class="co">#&gt;   id       Metric    Score</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;    &lt;chr&gt;     &lt;dbl&gt;</span></span>
 <span><span class="co">#&gt; 1 barley   AC       0.253 </span></span>
@@ -432,7 +432,7 @@
 <span>                              position_eq <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fl">16.2</span>, y <span class="op">=</span> <span class="fl">9.5</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">plot</span></span></code></pre></div>
-<p><img src="reference/figures/README-unnamed-chunk-12-1.png" width="100%"></p>
+<p><img src="reference/figures/README-unnamed-chunk-12-1.png" alt="" width="100%"></p>
 </div>
 </div>
 <div class="section level2">
@@ -471,7 +471,7 @@
 <span><span class="va">binomial_case</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="reference/confusion_matrix.html">confusion_matrix</a></span><span class="op">(</span>obs <span class="op">=</span> <span class="va">labels</span>, pred <span class="op">=</span> <span class="va">predictions</span>, </span>
 <span>                                            plot <span class="op">=</span> <span class="cn">TRUE</span>, colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>low<span class="op">=</span><span class="st">"#f9dbbd"</span> , high<span class="op">=</span><span class="st">"#735d78"</span><span class="op">)</span>, </span>
 <span>                                            unit <span class="op">=</span> <span class="st">"count"</span>, print_metrics <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/README-unnamed-chunk-14-1.png" width="100%"></p>
+<p><img src="reference/figures/README-unnamed-chunk-14-1.png" alt="" width="100%"></p>
 </div>
 <div class="section level3">
 <h3 id="id_3112-multiclass">3.1.1.2. Multiclass<a class="anchor" aria-label="anchor" href="#id_3112-multiclass"></a>
@@ -493,7 +493,7 @@
 <span>                                      pred <span class="op">=</span> <span class="va">predictions</span>, </span>
 <span>                                      plot <span class="op">=</span> <span class="cn">TRUE</span>, colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>low<span class="op">=</span><span class="st">"#d3dbbd"</span> , high<span class="op">=</span><span class="st">"#885f78"</span><span class="op">)</span>, </span>
 <span>                                      unit <span class="op">=</span> <span class="st">"count"</span>, print_metrics <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/README-unnamed-chunk-15-1.png" width="100%"></p>
+<p><img src="reference/figures/README-unnamed-chunk-15-1.png" alt="" width="100%"></p>
 </div>
 <div class="section level3">
 <h3 id="id_311-classification-metrics--">3.1.1. Classification Metrics <br><a class="anchor" aria-label="anchor" href="#id_311-classification-metrics--"></a>
@@ -527,7 +527,7 @@
 <span><span class="co">#&gt; 1 0.5794393</span></span>
 <span><span class="va">binomial_case</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="reference/agf.html">agf</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">.</span>, obs <span class="op">=</span> <span class="va">labels</span>, pred <span class="op">=</span> <span class="va">predictions</span>, tidy<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt;         agf</span></span>
-<span><span class="co">#&gt; 1 0.5462663</span></span>
+<span><span class="co">#&gt; 1 0.5371528</span></span>
 <span><span class="va">binomial_case</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="reference/gmean.html">gmean</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">.</span>, obs <span class="op">=</span> <span class="va">labels</span>, pred <span class="op">=</span> <span class="va">predictions</span>, tidy<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt;       gmean</span></span>
 <span><span class="co">#&gt; 1 0.5482755</span></span>
@@ -560,7 +560,7 @@
 <span><span class="co">#&gt; 5  specificity 0.53333333</span></span>
 <span><span class="co">#&gt; 6       balacc 0.54848485</span></span>
 <span><span class="co">#&gt; 7       fscore 0.57943925</span></span>
-<span><span class="co">#&gt; 8          agf 0.54626632</span></span>
+<span><span class="co">#&gt; 8          agf 0.53715280</span></span>
 <span><span class="co">#&gt; 9        gmean 0.54827553</span></span>
 <span><span class="co">#&gt; 10        khat 0.09638554</span></span>
 <span><span class="co">#&gt; 11         mcc 0.09656091</span></span>
@@ -577,29 +577,26 @@
 <span><span class="co">#&gt; 22         FDR 0.40384615</span></span>
 <span><span class="co">#&gt; 23         FOR 0.50000000</span></span>
 <span><span class="co">#&gt; 24      preval 0.55000000</span></span>
-<span><span class="co">#&gt; 25    preval_t 0.49309260</span></span>
+<span><span class="co">#&gt; 25    preval_t 0.47641825</span></span>
 <span><span class="co">#&gt; 26     AUC_roc 0.54848485</span></span>
 <span><span class="co">#&gt; 27          p4 0.54595487</span></span>
 <span></span>
 <span><span class="co"># Multinomial</span></span>
 <span><span class="va">multinomial_case</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="reference/metrics_summary.html">metrics_summary</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">.</span>, obs <span class="op">=</span> <span class="va">labels</span>, pred <span class="op">=</span> <span class="va">predictions</span>, type <span class="op">=</span> <span class="st">"classification"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning in metrica::fscore(data = ~., obs = ~labels, pred = ~predictions, : For</span></span>
+<span><span class="co">#&gt; Warning in metrica::fscore(data = ~NULL, obs = ~structure(c(1L, 3L, 2L, : For</span></span>
 <span><span class="co">#&gt; multiclass cases, the fscore should be estimated at a class level. Please,</span></span>
 <span><span class="co">#&gt; consider using `atom = TRUE`</span></span>
-<span><span class="co">#&gt; Warning in metrica::agf(data = ~., obs = ~labels, pred = ~predictions,</span></span>
-<span><span class="co">#&gt; pos_level = pos_level): For multiclass cases, the agf should be estimated at a</span></span>
-<span><span class="co">#&gt; class level. Please, consider using `atom = TRUE`</span></span>
-<span><span class="co">#&gt; Warning in metrica::fmi(data = ~., obs = ~labels, pred = ~predictions,</span></span>
-<span><span class="co">#&gt; pos_level = pos_level): The Fowlkes-Mallows Index is not available for</span></span>
-<span><span class="co">#&gt; multiclass cases. The result has been recorded as NaN.</span></span>
-<span><span class="co">#&gt; Warning in metrica::preval(data = ~., obs = ~labels, pred = ~predictions, : For</span></span>
+<span><span class="co">#&gt; Warning in metrica::agf(data = ~NULL, obs = ~structure(c(1L, 3L, 2L, 3L, : For</span></span>
+<span><span class="co">#&gt; multiclass cases, the agf should be estimated at a class level. Please,</span></span>
+<span><span class="co">#&gt; consider using `atom = TRUE`</span></span>
+<span><span class="co">#&gt; Warning in metrica::fmi(data = ~NULL, obs = ~structure(c(1L, 3L, 2L, 3L, : The</span></span>
+<span><span class="co">#&gt; Fowlkes-Mallows Index is not available for multiclass cases. The result has</span></span>
+<span><span class="co">#&gt; been recorded as NaN.</span></span>
+<span><span class="co">#&gt; Warning in metrica::preval(data = ~NULL, obs = ~structure(c(1L, 3L, 2L, : For</span></span>
 <span><span class="co">#&gt; multiclass cases, prevalence should be estimated at a class level. A NaN has</span></span>
 <span><span class="co">#&gt; been recorded as the result. Please, use `atom = TRUE`</span></span>
-<span><span class="co">#&gt; Warning in metrica::preval_t(data = ~., obs = ~labels, pred = ~predictions, : For multiclass cases, prevalence threshold should be estimated at a class level. </span></span>
+<span><span class="co">#&gt; Warning in metrica::preval_t(data = ~NULL, obs = ~structure(c(1L, 3L, 2L, : For multiclass cases, prevalence threshold should be estimated at a class level. </span></span>
 <span><span class="co">#&gt;       A NaN has been recorded as the result. Please, use `atom = TRUE`.</span></span>
-<span><span class="co">#&gt; Warning in metrica::p4(data = ~., obs = ~labels, pred = ~predictions, pos_level</span></span>
-<span><span class="co">#&gt; = pos_level): Sorry, the p4 metric has not been generalized for multinomial</span></span>
-<span><span class="co">#&gt; cases. A NaN has been recorded as the result</span></span>
 <span><span class="co">#&gt;         Metric       Score</span></span>
 <span><span class="co">#&gt; 1     accuracy  0.32000000</span></span>
 <span><span class="co">#&gt; 2   error_rate  0.68000000</span></span>
@@ -608,13 +605,13 @@
 <span><span class="co">#&gt; 5  specificity  0.66031031</span></span>
 <span><span class="co">#&gt; 6       balacc  0.49030504</span></span>
 <span><span class="co">#&gt; 7       fscore  0.32024709</span></span>
-<span><span class="co">#&gt; 8          agf  0.45982261</span></span>
+<span><span class="co">#&gt; 8          agf  0.45986798</span></span>
 <span><span class="co">#&gt; 9        gmean  0.45988829</span></span>
 <span><span class="co">#&gt; 10        khat -0.01918465</span></span>
 <span><span class="co">#&gt; 11         mcc -0.01926552</span></span>
 <span><span class="co">#&gt; 12         fmi         NaN</span></span>
 <span><span class="co">#&gt; 13         bmi -0.01938991</span></span>
-<span><span class="co">#&gt; 14         csi  0.13793860</span></span>
+<span><span class="co">#&gt; 14         csi  0.18989678</span></span>
 <span><span class="co">#&gt; 15      deltap -0.01951385</span></span>
 <span><span class="co">#&gt; 16       posLr  0.94291874</span></span>
 <span><span class="co">#&gt; 17       negLr  1.02936485</span></span>
@@ -627,7 +624,7 @@
 <span><span class="co">#&gt; 24      preval         NaN</span></span>
 <span><span class="co">#&gt; 25    preval_t         NaN</span></span>
 <span><span class="co">#&gt; 26     AUC_roc  0.49030504</span></span>
-<span><span class="co">#&gt; 27          p4         NaN</span></span>
+<span><span class="co">#&gt; 27          p4  0.42849160</span></span>
 <span></span>
 <span><span class="co"># Get a selected list at once with metrics_summary()</span></span>
 <span><span class="va">selected_class_metrics</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"accuracy"</span>, <span class="st">"recall"</span>, <span class="st">"fscore"</span><span class="op">)</span></span>
@@ -643,23 +640,20 @@
 <span><span class="co"># Multiclass</span></span>
 <span><span class="va">multinomial_case</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="reference/metrics_summary.html">metrics_summary</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">.</span>, obs <span class="op">=</span> <span class="va">labels</span>, pred <span class="op">=</span> <span class="va">predictions</span>, type <span class="op">=</span> <span class="st">"classification"</span>,</span>
 <span>                                  metrics_list <span class="op">=</span> <span class="va">selected_class_metrics</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning in metrica::fscore(data = ~., obs = ~labels, pred = ~predictions, : For</span></span>
+<span><span class="co">#&gt; Warning in metrica::fscore(data = ~NULL, obs = ~structure(c(1L, 3L, 2L, : For</span></span>
 <span><span class="co">#&gt; multiclass cases, the fscore should be estimated at a class level. Please,</span></span>
 <span><span class="co">#&gt; consider using `atom = TRUE`</span></span>
-<span><span class="co">#&gt; Warning in metrica::agf(data = ~., obs = ~labels, pred = ~predictions,</span></span>
-<span><span class="co">#&gt; pos_level = pos_level): For multiclass cases, the agf should be estimated at a</span></span>
-<span><span class="co">#&gt; class level. Please, consider using `atom = TRUE`</span></span>
-<span><span class="co">#&gt; Warning in metrica::fmi(data = ~., obs = ~labels, pred = ~predictions,</span></span>
-<span><span class="co">#&gt; pos_level = pos_level): The Fowlkes-Mallows Index is not available for</span></span>
-<span><span class="co">#&gt; multiclass cases. The result has been recorded as NaN.</span></span>
-<span><span class="co">#&gt; Warning in metrica::preval(data = ~., obs = ~labels, pred = ~predictions, : For</span></span>
+<span><span class="co">#&gt; Warning in metrica::agf(data = ~NULL, obs = ~structure(c(1L, 3L, 2L, 3L, : For</span></span>
+<span><span class="co">#&gt; multiclass cases, the agf should be estimated at a class level. Please,</span></span>
+<span><span class="co">#&gt; consider using `atom = TRUE`</span></span>
+<span><span class="co">#&gt; Warning in metrica::fmi(data = ~NULL, obs = ~structure(c(1L, 3L, 2L, 3L, : The</span></span>
+<span><span class="co">#&gt; Fowlkes-Mallows Index is not available for multiclass cases. The result has</span></span>
+<span><span class="co">#&gt; been recorded as NaN.</span></span>
+<span><span class="co">#&gt; Warning in metrica::preval(data = ~NULL, obs = ~structure(c(1L, 3L, 2L, : For</span></span>
 <span><span class="co">#&gt; multiclass cases, prevalence should be estimated at a class level. A NaN has</span></span>
 <span><span class="co">#&gt; been recorded as the result. Please, use `atom = TRUE`</span></span>
-<span><span class="co">#&gt; Warning in metrica::preval_t(data = ~., obs = ~labels, pred = ~predictions, : For multiclass cases, prevalence threshold should be estimated at a class level. </span></span>
+<span><span class="co">#&gt; Warning in metrica::preval_t(data = ~NULL, obs = ~structure(c(1L, 3L, 2L, : For multiclass cases, prevalence threshold should be estimated at a class level. </span></span>
 <span><span class="co">#&gt;       A NaN has been recorded as the result. Please, use `atom = TRUE`.</span></span>
-<span><span class="co">#&gt; Warning in metrica::p4(data = ~., obs = ~labels, pred = ~predictions, pos_level</span></span>
-<span><span class="co">#&gt; = pos_level): Sorry, the p4 metric has not been generalized for multinomial</span></span>
-<span><span class="co">#&gt; cases. A NaN has been recorded as the result</span></span>
 <span><span class="co">#&gt;     Metric     Score</span></span>
 <span><span class="co">#&gt; 1 accuracy 0.3200000</span></span>
 <span><span class="co">#&gt; 2   recall 0.3202998</span></span>
@@ -694,8 +688,8 @@
 <span><span class="co">#&gt; Warning in agf(data = ., obs = labels, pred = predictions, tidy = TRUE): For</span></span>
 <span><span class="co">#&gt; multiclass cases, the agf should be estimated at a class level. Please,</span></span>
 <span><span class="co">#&gt; consider using `atom = TRUE`</span></span>
-<span><span class="co">#&gt;         agf</span></span>
-<span><span class="co">#&gt; 1 0.4598226</span></span>
+<span><span class="co">#&gt;        agf</span></span>
+<span><span class="co">#&gt; 1 0.459868</span></span>
 <span><span class="va">multinomial_case</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="reference/gmean.html">gmean</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">.</span>, obs <span class="op">=</span> <span class="va">labels</span>, pred <span class="op">=</span> <span class="va">predictions</span>, tidy<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt;       gmean</span></span>
 <span><span class="co">#&gt; 1 0.4598883</span></span>
@@ -725,7 +719,7 @@
 <span><span class="co">#&gt; 1 -0.01951385</span></span>
 <span><span class="va">multinomial_case</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="reference/csi.html">csi</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">.</span>, obs <span class="op">=</span> <span class="va">labels</span>, pred <span class="op">=</span> <span class="va">predictions</span>, tidy<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt;         csi</span></span>
-<span><span class="co">#&gt; 1 0.1379386</span></span>
+<span><span class="co">#&gt; 1 0.1898968</span></span>
 <span><span class="va">multinomial_case</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="reference/specificity.html">FPR</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">.</span>, obs <span class="op">=</span> <span class="va">labels</span>, pred <span class="op">=</span> <span class="va">predictions</span>, tidy<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt;         FPR</span></span>
 <span><span class="co">#&gt; 1 0.3396897</span></span>
@@ -757,6 +751,7 @@
 <div class="section level2">
 <h2 id="id_4-import-data-from-apsim">4. Import data from APSIM<a class="anchor" aria-label="anchor" href="#id_4-import-data-from-apsim"></a>
 </h2>
+<p>Use <code><a href="reference/import_apsim_out.html">import_apsim_out()</a></code> (APSIM Classic, .out) or <code><a href="reference/import_apsim_db.html">import_apsim_db()</a></code> (APSIM Next Generation, .db) to import a single file, and <code><a href="reference/import_apsim_all.html">import_apsim_all()</a></code> to import all the files in a folder.</p>
 <p>Please, visit the <a href="https://adriancorrendo.github.io/metrica/articles/apsim_open.html">vignette</a></p>
 </div>
 <div class="section level2">

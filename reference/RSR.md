@@ -1,6 +1,6 @@
 # Root Mean Standard Deviation Ratio (RSR)
 
-It estimates the MSE normalized by the standard deviation of observed
+It estimates the RMSE normalized by the standard deviation of observed
 values following Moriasi et al. (2007).
 
 ## Usage
@@ -14,7 +14,11 @@ RSR(data = NULL, obs, pred, tidy = FALSE, na.rm = TRUE)
 - data:
 
   (Optional) argument to call an existing data frame containing the
-  data.
+  data. Leave it out inside
+  [`dplyr::summarise()`](https://dplyr.tidyverse.org/reference/summarise.html)
+  or
+  [`dplyr::reframe()`](https://dplyr.tidyverse.org/reference/reframe.html)
+  to evaluate each group separately.
 
 - obs:
 
@@ -42,11 +46,15 @@ a `data frame` (if tidy = TRUE).
 ## Details
 
 The RSR normalizes the Root Mean Squared Error (RMSE) using the standard
-deviation of observed values. It goes from an optimal value of 0 to
-infinity. Based on RSR, Moriasi et al. (2007) indicates performance
-ratings as: i) very-good (0-0.50), ii) good (0.50-0.60), iii)
-satisfactory (0.60-0.70), or iv) unsatisfactory (\>0.70). For the
-formula and more details, see
+deviation of observed values (Moriasi et al., 2007):
+
+\\RSR = \frac{RMSE}{STDEV\_{obs}} = \frac{\sqrt{\sum{(O_i -
+P_i)^2}}}{\sqrt{\sum{(O_i - \bar{O})^2}}} \\
+
+It goes from an optimal value of 0 to infinity. Based on RSR, Moriasi et
+al. (2007) indicates performance ratings as: i) very-good (0-0.50), ii)
+good (0.50-0.60), iii) satisfactory (0.60-0.70), or iv) unsatisfactory
+(\>0.70). For the formula and more details, see
 [online-documentation](https://adriancorrendo.github.io/metrica/articles/available_metrics_regression.html)
 
 ## References
@@ -64,7 +72,7 @@ X <- rnorm(n = 100, mean = 0, sd = 10)
 Y <- X + rnorm(n=100, mean = 0, sd = 3)
 RSR(obs = X, pred = Y)
 #> $RSR
-#> [1] 0.03582699
+#> [1] 0.3201848
 #> 
 # }
 ```

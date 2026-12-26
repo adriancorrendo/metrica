@@ -13,7 +13,11 @@ MAPE(data = NULL, obs, pred, tidy = FALSE, na.rm = TRUE)
 - data:
 
   (optional) argument to call an existing data frame containing the
-  data.
+  data. Leave it out inside
+  [`dplyr::summarise()`](https://dplyr.tidyverse.org/reference/summarise.html)
+  or
+  [`dplyr::reframe()`](https://dplyr.tidyverse.org/reference/reframe.html)
+  to evaluate each group separately.
 
 - obs:
 
@@ -45,6 +49,9 @@ makes easy to explain and to compare performance across models with
 different response variables. MAPE is asymmetric (sensitive to axis
 orientation). The lower the better. As main disadvantage, MAPE produces
 infinite or undefined values for zero or close-to-zero observed values.
+
+\$\$MAPE = \frac{100}{n}\sum{\left\|\frac{O_i-P_i}{O_i}\right\|}\$\$
+
 For the formula and more details, see
 [online-documentation](https://adriancorrendo.github.io/metrica/articles/available_metrics_regression.html)
 
@@ -63,7 +70,7 @@ X <- rnorm(n = 100, mean = 0, sd = 10)
 Y <- X + rnorm(n=100, mean = 0, sd = 3)
 MAPE(obs = X, pred = Y)
 #> $MAPE
-#> [1] 542.9795
+#> [1] 651.0999
 #> 
 # }
 ```

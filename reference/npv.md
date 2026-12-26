@@ -1,6 +1,6 @@
 # Negative Predictive Value
 
-`npv` estimates the npv (a.k.a. positive predictive value -PPV-) for a
+`npv` estimates the npv (negative predictive value -NPV-) for a
 nominal/categorical predicted-observed dataset.
 
 `FOR` estimates the false omission rate, which is the complement of the
@@ -36,7 +36,11 @@ FOR(
 - data:
 
   (Optional) argument to call an existing data frame containing the
-  data.
+  data. Leave it out inside
+  [`dplyr::summarise()`](https://dplyr.tidyverse.org/reference/summarise.html)
+  or
+  [`dplyr::reframe()`](https://dplyr.tidyverse.org/reference/reframe.html)
+  to evaluate each group separately.
 
 - obs:
 
@@ -78,11 +82,11 @@ a `data frame` (if tidy = TRUE).
 ## Details
 
 The npv is a non-normalized coefficient that represents the ratio
-between the correctly predicted cases (or true positive -TP- for binary
-cases) to the total predicted observations for a given class (or total
-predicted positive -PP- for binary cases) or at overall level.
+between the correctly predicted negative cases (true negative -TN-) to
+the total number of negative predictions (PN = TN + FN), for a given
+class or at overall level.
 
-For binomial cases, \\npv = \frac{TP}{PP} = \frac{TP}{TP + FP} \\
+For binomial cases, \\npv = \frac{TN}{PN} = \frac{TN}{TN + FN} \\
 
 The `npv` metric is bounded between 0 and 1. The closer to 1 the better.
 Values towards zero indicate low npv of predictions. It can be estimated
@@ -99,6 +103,33 @@ Values towards zero indicate low npv of predictions.
 
 For the formula and more details, see
 [online-documentation](https://adriancorrendo.github.io/metrica/articles/available_metrics_classification.html)
+
+## Classes missing from predictions or observations
+
+The confusion matrix always includes every class present in either the
+observed or the predicted values, in the same order in rows and columns,
+so it is a square (n x n) matrix over all the n classes (Opitz, 2024).
+If a class is never predicted, its precision is undefined (zero
+denominator), and the same occurs with the recall of a class that is
+never observed. Following Opitz and Burst (2019), undefined scores are
+set to 0 with a warning, and they are included in the average of the
+classes. The complementary error rates (e.g. FDR = 1 - precision) are
+therefore set to 1. In the related context of cross-validation, Forman
+and Scholz (2010) showed that skipping the folds with an undefined
+F-score, instead of using 0, biases the average upwards.
+
+Opitz, J. (2024). A Closer Look at Classification Evaluation Metrics and
+a Critical Reflection of Common Evaluation Practice. *Trans. Assoc.
+Comput. Linguist. 12, 820-836.*
+[doi:10.1162/tacl_a_00675](https://doi.org/10.1162/tacl_a_00675)
+
+Opitz, J., Burst, S. (2019). Macro F1 and Macro F1. *arXiv preprint.*
+[doi:10.48550/arXiv.1911.03347](https://doi.org/10.48550/arXiv.1911.03347)
+
+Forman, G., Scholz, M. (2010). Apples-to-apples in cross-validation
+studies: pitfalls in classifier performance measurement. *ACM SIGKDD
+Explor. Newsl. 12(1), 49-57.*
+[doi:10.1145/1882471.1882479](https://doi.org/10.1145/1882471.1882479)
 
 ## References
 

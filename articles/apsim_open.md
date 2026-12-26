@@ -42,3 +42,23 @@ head(soybean.db)
 # If observed.data is already as a dataframe, the user may do the match using a simple code like this:
 # PO.dataframe <- simulated.data %>% left_join(., observed.data) *by = "col" arg. could be required*
 ```
+
+### 3. All the files in a folder (.out or .db)
+
+``` r
+
+# Obtaining path from package folder
+apsim_folderpath <- system.file("extdata", package = "metrica")
+
+# Use import_apsim_all to import all the files of the same type.
+# type is only required when the folder contains both .out and .db files.
+simulations <- metrica::import_apsim_all(folder = apsim_folderpath, type = "out")
+
+# The column source_file identifies the file of each row
+head(simulations)
+
+# Files with different columns are returned as a list, with one element per file.
+# Use simplify = FALSE to always obtain a list
+simulations.list <- metrica::import_apsim_all(folder = apsim_folderpath, type = "out", 
+                                              simplify = FALSE)
+```
