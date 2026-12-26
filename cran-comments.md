@@ -23,9 +23,9 @@ Running under: macOS Sequoia 15.7.9
 
 ## 2. WIN-DEVEL results
 
-Build log: 
+Build log: https://win-builder.r-project.org/4JSD0uyxSek2
 
-Status: 
+Status: 0 errors ✔ | 0 warnings ✔ | 0 notes ✔
 
 ##############################################################################
 
